@@ -13,6 +13,7 @@ echo "=== Copying fonts ==="
 sudo cp -r "$REPO_ROOT"/fonts/.fonts/* /usr/share/fonts/
 mkdir -p ~/.config/fontconfig
 cp -R "$REPO_ROOT"/fonts/fontconfig/* ~/.config/fontconfig/
+sudo fc-cache -f
 
 echo "=== Copying icons ==="
 sudo cp -r "$REPO_ROOT"/.icons/* /usr/share/icons/

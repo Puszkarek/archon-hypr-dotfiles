@@ -22,7 +22,7 @@
 | **Music Stream**           |                                  [Tidal](https://tidal.com/)                                  |
 | **Music TUI**              |                                [tuifi](https://git.sr.ht/~matf/tuifi)                            |
 | **Music Lyric Visualizer** |                           [bard](https://github.com/Puszkarek/bard)                           |
-| **Font**                   |             [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono)              |
+| **Font**                   |             [Space Mono](https://fonts.google.com/specimen/Space+Mono)              |
 | **Cursor**                 |           [Breeze Hacker](https://github.com/clayrisser/breeze-hacked-cursor-theme)           |
 
 ### Themes

@@ -66,16 +66,8 @@ function fish_prompt
         echo (set_color cyan --dim)"[⏱ $duration @ $timestamp]"(set_color normal)
     end
 
-    # Character: ◎ success, ○ error (hide in VS Code integrated terminal)
-    if not __is_vscode_terminal
-        if test $last_status -eq 0
-            echo -n -s (set_color --bold yellow) "◎ " (set_color normal)
-        else
-            echo -n -s (set_color --italics magenta) "○ " (set_color normal)
-        end
-    else
-        echo -n "λ "
-    end
+    # Character: λ
+    echo -n "λ "
 end
 
 # --- Right prompt ---
