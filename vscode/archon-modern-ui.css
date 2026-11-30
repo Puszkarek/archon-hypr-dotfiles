@@ -1,0 +1,34 @@
+*,
+*::before,
+*::after {
+  border-radius: 0px !important;
+}
+
+/* ── Editor tabs: flat, no outline on the active tab ───────────────────── */
+
+/* Outline + shoulders of the active "connected" tab */
+.monaco-workbench .part.editor .tabs-container > .tab > .tab-connected-edge,
+.monaco-workbench .part.editor .tabs-container > .tab.active > .tab-fill::before,
+.monaco-workbench .part.editor .tabs-container > .tab.active > .tab-fill::after {
+  display: none !important;
+}
+
+/* Active tab: tinted fill, no borders */
+.monaco-workbench .part.editor .tabs-container > .tab.active > .tab-fill {
+  border-color: transparent !important;
+  background: #ffa96b1f !important;
+  box-shadow: none !important;
+}
+
+/* Keep the line under the tab row continuous (draw it above the tabs) */
+.monaco-workbench .part.editor .title.tabs > .tabs-and-actions-container::after {
+  z-index: 20 !important;
+}
+
+/* ── Sidebar / panel / secondary sidebar header tabs ───────────────────── */
+
+/* The active-item highlight paints over the frame's top line and the header
+   baseline, cutting gaps in both. Drop it; the active icon is already orange. */
+.monaco-workbench .pane-composite-part .composite-bar .action-item > .active-item-indicator {
+  display: none !important;
+}

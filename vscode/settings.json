@@ -189,6 +189,7 @@
   "editor.colorDecoratorsLimit": 5000,
   "window.menuBarVisibility": "compact",
   "workbench.colorTheme": "Midnight Retro",
+  "workbench.modernUIFrostedGlass": false,
   "workbench.statusBar.visible": false,
   "markdown.preview.fontFamily": "Space Mono"
 }

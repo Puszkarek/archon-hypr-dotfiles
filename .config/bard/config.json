@@ -1,10 +1,14 @@
 {
-  "tidal_token": "",
-  "lyrics_folder": "/home/asmodeus/grimoire/desires/incantations",
+  "tidal": {
+    "access_token": "",
+    "refresh_token": ""
+  },
+  "lyrics_folder": "/home/asmodeus/incantations",
   "colors": {
     "default_fg": "green",
     "focused_fg": "orange"
   },
   "allowed_players": null,
-  "ignore_players": null
+  "ignore_players": null,
+  "pinyin": "both"
 }

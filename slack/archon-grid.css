@@ -1,0 +1,268 @@
+/* Archon Grid Slack theme, using the VS Code theme's UI palette. */
+:root {
+  color-scheme: dark;
+
+  --archon-bg: #23232d;
+  --archon-surface: #1c1c24;
+  --archon-surface-hover: #21212b;
+  --archon-green: #24bd5c;
+  --archon-green-hover: #24bd5c34;
+  --archon-orange: #ffa96b;
+  --archon-orange-selection: #ffa96b34;
+  --archon-blue: #5494fc;
+  --archon-cyan: #36d6c3;
+  --archon-yellow: #f9c859;
+  --archon-red: #ff6b6b;
+  --archon-border: #24bd5c;
+
+  --sk_primary_background: var(--archon-bg);
+  --sk_secondary_background: var(--archon-surface);
+  --sk_primary_foreground: var(--archon-green);
+  --sk_highlight: var(--archon-green);
+  --sk_secondary_highlight: var(--archon-orange);
+  --sk_inverted_highlight: var(--archon-bg);
+  --sk_foreground_max: var(--archon-green);
+  --sk_foreground_high: var(--archon-green);
+  --sk_foreground_mid: var(--archon-cyan);
+  --sk_foreground_low: var(--archon-cyan);
+  --sk_foreground_min: var(--archon-cyan);
+  --sk_border: var(--archon-border);
+}
+
+html,
+body {
+  color-scheme: dark !important;
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
+}
+
+.p-workspace,
+.p-workspace__primary_view,
+.p-workspace__primary_view_contents,
+.p-message_pane,
+.p-message_pane__message_list,
+.p-message_pane__content,
+.p-threads_view,
+.p-search {
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
+}
+
+.p-channel_sidebar,
+.p-dm_sidebar,
+.p-workspace__sidebar,
+.p-topbar,
+.p-workspace__topbar,
+.p-ia__view_header,
+.p-message_input,
+.p-message_input_file_upload,
+.p-threads_view__default_background,
+.p-search__search_page {
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-green) !important;
+}
+
+.p-workspace,
+.p-channel_sidebar,
+.p-dm_sidebar,
+.p-workspace__sidebar,
+.p-topbar,
+.p-workspace__topbar,
+.p-ia__view_header,
+.p-message_input,
+.p-threads_view,
+.p-search,
+.p-message_container {
+  border-color: var(--archon-border) !important;
+}
+
+.p-channel_sidebar__channel,
+.p-channel_sidebar__link,
+.p-dm_sidebar__item,
+.p-tab_rail__tab {
+  background-color: transparent !important;
+  color: var(--archon-green) !important;
+}
+
+.p-channel_sidebar__channel:hover,
+.p-channel_sidebar__link:hover,
+.p-dm_sidebar__item:hover,
+.p-tab_rail__tab:hover {
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-channel_sidebar__channel--selected,
+.p-channel_sidebar__link--selected,
+.p-dm_sidebar__item--selected,
+.p-tab_rail__tab--active,
+.p-tab_rail__tab--selected {
+  background-color: var(--archon-orange-selection) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-channel_sidebar__channel--selected .c-icon_button,
+.p-channel_sidebar__channel--selected .p-channel_sidebar__channel_icon,
+.p-channel_sidebar__link--selected .c-icon_button,
+.p-dm_sidebar__item--selected .c-icon_button,
+.p-tab_rail__tab--active .c-icon_button,
+.p-tab_rail__tab--selected .c-icon_button,
+.p-tab_rail__tab--active .p-tab_rail__tab_icon,
+.p-tab_rail__tab--selected .p-tab_rail__tab_icon {
+  background-color: transparent !important;
+}
+
+.p-channel_sidebar__channel--selected .c-icon_button:hover,
+.p-channel_sidebar__link--selected .c-icon_button:hover,
+.p-dm_sidebar__item--selected .c-icon_button:hover,
+.p-tab_rail__tab--active .c-icon_button:hover,
+.p-tab_rail__tab--selected .c-icon_button:hover {
+  background-color: transparent !important;
+}
+
+.p-message,
+.p-message__body,
+.p-message__sender,
+.p-message__sender_link,
+.p-message__metadata,
+.p-message__timestamp,
+.p-channel_sidebar__name,
+.p-ia__view_header__title,
+.p-threads_view__reply {
+  color: var(--archon-green) !important;
+}
+
+.p-channel_sidebar__section_heading,
+.p-dm_sidebar__section_heading,
+.p-message__timestamp,
+.p-message__metadata {
+  color: var(--archon-cyan) !important;
+}
+
+.p-message_input textarea,
+.p-message_input input,
+.p-search__input,
+.ql-editor,
+.c-input_textarea,
+.c-input_text {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-border) !important;
+  border-radius: 0 !important;
+  color: var(--archon-green) !important;
+  caret-color: var(--archon-green) !important;
+}
+
+.p-message_input textarea::placeholder,
+.p-message_input input::placeholder,
+.p-search__input::placeholder,
+.ql-editor.ql-blank::before {
+  color: var(--archon-cyan) !important;
+}
+
+.c-button,
+.c-icon_button {
+  border-radius: 0 !important;
+  color: var(--archon-green) !important;
+}
+
+.c-button--primary,
+.p-message_input__button--send {
+  background-color: var(--archon-green) !important;
+  color: var(--archon-bg) !important;
+}
+
+.c-button--primary:hover,
+.p-message_input__button--send:hover {
+  background-color: var(--archon-orange) !important;
+  color: var(--archon-bg) !important;
+}
+
+.p-message a,
+.c-link {
+  color: var(--archon-blue) !important;
+}
+
+.p-message a:hover,
+.c-link:hover {
+  color: var(--archon-orange) !important;
+}
+
+.p-message__body code,
+.p-message__body pre,
+.c-code {
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-cyan) !important;
+}
+
+.c-tooltip,
+.p-tooltip,
+.c-menu,
+.c-menu__item,
+.c-popover,
+.c-dialog,
+.c-modal,
+.p-search__popover,
+.p-emoji_picker,
+.p-reaction_picker {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--archon-green) !important;
+}
+
+.c-menu__item:hover,
+.p-search__result:hover,
+.p-file_list__item:hover {
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-search__result--selected {
+  background-color: var(--archon-orange-selection) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-reaction {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-border) !important;
+  border-radius: 0 !important;
+  color: var(--archon-green) !important;
+}
+
+.p-reaction--reacted {
+  border-color: var(--archon-orange) !important;
+  color: var(--archon-orange) !important;
+}
+
+.c-alert--error,
+.c-inline_alert--error {
+  color: var(--archon-red) !important;
+}
+
+.c-alert--warning,
+.c-inline_alert--warning {
+  color: var(--archon-yellow) !important;
+}
+
+::selection {
+  background-color: #1b4e2ad6 !important;
+  color: var(--archon-orange) !important;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--archon-surface) !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--archon-green) !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--archon-orange) !important;
+}

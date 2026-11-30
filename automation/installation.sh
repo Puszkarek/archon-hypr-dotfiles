@@ -24,7 +24,7 @@ fi
 # Step 2: Install all pacman dependencies
 echo "=== Installing pacman dependencies ==="
 sudo pacman -S --noconfirm \
-    fish lsd unzip wl-clipboard cliphist grim slurp gpu-screen-recorder nodejs-lts-krypton cmake \
+    fish lsd unzip rsync wl-clipboard cliphist grim slurp gpu-screen-recorder nodejs-lts-krypton cmake \
     kitty rofi waybar dunst qbittorrent \
     ranger cava bluetui \
     noto-fonts-cjk ttf-nerd-fonts-symbols \
@@ -71,5 +71,9 @@ else
 fi
 sudo -E env "PATH=$PATH" make install
 cd ~
+
+# Step 9: Install Zed
+echo "=== Installing Zed ==="
+curl -f https://zed.dev/install.sh | sh
 
 echo "=== Installation complete ==="
