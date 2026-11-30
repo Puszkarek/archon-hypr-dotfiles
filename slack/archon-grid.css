@@ -1,51 +1,351 @@
-/* Archon Grid Slack theme, using the VS Code theme's UI palette. */
+/* Archon Grid Slack theme, derived strictly from vscode-theme/themes/color-theme.json. */
 :root {
   color-scheme: dark;
 
+  /* Exact UI palette from vscode-theme/themes/color-theme.json */
   --archon-bg: #23232d;
   --archon-bg-rgb: 35, 35, 45;
   --archon-surface: #1c1c24;
   --archon-surface-rgb: 28, 28, 36;
+  --archon-focus-bg: #21212b;
   --archon-green: #24bd5c;
   --archon-green-rgb: 36, 189, 92;
+  --archon-green-cursor: #26be5e;
   --archon-green-hover: #24bd5c34;
+  --archon-green-slider: #24bd5c38;
+  --archon-green-muted: #24bd5c75;
+  --archon-selection-bg: #1b4e2ad6;
+  --archon-selection-inactive-bg: #1b4e2a9f;
+  --archon-checkbox-bg: #1b4e2a7d;
+  --archon-match-highlight-bg: #33653ed6;
   --archon-orange: #ffa96b;
   --archon-orange-rgb: 255, 169, 107;
   --archon-orange-selection: #ffa96b34;
-  --archon-blue: #5494fc;
+  --archon-orange-match: #ffa96b55;
   --archon-cyan: #36d6c3;
   --archon-cyan-rgb: 54, 214, 195;
+  --archon-teal-rgb: 41, 154, 130;
+  --archon-teal-tint: #299a827c;
+  --archon-blue: #5494fc;
+  --archon-blue-rgb: 84, 148, 252;
+  --archon-blue-tint: #5494fc33;
   --archon-yellow: #f9c859;
+  --archon-yellow-rgb: 249, 200, 89;
   --archon-red: #ff6b6b;
+  --archon-red-rgb: 255, 107, 107;
+  --archon-red-tint: #8930347c;
+  --archon-purple: #9d72ff;
+  --archon-purple-rgb: 157, 114, 255;
+  --archon-modal-overlay: #00000050;
 }
 
+/* Override Slack's legacy (--sk_*), design (--dt_*), composer (--TextyTheme-*), and radius tokens. */
+:root,
+body,
 .sk-client-theme--dark,
-.sk-client-theme--light,
-.sk-client-theme--light-inverted-sidebar {
-  color-scheme: dark;
+.sk-client-theme--light-inverted-sidebar,
+.p-ia4_client,
+.p-client_workspace,
+.p-theme_background,
+.p-view_contents--sidebar {
+  color-scheme: dark !important;
 
-  --sk_primary_background: var(--archon-bg-rgb);
-  --sk_primary_foreground: var(--archon-green-rgb);
-  --sk_inverted_foreground: var(--archon-bg-rgb);
-  --sk_inverted_background: var(--archon-green-rgb);
-  --sk_foreground_max: var(--archon-green-rgb);
-  --sk_foreground_high: var(--archon-green-rgb);
-  --sk_foreground_mid: var(--archon-cyan-rgb);
-  --sk_foreground_low: var(--archon-cyan-rgb);
-  --sk_foreground_soft: var(--archon-cyan-rgb);
-  --sk_foreground_min: var(--archon-cyan-rgb);
-  --sk_foreground_max_solid: var(--archon-green-rgb);
-  --sk_foreground_high_solid: var(--archon-green-rgb);
-  --sk_foreground_mid_solid: var(--archon-cyan-rgb);
-  --sk_foreground_low_solid: var(--archon-cyan-rgb);
-  --sk_foreground_soft_solid: var(--archon-cyan-rgb);
-  --sk_foreground_min_solid: var(--archon-cyan-rgb);
-  --sk_highlight: var(--archon-green-rgb);
-  --sk_highlight_hover: var(--archon-orange-rgb);
-  --sk_highlight_accent: 84, 148, 252;
-  --sk_secondary_highlight: 249, 200, 89;
+  /* Square corners across Slack radius tokens */
+  --sk6-radius-small: 0px !important;
+  --sk6-radius-base: 0px !important;
+  --sk6-radius-large: 0px !important;
+  --sk6-radius-xlarge: 0px !important;
+  --sk_button-styles-radius: 0px !important;
+  --sk_input_styles-radius: 0px !important;
+  --sk_avatar-border-radius: 0px !important;
+  --sk_base_icon-border-radius: 0px !important;
+  --sk_team_icon-border-radius: 0px !important;
+  --workspace-corner-radius: 0px !important;
+  --pillow-file-radius: 0px !important;
+
+  /* Legacy --sk_* RGB tokens (borders/dividers use foreground_low/high, surfaces use min/soft_solid) */
+  --sk_primary_background: var(--archon-bg-rgb) !important;
+  --sk_primary_foreground: var(--archon-green-rgb) !important;
+  --sk_primary_foreground_rgb: var(--archon-green-rgb) !important;
+  --sk_secondary_foreground: var(--archon-green-rgb) !important;
+  --sk_foreground: var(--archon-green-rgb) !important;
+  --sk_inverted_foreground: var(--archon-bg-rgb) !important;
+  --sk_inverted_background: var(--archon-green-rgb) !important;
+  --sk_foreground_max: var(--archon-green-rgb) !important;
+  --sk_foreground_high: var(--archon-green-rgb) !important;
+  --sk_foreground_mid: var(--archon-green-rgb) !important;
+  --sk_foreground_low: var(--archon-green-rgb) !important;
+  --sk_foreground_soft: var(--archon-green-rgb) !important;
+  --sk_foreground_min: var(--archon-green-rgb) !important;
+  --sk_foreground_max_solid: var(--archon-green-rgb) !important;
+  --sk_foreground_high_solid: var(--archon-green-rgb) !important;
+  --sk_foreground_mid_solid: var(--archon-green-rgb) !important;
+  --sk_foreground_low_solid: var(--archon-green-rgb) !important;
+  --sk_foreground_soft_solid: var(--archon-surface-rgb) !important;
+  --sk_foreground_min_solid: var(--archon-surface-rgb) !important;
+  --sk-foreground-min-solid: var(--archon-surface-rgb) !important;
+  --sk_highlight: var(--archon-blue-rgb) !important;
+  --sk_highlight_hover: var(--archon-orange-rgb) !important;
+  --sk_highlight_accent: var(--archon-blue-rgb) !important;
+  --sk_secondary_highlight: var(--archon-yellow-rgb) !important;
+  --sk_raspberry_red: var(--archon-red-rgb) !important;
+  --sk_error: var(--archon-red-rgb) !important;
+  --sk_focused-shadow-color: var(--archon-green) !important;
+  --sk_scrollbar-thumb: var(--archon-green-slider) !important;
+  --sk_tooltip-background: var(--archon-surface) !important;
+  --sk_menu-item_highlight-background: var(--archon-green-hover) !important;
+  --sk_menu-item_highlight-color: var(--archon-orange) !important;
+  --sk_options_list-option-background: var(--archon-green-hover) !important;
+  --sk_entity_container-background: var(--archon-surface) !important;
+
+  /* Composer (--TextyTheme-*) tokens */
+  --TextyTheme-basic-bg: var(--archon-surface) !important;
+  --TextyTheme-wysiwyg-bg: var(--archon-surface) !important;
+  --TextyTheme-formatting-bg: var(--archon-surface) !important;
+  --TextyTheme-wysiwyg-border-color: var(--archon-green) !important;
+  --TextyTheme-editor-color: var(--archon-green) !important;
+  --TextyTheme-placeholder-color: var(--archon-cyan) !important;
+  --TextyTheme-send-bg: var(--archon-green) !important;
+  --TextyTheme-send-bg-hover: var(--archon-orange) !important;
+  --TextyTheme-send-fg: var(--archon-bg) !important;
+  --TextyTheme-send-bg-disabled: var(--archon-surface) !important;
+  --TextyTheme-send-fg-disabled: var(--archon-cyan) !important;
+
+  /* Interaction blend mode */
+  --dt_blend-mode-interaction: normal !important;
+
+  /* Outlines / borders (--dt_color-otl-*) */
+  --dt_color-otl-pry: var(--archon-green) !important;
+  --dt_color-otl-sec: var(--archon-green) !important;
+  --dt_color-otl-ter: var(--archon-green) !important;
+  --dt_color-otl-hgl-1: var(--archon-green) !important;
+  --dt_color-otl-hgl-1-sec: var(--archon-green) !important;
+  --dt_color-otl-hgl-2: var(--archon-green) !important;
+  --dt_color-otl-hgl-2-sec: var(--archon-green) !important;
+  --dt_color-otl-hgl-3: var(--archon-yellow) !important;
+  --dt_color-otl-hgl-3-sec: var(--archon-yellow) !important;
+  --dt_color-otl-imp: var(--archon-red) !important;
+  --dt_color-otl-imp-sec: var(--archon-red) !important;
+  --dt_color-otl-education: var(--archon-green) !important;
+  --dt_color-otl-inv-pry: var(--archon-green) !important;
+  --dt_color-otl-inv-sec: var(--archon-green) !important;
+  --dt_color-otl-inv-ter: var(--archon-green) !important;
+  --dt_color-theme-otl-inv-pry: var(--archon-green) !important;
+  --dt_color-theme-otl-hgl-1: var(--archon-green) !important;
+
+  /* Base, container, and surface backgrounds */
+  --dt_color-base-pry: var(--archon-bg) !important;
+  --dt_color-base-pry-hover: var(--archon-green-hover) !important;
+  --dt_color-base-pry-pressed: var(--archon-orange-selection) !important;
+  --dt_color-base-sec: var(--archon-surface) !important;
+  --dt_color-base-sec-hover: var(--archon-green-hover) !important;
+  --dt_color-base-sec-pressed: var(--archon-orange-selection) !important;
+  --dt_color-base-ter: var(--archon-focus-bg) !important;
+  --dt_color-base-ter-hover: var(--archon-green-hover) !important;
+  --dt_color-base-ter-pressed: var(--archon-orange-selection) !important;
+  --dt_color-base-modal: var(--archon-modal-overlay) !important;
+  --dt_color-base-education: var(--archon-surface) !important;
+  --dt_color-base-hgl-1: var(--archon-orange-selection) !important;
+  --dt_color-base-hgl-1-hover: var(--archon-green-hover) !important;
+  --dt_color-base-hgl-1-pressed: var(--archon-orange-selection) !important;
+  --dt_color-base-hgl-2: var(--archon-selection-bg) !important;
+  --dt_color-base-hgl-3: var(--archon-orange-match) !important;
+  --dt_color-base-imp: var(--archon-red-tint) !important;
+  --dt_color-base-imp-hover: var(--archon-red-tint) !important;
+  --dt_color-base-imp-pressed: var(--archon-red-tint) !important;
+  --dt_color-base-inv-pry: var(--archon-surface) !important;
+  --dt_color-base-inv-education: var(--archon-green) !important;
+  --dt_color-base-inv-hgl-1: var(--archon-orange-selection) !important;
+  --dt_color-base-inv-hgl-1-hover: var(--archon-green-hover) !important;
+  --dt_color-base-inv-hgl-2: var(--archon-green) !important;
+  --dt_color-base-inv-hgl-2-hover: var(--archon-orange) !important;
+  --dt_color-base-inv-hgl-2-pressed: var(--archon-orange) !important;
+  --dt_color-base-inv-hgl-3: var(--archon-yellow) !important;
+  --dt_color-base-inv-hgl-3-hover: var(--archon-orange) !important;
+  --dt_color-base-inv-hgl-3-pressed: var(--archon-orange) !important;
+  --dt_color-base-inv-imp: var(--archon-red) !important;
+  --dt_color-base-inv-imp-hover: var(--archon-orange) !important;
+  --dt_color-base-inv-imp-pressed: var(--archon-red) !important;
+
+  --dt_color-ctr-pry: var(--archon-surface) !important;
+  --dt_color-ctr-pry-hover: var(--archon-green-hover) !important;
+  --dt_color-ctr-pry-pressed: var(--archon-orange-selection) !important;
+  --dt_color-ctr-sec: var(--archon-surface) !important;
+  --dt_color-ctr-sec-hover: var(--archon-green-hover) !important;
+  --dt_color-ctr-sec-pressed: var(--archon-orange-selection) !important;
+
+  --dt_color-surf-pry: var(--archon-surface) !important;
+  --dt_color-surf-pry-hover: var(--archon-green-hover) !important;
+  --dt_color-surf-pry-pressed: var(--archon-orange-selection) !important;
+  --dt_color-surf-sec: var(--archon-focus-bg) !important;
+  --dt_color-surf-sec-hover: var(--archon-green-hover) !important;
+  --dt_color-surf-sec-pressed: var(--archon-orange-selection) !important;
+  --dt_color-surf-inv: var(--archon-green-hover) !important;
+  --dt_color-surf-inv-pressed: var(--archon-orange-selection) !important;
+  --dt_color-surf-education: var(--archon-surface) !important;
+  --dt_color-surf-hgl-1: var(--archon-blue-tint) !important;
+  --dt_color-surf-hgl-1-hover: var(--archon-green-hover) !important;
+  --dt_color-surf-hgl-2: var(--archon-teal-tint) !important;
+  --dt_color-surf-hgl-3: var(--archon-orange-match) !important;
+  --dt_color-surf-imp: var(--archon-red-tint) !important;
+  --dt_color-surf-imp-hover: var(--archon-red-tint) !important;
+  --dt_color-surf-imp-pressed: var(--archon-red-tint) !important;
+
+  /* Foreground / text content (--dt_color-content-*) */
+  --dt_color-content-pry: var(--archon-green) !important;
+  --dt_color-content-sec: var(--archon-green) !important;
+  --dt_color-content-ter: var(--archon-cyan) !important;
+  --dt_color-content-hgl-1: var(--archon-blue) !important;
+  --dt_color-content-hgl-2: var(--archon-green) !important;
+  --dt_color-content-hgl-3: var(--archon-yellow) !important;
+  --dt_color-content-imp: var(--archon-red) !important;
+  --dt_color-content-education: var(--archon-green) !important;
+  --dt_color-content-inv-pry: var(--archon-green) !important;
+  --dt_color-content-inv-sec: var(--archon-cyan) !important;
+  --dt_color-content-inv-hgl-1: var(--archon-blue) !important;
+  --dt_color-content-inv-hgl-2: var(--archon-green) !important;
+  --dt_color-content-inv-hgl-3: var(--archon-yellow) !important;
+  --dt_color-content-inv-imp: var(--archon-red) !important;
+  --dt_color-content-inv-education: var(--archon-bg) !important;
+
+  /* Workspace chrome theme tokens (--dt_color-theme-*) */
+  --dt_color-theme-base-pry: var(--archon-orange) !important;
+  --dt_color-theme-base-pry-hover: var(--archon-green-hover) !important;
+  --dt_color-theme-base-sec: var(--archon-surface) !important;
+  --dt_color-theme-base-hgl-1: var(--archon-orange-selection) !important;
+  --dt_color-theme-base-hgl-1-hover: var(--archon-orange-selection) !important;
+  --dt_color-theme-base-imp: var(--archon-green) !important;
+  --dt_color-theme-base-imp-hover: var(--archon-orange) !important;
+  --dt_color-theme-base-inv-pry: var(--archon-surface) !important;
+  --dt_color-theme-base-inv-pry-hover: var(--archon-green-hover) !important;
+  --dt_color-theme-base-inv-pry-pressed: var(--archon-orange-selection) !important;
+  --dt_color-theme-base-inv-sec: var(--archon-surface) !important;
+  --dt_color-theme-base-inv-sec-hover: var(--archon-green-hover) !important;
+  --dt_color-theme-base-inv-sec-pressed: var(--archon-orange-selection) !important;
+  --dt_color-theme-base-inv-hgl-1: var(--archon-green) !important;
+  --dt_color-theme-base-inv-hgl-1-hover: var(--archon-orange) !important;
+  --dt_color-theme-base-inv-hgl-1-pressed: var(--archon-orange) !important;
+  --dt_color-theme-base-inv-hgl-2: var(--archon-green) !important;
+  --dt_color-theme-base-inv-imp: var(--archon-red) !important;
+  --dt_color-theme-content-pry: var(--archon-green) !important;
+  --dt_color-theme-content-sec: var(--archon-green) !important;
+  --dt_color-theme-content-ter: var(--archon-bg) !important;
+  --dt_color-theme-content-hgl-1: var(--archon-orange) !important;
+  --dt_color-theme-content-imp: var(--archon-bg) !important;
+  --dt_color-theme-content-inv-imp: var(--archon-bg) !important;
+  --dt_color-theme-content-inv-imp-sec: var(--archon-orange) !important;
+  --dt_color-theme-content-inv-pry: var(--archon-green) !important;
+  --dt_color-theme-content-inv-sec: var(--archon-green) !important;
+  --dt_color-theme-content-inv-ter: var(--archon-cyan) !important;
+  --dt_color-theme-surf-inv-pry: var(--archon-bg) !important;
+  --dt_color-theme-surf-inv-pry-hover: var(--archon-green-hover) !important;
+  --dt_color-theme-surf-inv-pry-pressed: var(--archon-orange-selection) !important;
+  --dt_color-theme-surf-inv-sec: var(--archon-bg) !important;
+  --dt_color-theme-surf-inv-sec-hover: var(--archon-green-hover) !important;
+  --dt_color-theme-surf-inv-sec-pressed: var(--archon-orange-selection) !important;
+  --dt_color-theme-surf-inv-ter: var(--archon-green-hover) !important;
+  --dt_color-theme-surf-inv-ter-hover: var(--archon-green-hover) !important;
+  --dt_color-theme-surf-pry: var(--archon-surface) !important;
+  --dt_color-theme-surf-pry-hover: var(--archon-green-hover) !important;
+  --dt_color-theme-surf-pry-pressed: var(--archon-orange-selection) !important;
+  --dt_color-theme-surf-sec: var(--archon-green-hover) !important;
+  --dt_color-theme-surf-sec-pressed: var(--archon-orange-selection) !important;
+  --dt_color-theme-surf-ter: var(--archon-green-hover) !important;
+  --dt_color-theme-surf-ter-pressed: var(--archon-orange-selection) !important;
+
+  /* Brand & constant tokens */
+  --dt_color-constants-white: var(--archon-green) !important;
+  --dt_color-constants-black: var(--archon-surface) !important;
+  --dt_color-brand-core-white: var(--archon-green) !important;
+  --dt_color-brand-core-black: var(--archon-surface) !important;
+  --dt_color-brand-core-aubergine: var(--archon-surface) !important;
+  --dt_color-brand-core-horchatta: var(--archon-surface) !important;
+  --dt_color-brand-core-slack-blue: var(--archon-blue) !important;
+  --dt_color-brand-core-slack-green: var(--archon-green) !important;
+  --dt_color-brand-core-slack-red: var(--archon-red) !important;
+  --dt_color-brand-core-slack-yellow: var(--archon-yellow) !important;
+  --dt_color-brand-sec-bg-gray: var(--archon-green) !important;
+  --dt_color-brand-sec-bright-aubergine: var(--archon-purple) !important;
+  --dt_color-brand-sec-inactive-gray: var(--archon-cyan) !important;
+  --dt_color-brand-sec-legal: var(--archon-cyan) !important;
+  --dt_color-brand-sec-text: var(--archon-green) !important;
+
+  /* Slack palette RGB triplets used by promotional/AI banners, badges, and accents */
+  --dt_color-plt-aubergine-0: var(--archon-surface-rgb) !important;
+  --dt_color-plt-aubergine-5: var(--archon-surface-rgb) !important;
+  --dt_color-plt-aubergine-10: var(--archon-surface-rgb) !important;
+  --dt_color-plt-aubergine-20: var(--archon-surface-rgb) !important;
+  --dt_color-plt-aubergine-30: var(--archon-bg-rgb) !important;
+  --dt_color-plt-aubergine-40: var(--archon-bg-rgb) !important;
+  --dt_color-plt-aubergine-50: var(--archon-purple-rgb) !important;
+  --dt_color-plt-aubergine-60: var(--archon-purple-rgb) !important;
+  --dt_color-plt-aubergine-70: var(--archon-purple-rgb) !important;
+  --dt_color-plt-aubergine-80: var(--archon-purple-rgb) !important;
+  --dt_color-plt-aubergine-90: var(--archon-purple-rgb) !important;
+  --dt_color-plt-aubergine-100: var(--archon-purple-rgb) !important;
+  --dt_color-plt-flamingo-0: var(--archon-surface-rgb) !important;
+  --dt_color-plt-flamingo-5: var(--archon-surface-rgb) !important;
+  --dt_color-plt-flamingo-10: var(--archon-surface-rgb) !important;
+  --dt_color-plt-flamingo-20: var(--archon-surface-rgb) !important;
+  --dt_color-plt-flamingo-30: var(--archon-purple-rgb) !important;
+  --dt_color-plt-flamingo-50: var(--archon-purple-rgb) !important;
+  --dt_color-plt-flamingo-60: var(--archon-red-rgb) !important;
+  --dt_color-plt-indigo-0: var(--archon-surface-rgb) !important;
+  --dt_color-plt-indigo-5: var(--archon-surface-rgb) !important;
+  --dt_color-plt-indigo-10: var(--archon-surface-rgb) !important;
+  --dt_color-plt-indigo-20: var(--archon-surface-rgb) !important;
+  --dt_color-plt-indigo-30: var(--archon-bg-rgb) !important;
+  --dt_color-plt-indigo-40: var(--archon-green-rgb) !important;
+  --dt_color-plt-indigo-50: var(--archon-blue-rgb) !important;
+  --dt_color-plt-indigo-60: var(--archon-blue-rgb) !important;
+  --dt_color-plt-indigo-70: var(--archon-purple-rgb) !important;
+  --dt_color-plt-indigo-90: var(--archon-purple-rgb) !important;
+  --dt_color-plt-lagoon-0: var(--archon-surface-rgb) !important;
+  --dt_color-plt-lagoon-5: var(--archon-surface-rgb) !important;
+  --dt_color-plt-lagoon-10: var(--archon-surface-rgb) !important;
+  --dt_color-plt-lagoon-40: var(--archon-blue-rgb) !important;
+  --dt_color-plt-lagoon-50: var(--archon-green-rgb) !important;
+  --dt_color-plt-ocean-5: var(--archon-surface-rgb) !important;
+  --dt_color-plt-ocean-10: var(--archon-surface-rgb) !important;
+  --dt_color-plt-ocean-20: var(--archon-surface-rgb) !important;
+  --dt_color-plt-aquarium-0: var(--archon-surface-rgb) !important;
+  --dt_color-plt-jade-0: var(--archon-surface-rgb) !important;
+  --dt_color-plt-jade-5: var(--archon-surface-rgb) !important;
+  --dt_color-plt-jade-10: var(--archon-surface-rgb) !important;
+  --dt_color-plt-jade-20: var(--archon-surface-rgb) !important;
+  --dt_color-plt-jade-40: var(--archon-teal-rgb) !important;
+  --dt_color-plt-jade-50: var(--archon-green-rgb) !important;
+  --dt_color-plt-jade-70: var(--archon-green-rgb) !important;
+  --dt_color-plt-jade-80: var(--archon-green-rgb) !important;
+  --dt_color-plt-sunflower-0: var(--archon-surface-rgb) !important;
+  --dt_color-plt-sunflower-5: var(--archon-surface-rgb) !important;
+  --dt_color-plt-sunflower-20: var(--archon-surface-rgb) !important;
+  --dt_color-plt-sunflower-70: var(--archon-yellow-rgb) !important;
+  --dt_color-plt-honeycomb-0: var(--archon-surface-rgb) !important;
+  --dt_color-plt-honeycomb-5: var(--archon-surface-rgb) !important;
+  --dt_color-plt-honeycomb-20: var(--archon-surface-rgb) !important;
+  --dt_color-plt-horchata-0: var(--archon-surface-rgb) !important;
+  --dt_color-plt-sangria-0: var(--archon-surface-rgb) !important;
+  --dt_color-plt-tomato-5: var(--archon-surface-rgb) !important;
+  --dt_color-plt-tomato-20: var(--archon-surface-rgb) !important;
+  --dt_color-plt-campfire-0: var(--archon-surface-rgb) !important;
+  --dt_color-plt-campfire-5: var(--archon-surface-rgb) !important;
+  --dt_color-plt-campfire-70: var(--archon-orange-rgb) !important;
+  --dt_color-plt-gray-0: var(--archon-surface-rgb) !important;
+  --dt_color-plt-gray-5: var(--archon-surface-rgb) !important;
+  --dt_color-plt-gray-10: var(--archon-green-rgb) !important;
+  --dt_color-plt-gray-20: var(--archon-surface-rgb) !important;
+  --dt_color-plt-gray-30: var(--archon-green-rgb) !important;
+  --dt_color-plt-gray-40: var(--archon-green-rgb) !important;
+  --dt_color-plt-gray-50: var(--archon-cyan-rgb) !important;
+  --dt_color-plt-gray-60: var(--archon-green-rgb) !important;
+  --dt_color-plt-gray-70: var(--archon-green-rgb) !important;
+  --dt_color-plt-gray-80: var(--archon-green-rgb) !important;
+  --dt_color-plt-gray-90: var(--archon-green-rgb) !important;
+  --dt_color-plt-gray-100: var(--archon-green-rgb) !important;
 }
 
+/* Base document */
 html,
 body {
   color-scheme: dark !important;
@@ -53,144 +353,737 @@ body {
   color: var(--archon-green) !important;
 }
 
+/* Eliminate Slack's workspace theme backdrop tint and keep window-blur states consistent. */
+.p-theme_background,
+.p-theme_background.p-theme_background--sunroof:not(.p-theme_background--contained),
+.p-window--blurred .p-theme_background,
+.p-window--blurred .p-theme_background.p-theme_background--sunroof:not(.p-theme_background--contained) {
+  background-color: var(--archon-surface) !important;
+  background-image: none !important;
+  filter: none !important;
+  mask: none !important;
+}
+
+.p-window--blurred .p-ia4_client .p-ia4_top_nav,
+.p-window--blurred .p-ia4_client:not(.p-ia4_client--workspace-switcher-rail-visible) .p-control_strip,
+.p-window--blurred .p-ia4_client:not(.p-ia4_client--workspace-switcher-rail-visible) .p-tab_rail,
+.p-window--blurred .p-workspace_switcher_prototype,
+.p-window--blurred .p-child_window_title_bar {
+  opacity: 1 !important;
+}
+
+/* Top app header (matches VS Code titleBar.*) */
+.p-ia4_top_nav {
+  background-color: var(--archon-surface) !important;
+  border-bottom: 1px solid var(--archon-green) !important;
+  color: var(--archon-green) !important;
+  opacity: 1 !important;
+}
+
+.p-top_nav__button,
+.p-ia4_client .p-top_nav__feedback,
+.p-top_nav__search__clear {
+  color: var(--archon-green) !important;
+  opacity: 1 !important;
+}
+
+.p-top_nav__button:hover,
+.p-ia4_client .p-top_nav__button.p-top_nav__help:hover,
+.p-ia4_client .p-top_nav__feedback:hover {
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-ia4_client .p-top_nav__button.p-top_nav__help:active,
+.p-ia4_client .p-top_nav__feedback:active {
+  background-color: var(--archon-orange-selection) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-ia4_client .p-ia4_top_nav__middle_container .p-top_nav__search__container,
+.p-ia4_top_nav__search_container .c-search__input_and_close .c-search__input_box,
+.p-ia4_top_nav__search_container:not(.p-ia4_top_nav__search_container--has-query)
+  .c-search__input_and_close:not(.c-search__input_and_close--focused)
+  .c-search__input_box {
+  background-color: var(--archon-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
+  color: var(--archon-green) !important;
+}
+
+.p-top_nav__search,
+.p-top_nav__search:hover {
+  background-color: transparent !important;
+  color: var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
+.p-ia4_top_nav__search_container .c-search__input_and_close--focused {
+  box-shadow: 0 0 0 1px var(--archon-green) !important;
+}
+
+.p-ia4_top_nav__search_container .c-search__input_box__icon,
+.p-ia4_top_nav__search_container .ql-editor {
+  color: var(--archon-green) !important;
+}
+
+.p-ia4_top_nav__search_container .ql-placeholder {
+  color: var(--archon-cyan) !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Primary/secondary panes, workspace borders, and headers */
 .p-workspace-layout,
 .p-workspace__primary_view,
 .p-workspace__primary_view_body,
 .p-workspace__primary_view_contents,
 .p-message_pane,
-.p-view_contents {
+.p-view_contents,
+.p-ia4_client .p-view_contents--primary,
+.p-ia4_client .p-view_contents--secondary,
+.p-ia4_client .p-view_contents--split {
   background-color: var(--archon-bg) !important;
   color: var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
+.sk-client-theme--dark
+  .p-ia4_client.p-ia4_client--with-split-view-feature:not(.p-ia4_client--with-ai-apps-split-view-showing)
+  .p-client_workspace__tabpanel {
+  border: 1px solid var(--archon-green) !important;
+}
+
+.p-ia4_client .p-client_workspace__corner_border {
+  border-color: var(--archon-green) !important;
+}
+
+.sk-client-theme--dark .p-ia4_client .p-view_contents--secondary {
+  border-left: 1px solid var(--archon-green) !important;
+}
+
+.sk-client-theme--dark
+  .p-ia4_client
+  .p-view_contents--secondary.nested.p-view_contents--dark-mode-nested {
+  border-top: 1px solid var(--archon-green) !important;
 }
 
 .p-workspace__sidebar,
 .p-channel_sidebar,
-.p-tab_rail {
+.p-ia4_client .p-view_contents--sidebar {
   background-color: var(--archon-bg) !important;
   color: var(--archon-green) !important;
-}
-
-.p-view_header,
-.p-workspace__secondary_view_header,
-.p-message_input,
-.c-wysiwyg_container.p-message_input__input_container_unstyled {
-  background-color: var(--archon-surface) !important;
-  color: var(--archon-green) !important;
-}
-
-.p-workspace__sidebar,
-.p-tab_rail {
   border-right: 1px solid var(--archon-green) !important;
 }
 
-.p-workspace__secondary_view_header,
-.p-view_header {
+.p-view_header,
+.p-flexpane_header,
+.p-flexpane--iap1 .p-flexpane_header,
+.p-workspace__secondary_view_header {
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-green) !important;
   border-bottom: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
 }
 
-.p-message_input,
-.c-wysiwyg_container.p-message_input__input_container_unstyled,
-.c-input_textarea,
-.c-input_text,
-.p-workspace__input {
+.p-ia4_sidebar_header.p-ia4_home_header,
+.p-ia4_sidebar_header.p-ia4_home_header.p-ia4_home_header--with_divider {
+  border-bottom: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
+.p-view_header__title,
+.p-view_header__member_name,
+.p-flexpane__title_container,
+.p-threads_flexpane__header_channel_name {
+  color: var(--archon-green) !important;
+}
+
+/* Left tab rail and bottom control strip (matches VS Code activityBar.*) */
+.p-tab_rail,
+.p-ia4_client--workspace-switcher-rail-visible .p-tab_rail,
+.sk-client-theme--dark .p-ia4_client--workspace-switcher-rail-visible .p-tab_rail {
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
+  border-right: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+.p-tab_rail__button,
+.p-tab_rail__button .c-tabs__tab_content,
+.p-tab_rail__button__icon {
+  background-color: transparent !important;
+  color: var(--archon-green) !important;
+}
+
+.p-tab_rail__button:hover:not(.p-tab_rail__button--setup) .c-tabs__tab_content,
+.p-tab_rail__tab_menu.c-tabs__tab_menu--vertical .c-tabs__tab:not(.c-tabs__tab--active):hover {
+  color: var(--archon-orange) !important;
+}
+
+.p-tab_rail__button:hover:not(.p-tab_rail__button--setup) .p-tab_rail__button__icon {
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-tab_rail__button.p-tab_rail__button--active .c-tabs__tab_content,
+.p-tab_rail__button.p-tab_rail__button--active:hover .c-tabs__tab_content,
+.p-tab_rail__button:active:not(.p-tab_rail__button--setup) .c-tabs__tab_content {
+  color: var(--archon-orange) !important;
+}
+
+.p-tab_rail__button.p-tab_rail__button--active .p-tab_rail__button__icon,
+.p-tab_rail__button.p-tab_rail__button--active:hover .p-tab_rail__button__icon,
+.p-tab_rail__button:active:not(.p-tab_rail__button--setup) .p-tab_rail__button__icon {
+  background-color: var(--archon-orange-selection) !important;
+  border: 1px solid var(--archon-orange) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-control_strip__circle_button {
+  background-color: var(--archon-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--archon-green) !important;
+  color: var(--archon-green) !important;
+}
+
+.p-control_strip__circle_button:hover {
+  background-color: var(--archon-green-hover) !important;
+  background-image: none !important;
+  border-color: var(--archon-green) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-control_strip__circle_button:active,
+.p-control_strip__circle_button.p-control_strip__circle_button--active {
+  background-color: var(--archon-orange-selection) !important;
+  border-color: var(--archon-orange) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-control_strip .p-ia__nav__user__status_icon {
+  background-color: var(--archon-surface) !important;
   border: 1px solid var(--archon-green) !important;
 }
 
+/* Channel sidebar rows: normal green, muted cyan, hover green-tint + orange, selected orange-tint + orange */
 .p-channel_sidebar__channel,
 .p-channel_sidebar__link,
 .p-channel_sidebar__static_list__item,
-.p-channel_sidebar__section_heading,
-.p-tab_rail__button {
+.p-channel_sidebar__section_heading {
   background-color: transparent !important;
   color: var(--archon-green) !important;
+}
+
+.p-channel_sidebar .p-channel_sidebar__channel--muted,
+.p-channel_sidebar .p-channel_sidebar__channel--suggested {
+  color: var(--archon-cyan) !important;
 }
 
 .p-channel_sidebar__channel:hover,
 .p-channel_sidebar__link:hover,
 .p-channel_sidebar__static_list__item:hover,
-.p-channel_sidebar__section_heading:hover,
-.p-tab_rail__button:hover {
+.p-channel_sidebar__section_heading:hover {
   background-color: var(--archon-green-hover) !important;
   color: var(--archon-orange) !important;
 }
 
+.p-channel_sidebar__channel:hover .p-channel_sidebar__name,
+.p-channel_sidebar__link:hover .p-channel_sidebar__name,
+.p-channel_sidebar__channel:hover .p-channel_sidebar__channel_icon_prefix,
+.p-channel_sidebar__link:hover .p-channel_sidebar__channel_icon_prefix {
+  color: var(--archon-orange) !important;
+}
+
 .p-channel_sidebar__channel--selected,
+.p-channel_sidebar__channel--selected:hover,
 .p-channel_sidebar__link--selected,
+.p-channel_sidebar__link--selected:hover,
 .p-channel_sidebar__static_list__item--selected,
-.p-channel_sidebar__section_heading--selected,
-.p-tab_rail__button--active {
+.p-channel_sidebar__section_heading.p-channel_sidebar__section_heading--selected,
+.p-channel_sidebar__section_heading.p-channel_sidebar__section_heading--selected:hover {
   background-color: var(--archon-orange-selection) !important;
+  background-image: none !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-channel_sidebar__channel--selected .p-channel_sidebar__name,
+.p-channel_sidebar__link--selected .p-channel_sidebar__name,
+.p-channel_sidebar__channel--selected .p-channel_sidebar__channel_icon_prefix,
+.p-channel_sidebar__link--selected .p-channel_sidebar__channel_icon_prefix,
+.p-channel_sidebar__channel--selected .p-channel_sidebar__member_label {
   color: var(--archon-orange) !important;
 }
 
 .p-channel_sidebar__channel--selected .p-channel_sidebar__channel_icon_prefix,
 .p-channel_sidebar__channel--selected .p-channel_sidebar__avatar,
-.p-channel_sidebar__channel--selected .c-icon_button,
-.p-tab_rail__button--active .p-tab_rail__button__icon,
-.p-tab_rail__button--active .p-tab_rail__button__icon_inner {
+.p-channel_sidebar__channel--selected .c-icon_button {
   background-color: transparent !important;
 }
 
-.p-message_pane,
+/* Search filter bar, filter pills, search result cards, and promotional/AI banners */
+.p-explorer_controls__button.c-filter-pill--quick-filter,
+.p-search_filter__block_item,
+.p-search_filter__trigger_button {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+  color: var(--archon-green) !important;
+}
+
+.p-explorer_controls__button.c-filter-pill--quick-filter:hover,
+.p-search_filter__block_item:hover,
+.p-search_filter__trigger_button:hover {
+  background-color: var(--archon-green-hover) !important;
+  border-color: var(--archon-green) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-explorer_controls__button.c-filter-pill--active,
+.p-explorer_controls__button.c-filter-pill--active:hover,
+.p-explorer_controls__button.c-filter-pill--active.active,
+.p-explorer_controls__button.c-filter-pill--highlight_active,
+.p-explorer_controls__button.c-filter-pill--highlight_active:hover,
+.c-filter-pill.active {
+  background-color: var(--archon-orange-selection) !important;
+  background-image: none !important;
+  border: 1px solid var(--archon-orange) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-search_filter__divider {
+  background-color: var(--archon-green) !important;
+}
+
+.c-message_group,
+.c-message_group--ia4 {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+  color: var(--archon-green) !important;
+}
+
+.c-message_group:hover,
+.c-message_group--ia4:hover {
+  background-color: var(--archon-focus-bg) !important;
+  background-image: linear-gradient(var(--archon-green-hover), var(--archon-green-hover)) !important;
+  border-color: var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
+.c-search_message__count_pill {
+  background-color: var(--archon-bg) !important;
+  border: 1px solid var(--archon-green) !important;
+  color: var(--archon-green) !important;
+}
+
+.c-search_message__count_pill:hover {
+  background-color: var(--archon-green-hover) !important;
+  border-color: var(--archon-orange) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-message_pane_banner--fixed,
+.p-message_pane_banner--no-margin-fixed,
+.p-message_pane_banner--ephemeral,
+.p-message_pane_banner--gradient,
+.p-message_pane_banner--radial_gradient,
+.p-upgrades_alert_banner,
+.p-upgrades_alert_banner--purple,
+.p-slack_ai_search_nux_banner,
+.p-slack_ai_search_answers_nfx_banner {
+  background: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+  color: var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
+/* Messages, sender names, timestamps, mentions, highlights, reactions, code, and links */
 .p-message_pane .c-message_kit__message,
 .p-message_pane .c-message_kit__text,
-.p-channel_sidebar__name,
-.p-view_header__title,
-.p-workspace__secondary_view_header {
+.c-message__sender,
+.c-message__sender .c-message__sender_button,
+.c-search_message__sender,
+.c-search_message__sender .c-search_message__sender_button,
+.c-search_message__body,
+.c-timestamp,
+.c-timestamp__label,
+.c-message_group__header,
+.c-search_message__content_header--compact .c-message_group__header_name {
   color: var(--archon-green) !important;
 }
 
-.p-message_input__input_container_unstyled,
-.c-wysiwyg_container.p-message_input__input_container_unstyled,
-.c-input_textarea,
-.c-input_text,
-.p-workspace__input,
-.ql-editor {
+.c-message_kit__background--hovered {
+  background-color: var(--archon-focus-bg) !important;
+}
+
+.c-message_list__day_divider__line {
+  border-top: 1px solid var(--archon-green) !important;
+}
+
+.c-message_list__day_divider__label__pill {
   background-color: var(--archon-surface) !important;
-  color: var(--archon-green) !important;
-  caret-color: var(--archon-green) !important;
-}
-
-.p-message_input__input_container_unstyled ::placeholder,
-.c-input_textarea::placeholder,
-.c-input_text::placeholder,
-.p-workspace__input::placeholder,
-.ql-editor.ql-blank::before {
-  color: var(--archon-cyan) !important;
-}
-
-.c-button,
-.c-icon_button,
-.p-tab_rail__button {
+  border: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
   color: var(--archon-green) !important;
 }
 
-.c-button--primary {
-  background-color: var(--archon-green) !important;
-  color: var(--archon-bg) !important;
+.c-member_slug--link,
+.c-mrkdwn__user_group--link,
+.c-member_slug--search-filter {
+  background-color: var(--archon-blue-tint) !important;
+  color: var(--archon-blue) !important;
 }
 
-.c-button--primary:hover {
-  background-color: var(--archon-orange) !important;
-  color: var(--archon-bg) !important;
+.c-member_slug--link:hover,
+.c-mrkdwn__user_group--link:hover,
+.c-member_slug--search-filter:hover {
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+}
+
+.c-member_slug--mention,
+.c-member_slug--mention:hover,
+.sk-client-theme--dark .c-member_slug--mention,
+.sk-client-theme--dark .c-member_slug--mention:hover,
+.c-mrkdwn__mention,
+.c-mrkdwn__mention:hover,
+.c-mrkdwn__broadcast--mention,
+.c-mrkdwn__broadcast--mention:hover,
+.c-mrkdwn__user_group--mention,
+.c-mrkdwn__user_group--mention:hover,
+.c-mrkdwn__highlight,
+.sk-client-theme--dark .c-mrkdwn__highlight {
+  background-color: var(--archon-orange-match) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-threads_flexpane .c-mrkdwn__highlight--find-in-thread,
+.client_dark_theme .p-threads_flexpane .c-mrkdwn__highlight--find-in-thread {
+  background-color: var(--archon-match-highlight-bg) !important;
+  color: var(--archon-green) !important;
+}
+
+.c-reaction,
+.c-reaction_add,
+.c-reaction_expand {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
+  color: var(--archon-green) !important;
+}
+
+.c-reaction:hover,
+.c-reaction_add:hover,
+.c-reaction_expand:hover {
+  background-color: var(--archon-green-hover) !important;
+  border-color: var(--archon-orange) !important;
+  box-shadow: none !important;
+  color: var(--archon-orange) !important;
+}
+
+.c-reaction--reacted,
+.c-reaction--reacted:is(:hover, :focus),
+.sk-client-theme--dark .c-reaction--reacted,
+.c-reaction_expand--reacted,
+.c-reaction_expand--reacted:is(:hover, :focus),
+.sk-client-theme--dark .c-reaction_expand--reacted {
+  background-color: var(--archon-orange-selection) !important;
+  border: 1px solid var(--archon-orange) !important;
+  box-shadow: none !important;
+  color: var(--archon-orange) !important;
+}
+
+.c-reaction_add:is(:hover, :focus) .c-reaction_add__bg {
+  color: var(--archon-orange) !important;
 }
 
 .c-message_kit__text a,
-.c-link {
+.c-link:not(.c-button),
+.c-link--button,
+.p-search_filter__select-label-highlight-sort {
   color: var(--archon-blue) !important;
 }
 
 .c-message_kit__text a:hover,
-.c-link:hover {
+.c-link:not(.c-button):hover,
+.c-link--button:hover,
+.p-search_filter__select-label-highlight-sort:hover,
+.p-search_filter__select-label-highlight-sort--open {
   color: var(--archon-orange) !important;
 }
 
+.c-mrkdwn__code,
+.sk-client-theme--dark .c-mrkdwn__code,
+.c-mrkdwn__pre,
 .c-message_kit__text code,
 .c-message_kit__text pre {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+  color: var(--archon-cyan) !important;
+}
+
+/* Composer, formatting bar, inputs, checkboxes, and placeholders (clears grayscale() on .ql-placeholder) */
+.c-wysiwyg_container,
+.c-wysiwyg_container--theme_dark,
+.c-wysiwyg_container--theme_dark_bordered,
+.c-wysiwyg_container--theme_light_bordered,
+.c-wysiwyg_container.p-message_input__input_container_unstyled,
+.c-basic_container--bordered,
+.c-texty_input,
+.c-input_textarea,
+.c-input_text,
+.c-select_button,
+.c-select_input,
+.c-filter_input {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+  color: var(--archon-green) !important;
+  caret-color: var(--archon-green-cursor) !important;
+}
+
+.c-wysiwyg_container--theme_dark_bordered:focus-within,
+.c-wysiwyg_container--theme_light_bordered:focus-within,
+.c-wysiwyg_container.c-basic_container--bordered.c-wysiwyg_container--input_focused,
+.c-wysiwyg_container.p-message_input__input_container_unstyled:focus-within,
+.c-basic_container--bordered:focus-within,
+.c-texty_input.focus,
+.c-input_text:focus,
+.c-input_textarea:focus,
+.c-select_button:focus,
+.c-select_input:focus,
+.c-filter_input.c-filter_input--active {
+  border-color: var(--archon-green) !important;
+  box-shadow: 0 0 0 1px var(--archon-green) !important;
+}
+
+.c-wysiwyg_container__formatting {
+  background-color: var(--archon-surface) !important;
+  border-bottom: 1px solid var(--archon-green) !important;
+}
+
+.p-composer__separator,
+.c-wysiwyg_container__footer_divider {
+  border-left: 1px solid var(--archon-green) !important;
+}
+
+.p-composer__button--sticky.c-icon_button {
+  color: var(--archon-green) !important;
+}
+
+.p-composer__button--sticky.c-icon_button:not([disabled]):hover {
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-composer__button--sticky.c-icon_button[aria-pressed="true"],
+.p-composer__button--sticky.c-icon_button[aria-checked="true"] {
+  background-color: var(--archon-orange-selection) !important;
+  color: var(--archon-orange) !important;
+}
+
+.p-composer__button--sticky.c-icon_button[disabled],
+.p-composer__button--sticky.c-icon_button[disabled]:hover {
+  color: var(--archon-cyan) !important;
+}
+
+.p-composer__body--floating,
+.p-composer__button--floating.c-basic-select,
+.p-composer__button--floating.c-icon_button {
+  background-color: var(--archon-surface) !important;
+  border-color: var(--archon-green) !important;
+  color: var(--archon-green) !important;
+  box-shadow: 0 0 0 1px var(--archon-green) !important;
+}
+
+.p-composer__button--floating.c-basic-select:hover,
+.p-composer__button--floating.c-icon_button:hover {
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+}
+
+.ql-editor {
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-green) !important;
+  caret-color: var(--archon-green-cursor) !important;
+}
+
+.c-texty_input .ql-placeholder,
+.c-texty_input_unstyled__container .ql-placeholder,
+.c-wysiwyg_container .ql-placeholder,
+.ql-editor.ql-blank::before,
+.c-input_text::placeholder,
+.c-input_textarea::placeholder,
+.c-select_input::placeholder,
+.c-select_button__placeholder,
+.c-filter_input__input[type="text"]::placeholder {
+  color: var(--archon-cyan) !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+.c-input_checkbox,
+.p-checkboxes_element .c-input_checkbox {
+  accent-color: var(--archon-green) !important;
+  background-color: var(--archon-checkbox-bg) !important;
+  border: 1px solid var(--archon-green) !important;
+}
+
+.p-checkboxes_element .c-input_checkbox:is(:checked, :indeterminate) {
+  background-color: var(--archon-checkbox-bg) !important;
+  border: 1px solid var(--archon-green) !important;
+}
+
+.p-checkboxes_element .c-input_checkbox:is(:checked, :indeterminate):before {
+  background-color: var(--archon-green) !important;
+}
+
+.p-threads_footer__input_container__broadcast_controls,
+.p-threads_footer__input_container__broadcast_controls__label {
+  color: var(--archon-green) !important;
+}
+
+.c-wysiwyg_container__button--send,
+.c-wysiwyg_container__button--send_options,
+.c-wysiwyg_container__button--send_text {
+  background-color: var(--archon-green) !important;
+  color: var(--archon-bg) !important;
+}
+
+.c-wysiwyg_container__button--send:hover,
+.c-wysiwyg_container__button--send_options:hover,
+.c-wysiwyg_container__button--send_text:hover {
+  background-color: var(--archon-orange) !important;
+  color: var(--archon-bg) !important;
+}
+
+.c-wysiwyg_container__button--send.c-button--disabled,
+.c-wysiwyg_container__button--send_options.c-button--disabled,
+.c-wysiwyg_container__button--send_text.c-button--disabled,
+.c-wysiwyg_container__button--send_text.c-button--disabled:hover {
   background-color: var(--archon-surface) !important;
   color: var(--archon-cyan) !important;
 }
 
+/* Buttons and icon buttons */
+.c-button--outline,
+.c-icon_button--outline,
+.c-icon_button--type_outline,
+.c-icon_button--type_outline:link {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+  color: var(--archon-green) !important;
+}
+
+.c-button--outline:hover,
+.c-icon_button--outline:hover,
+.c-icon_button--type_outline:hover,
+.c-icon_button--type_outline:link:hover {
+  background-color: var(--archon-green-hover) !important;
+  border-color: var(--archon-green) !important;
+  color: var(--archon-orange) !important;
+  box-shadow: none !important;
+}
+
+.c-button--ghost,
+.c-icon_button--default,
+.c-icon_button--ghost,
+.c-icon_button--light {
+  color: var(--archon-green) !important;
+}
+
+.c-button--ghost:hover,
+.c-icon_button--default:hover,
+.c-icon_button--ghost:hover,
+.c-icon_button--light:hover {
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+}
+
+.c-button--primary,
+.c-button--primary:any-link,
+.c-icon_button--primary,
+.c-icon_button--primary:link {
+  background-color: var(--archon-green) !important;
+  background-image: none !important;
+  border: 1px solid var(--archon-green) !important;
+  color: var(--archon-bg) !important;
+}
+
+.c-button--primary:hover,
+.c-icon_button--primary:hover,
+.c-icon_button--primary:link:hover {
+  background-color: var(--archon-orange) !important;
+  background-image: none !important;
+  border-color: var(--archon-orange) !important;
+  color: var(--archon-bg) !important;
+}
+
+.c-button--danger,
+.c-button--danger:any-link,
+.c-icon_button--danger,
+.c-icon_button--danger:link {
+  background-color: var(--archon-red) !important;
+  background-image: none !important;
+  border: 1px solid var(--archon-red) !important;
+  color: var(--archon-bg) !important;
+}
+
+.c-button--danger:hover,
+.c-icon_button--danger:hover,
+.c-icon_button--danger:link:hover {
+  background-color: var(--archon-orange) !important;
+  background-image: none !important;
+  border-color: var(--archon-orange) !important;
+  color: var(--archon-bg) !important;
+}
+
+.c-button--disabled,
+.c-button--disabled:is(:hover, :active, :focus) {
+  background-color: var(--archon-surface) !important;
+  border-color: var(--archon-green-muted) !important;
+  color: var(--archon-cyan) !important;
+}
+
+/* Focus rings (matches VS Code focusBorder) */
+.c-button--focus-visible:focus,
+.c-link--focus-visible:focus,
+.c-input_checkbox--focus-visible:focus,
+.c-tabs__tab.c-button--focus-visible:focus,
+.p-ia4_client .p-view_contents--primary:focus-visible,
+.p-ia4_client .p-view_contents--secondary:focus-visible {
+  box-shadow: 0 0 0 1px var(--archon-green) !important;
+  outline: none !important;
+}
+
+/* Tabs */
+.c-tabs__tab_menu {
+  box-shadow: inset 0 -1px 0 0 var(--archon-green) !important;
+}
+
+.c-tabs__tab {
+  color: var(--archon-cyan) !important;
+}
+
+.c-tabs__tab:not(.c-tabs__tab--disabled):hover {
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+}
+
+.c-tabs__tab.c-tabs__tab--active,
+.c-tabs__tab:active {
+  color: var(--archon-orange) !important;
+  box-shadow: inset 0 -2px 0 0 var(--archon-orange) !important;
+}
+
+.c-tabs__tab_menu--vertical .c-tabs__tab.c-tabs__tab--active,
+.c-tabs__tab_menu--vertical .c-tabs__tab.c-tabs__tab--active:hover {
+  background-color: var(--archon-orange-selection) !important;
+  color: var(--archon-orange) !important;
+  box-shadow: none !important;
+}
+
+/* Tooltips, menus, modals, and dialogs (never style full-screen .c-popover wrapper) */
 .c-tooltip__tip {
   --sk_tooltip-background: var(--archon-surface);
 
@@ -212,12 +1105,18 @@ body {
   box-shadow: none !important;
 }
 
-.c-menu_item__button {
+.c-menu_separator__separator {
+  border-top: 1px solid var(--archon-green) !important;
+}
+
+.c-menu_item__button,
+.c-menu_item__icon {
   color: var(--archon-green) !important;
 }
 
 .c-menu_item__button:hover,
-.c-menu_item__button--highlighted {
+.c-menu_item__button--highlighted,
+:is(.c-menu_item__button--highlighted, .no_touch .c-menu_item__button--highlighted) {
   background-color: var(--archon-green-hover) !important;
   color: var(--archon-orange) !important;
 }
@@ -225,17 +1124,116 @@ body {
 .c-menu_item__button:hover .c-menu_item__icon,
 .c-menu_item__button--highlighted .c-menu_item__icon,
 .c-menu_item__button:hover .c-menu_item__description,
-.c-menu_item__button--highlighted .c-menu_item__description {
+.c-menu_item__button--highlighted .c-menu_item__description,
+.c-menu_item__button--highlighted .c-menu_item__shortcut,
+.c-menu_item__button--highlighted .c-menu_item__link_icon {
   color: var(--archon-orange) !important;
 }
 
+.c-menu_item__button--danger,
+.c-menu_item__button--danger .c-icon,
+.c-menu_item__button--danger .c-menu_item__icon,
+.c-menu_item__button--danger .c-menu_item__description {
+  color: var(--archon-red) !important;
+}
+
+.c-menu_item__button--danger.c-menu_item__button--highlighted {
+  background-color: var(--archon-red) !important;
+  color: var(--archon-bg) !important;
+}
+
+.c-menu_item__button--danger.c-menu_item__button--highlighted .c-icon,
+.c-menu_item__button--danger.c-menu_item__button--highlighted .c-menu_item__icon,
+.c-menu_item__button--danger.c-menu_item__button--highlighted .c-menu_item__description {
+  color: var(--archon-bg) !important;
+}
+
+.c-menu_item__button--disabled,
+.c-menu_item__button--disabled .c-icon,
+.c-menu_item__button--disabled .c-menu_item__icon,
+.c-menu_item__button--disabled .c-menu_item__description {
+  color: var(--archon-cyan) !important;
+}
+
+.c-sk-modal,
+.c-dialog__content {
+  background-color: var(--archon-bg) !important;
+  border: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
+  color: var(--archon-green) !important;
+}
+
+.c-sk-modal_header,
+.c-sk-modal_footer,
+.c-dialog__header,
+.c-dialog__footer {
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-green) !important;
+}
+
+.c-sk-modal_header,
+.c-dialog__header {
+  border-bottom: 1px solid var(--archon-green) !important;
+}
+
+.c-sk-modal_footer,
+.c-dialog__footer {
+  border-top: 1px solid var(--archon-green) !important;
+}
+
+.c-pillow_file {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+}
+
+/* Badges and banners */
 .c-badge--education,
 .c-badge--inverse_education,
-.c-badge--blue {
+.c-badge--blue,
+.c-badge--themed,
+.c-badge--inverse_themed,
+.c-badge--white {
   background-color: var(--archon-green) !important;
   color: var(--archon-bg) !important;
 }
 
+.c-badge--red,
+.p-top_nav__help__badge {
+  background-color: var(--archon-red) !important;
+  color: var(--archon-bg) !important;
+}
+
+.c-app_badge,
+.c-app_label {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+  color: var(--archon-cyan) !important;
+}
+
+.p-pro_badge--purple {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-purple) !important;
+  color: var(--archon-purple) !important;
+}
+
+.c-banner--info,
+.c-banner--success,
+.c-banner--themed {
+  background-color: var(--archon-green) !important;
+  color: var(--archon-bg) !important;
+}
+
+.c-banner--warning {
+  background-color: var(--archon-yellow) !important;
+  color: var(--archon-bg) !important;
+}
+
+.c-banner--urgent {
+  background-color: var(--archon-red) !important;
+  color: var(--archon-bg) !important;
+}
+
+/* Emoji controls and UI icons (never recolor user avatars, photos, or attachments) */
 .c-emoji {
   filter: grayscale(1) sepia(1) saturate(3) hue-rotate(65deg);
 }
@@ -252,15 +1250,73 @@ body {
   color: var(--archon-green) !important;
 }
 
+.c-emoji__emoji-tooltip .c-emoji__large,
+.c-emoji__emoji-tooltip .c-emoji__larger,
+.c-reaction__tip--emoji .c-emoji__large,
+.c-reaction__tip--emoji .c-emoji__larger {
+  background-color: var(--archon-surface) !important;
+}
+
+.c-menu.p-emoji_picker {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
+.p-emoji_picker__list_container {
+  background-color: var(--archon-bg) !important;
+}
+
+.p-emoji_picker__list_item:hover,
+.p-emoji_picker__list_item.key_selection {
+  background-color: var(--archon-green-hover) !important;
+}
+
+.c-menu.p-emoji_picker.p-emoji_picker--style-v2 .c-tabs__tab.c-tabs__tab--active,
+.c-menu.p-emoji_picker.p-emoji_picker--style-v2 .c-tabs__tab:active {
+  background-color: var(--archon-orange-selection) !important;
+  color: var(--archon-orange) !important;
+}
+
+.c-wysiwyg_container__button--emoji:after {
+  background-color: var(--archon-yellow) !important;
+}
+
+/* Square corners everywhere */
 *,
 *::before,
 *::after {
   border-radius: 0 !important;
 }
 
-::selection {
-  background-color: #1b4e2ad6 !important;
+/* Text selection (overrides Slack's dark-composer #9a9c9e selection too) */
+::selection,
+.p-threads_footer__input.p-message_input.p-message_input--dark ::selection,
+.p-workspace__input.p-message_input.p-message_input--dark ::selection {
+  background-color: var(--archon-selection-bg) !important;
   color: var(--archon-orange) !important;
+}
+
+.p-window--blurred ::selection {
+  background-color: var(--archon-selection-inactive-bg) !important;
+  color: var(--archon-orange) !important;
+}
+
+/* Scrollbars (matches VS Code scrollbarSlider.*) */
+.c-scrollbar__track {
+  background-color: var(--archon-surface) !important;
+}
+
+.c-scrollbar__bar {
+  background-color: var(--archon-green-slider) !important;
+}
+
+.c-scrollbar:hover .c-scrollbar__bar {
+  background-color: var(--archon-green) !important;
+}
+
+.c-scrollbar__bar:active {
+  background-color: var(--archon-orange) !important;
 }
 
 ::-webkit-scrollbar {
@@ -273,9 +1329,13 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: var(--archon-green) !important;
+  background-color: var(--archon-green-slider) !important;
 }
 
 ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--archon-green) !important;
+}
+
+::-webkit-scrollbar-thumb:active {
   background-color: var(--archon-orange) !important;
 }

@@ -34,6 +34,12 @@ def fail(message: str) -> None:
     raise SystemExit(message)
 
 
+def needs_root(asar_path: Path) -> bool:
+    if os.geteuid() == 0:
+        return False
+    return not (os.access(asar_path, os.W_OK) and os.access(asar_path.parent, os.W_OK))
+
+
 def run_as_root() -> None:
     if os.geteuid() == 0:
         return
@@ -176,13 +182,14 @@ def verify_archive(data: bytes, css_literal: bytes) -> None:
 
 
 def main() -> None:
-    run_as_root()
     if slack_is_running():
         fail("Quit Slack completely, then run this updater again.")
     if not ASAR_PATH.is_file():
         fail(f"Slack archive not found: {ASAR_PATH}")
     if not THEME_PATH.is_file():
         fail(f"Theme file not found: {THEME_PATH}")
+    if needs_root(ASAR_PATH):
+        run_as_root()
 
     original_stat = ASAR_PATH.stat()
     original = ASAR_PATH.read_bytes()
@@ -238,7 +245,8 @@ def main() -> None:
             staged.write(updated)
             staged.flush()
             os.fsync(staged.fileno())
-            os.fchown(staged.fileno(), original_stat.st_uid, original_stat.st_gid)
+            if os.geteuid() == 0:
+                os.fchown(staged.fileno(), original_stat.st_uid, original_stat.st_gid)
             os.fchmod(staged.fileno(), stat.S_IMODE(original_stat.st_mode))
         verify_archive(temporary_path.read_bytes(), css_literal.encode("utf-8"))
         shutil.copy2(ASAR_PATH, backup_path)
