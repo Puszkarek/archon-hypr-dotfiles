@@ -24,6 +24,7 @@
   --archon-orange-match: #ffa96b55;
   --archon-cyan: #36d6c3;
   --archon-cyan-rgb: 54, 214, 195;
+  --archon-teal: #299a82;
   --archon-teal-rgb: 41, 154, 130;
   --archon-teal-tint: #299a827c;
   --archon-blue: #5494fc;
@@ -591,24 +592,55 @@ body {
   border: 1px solid var(--archon-green) !important;
 }
 
-/* Channel sidebar rows: normal green, muted cyan, hover green-tint + orange, selected orange-tint + orange */
+/* Channel sidebar hierarchy: cyan sections, yellow unreads, green reads (teal prefix icons), muted secondary rows */
 .p-channel_sidebar__channel,
 .p-channel_sidebar__link,
-.p-channel_sidebar__static_list__item,
-.p-channel_sidebar__section_heading {
+.p-channel_sidebar__static_list__item {
   background-color: transparent !important;
   color: var(--archon-green) !important;
 }
 
-.p-channel_sidebar .p-channel_sidebar__channel--muted,
-.p-channel_sidebar .p-channel_sidebar__channel--suggested {
+.p-channel_sidebar__section_heading {
+  background-color: transparent !important;
   color: var(--archon-cyan) !important;
+}
+
+.p-channel_sidebar__channel_icon_prefix {
+  color: var(--archon-teal) !important;
+}
+
+.p-channel_sidebar__link--page .p-channel_sidebar__link__icon,
+.p-channel_sidebar__link--all-threads .p-channel_sidebar__link__icon {
+  color: var(--archon-cyan) !important;
+}
+
+.p-channel_sidebar__channel--unread,
+.p-channel_sidebar__channel--unread .p-channel_sidebar__name,
+.p-channel_sidebar__channel--unread .p-channel_sidebar__channel_icon_prefix,
+.p-channel_sidebar__link--unread,
+.p-channel_sidebar__link--unread .p-channel_sidebar__name,
+.p-channel_sidebar__link--unread .p-channel_sidebar__link__icon {
+  color: var(--archon-yellow) !important;
+}
+
+.p-channel_sidebar .p-channel_sidebar__channel--muted,
+.p-channel_sidebar .p-channel_sidebar__channel--muted .p-channel_sidebar__name,
+.p-channel_sidebar .p-channel_sidebar__channel--muted .p-channel_sidebar__channel_icon_prefix,
+.p-channel_sidebar__channel--unread.p-channel_sidebar__channel--muted,
+.p-channel_sidebar__channel--unread.p-channel_sidebar__channel--muted .p-channel_sidebar__name,
+.p-channel_sidebar__channel--unread.p-channel_sidebar__channel--muted .p-channel_sidebar__channel_icon_prefix,
+.p-channel_sidebar .p-channel_sidebar__channel--suggested,
+.p-channel_sidebar__link--add-more-items,
+.p-channel_sidebar__link--add-more-items .p-channel_sidebar__link__icon,
+.p-channel_sidebar__cta {
+  color: var(--archon-green-muted) !important;
 }
 
 .p-channel_sidebar__channel:hover,
 .p-channel_sidebar__link:hover,
 .p-channel_sidebar__static_list__item:hover,
-.p-channel_sidebar__section_heading:hover {
+.p-channel_sidebar__section_heading:hover,
+.p-channel_sidebar__cta:hover {
   background-color: var(--archon-green-hover) !important;
   color: var(--archon-orange) !important;
 }
@@ -616,7 +648,8 @@ body {
 .p-channel_sidebar__channel:hover .p-channel_sidebar__name,
 .p-channel_sidebar__link:hover .p-channel_sidebar__name,
 .p-channel_sidebar__channel:hover .p-channel_sidebar__channel_icon_prefix,
-.p-channel_sidebar__link:hover .p-channel_sidebar__channel_icon_prefix {
+.p-channel_sidebar__link:hover .p-channel_sidebar__channel_icon_prefix,
+.p-channel_sidebar__link:hover .p-channel_sidebar__link__icon {
   color: var(--archon-orange) !important;
 }
 
@@ -636,6 +669,7 @@ body {
 .p-channel_sidebar__link--selected .p-channel_sidebar__name,
 .p-channel_sidebar__channel--selected .p-channel_sidebar__channel_icon_prefix,
 .p-channel_sidebar__link--selected .p-channel_sidebar__channel_icon_prefix,
+.p-channel_sidebar__link--selected .p-channel_sidebar__link__icon,
 .p-channel_sidebar__channel--selected .p-channel_sidebar__member_label {
   color: var(--archon-orange) !important;
 }
@@ -762,6 +796,14 @@ body {
   background-color: var(--archon-focus-bg) !important;
 }
 
+.p-message_pane_message__active_thread,
+.p-message_pane_message__active_thread--themed {
+  background-color: var(--archon-surface) !important;
+  border-top: 1px solid var(--archon-green) !important;
+  border-bottom: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
 .c-message_list__day_divider__line {
   border-top: 1px solid var(--archon-green) !important;
 }
@@ -839,7 +881,13 @@ body {
   color: var(--archon-orange) !important;
 }
 
-.c-reaction_add:is(:hover, :focus) .c-reaction_add__bg {
+.c-reaction_add:is(:hover, :focus) .c-reaction_add__bg,
+.sk-client-theme--dark .c-reaction_add:is(:hover, :focus) .c-reaction_add__bg {
+  color: transparent !important;
+}
+
+.c-reaction_add:is(:hover, :focus) .c-reaction_add__fg,
+.sk-client-theme--dark .c-reaction_add:is(:hover, :focus) .c-reaction_add__fg {
   color: var(--archon-orange) !important;
 }
 
@@ -1257,6 +1305,33 @@ body {
   color: var(--archon-orange) !important;
 }
 
+.c-search_autocomplete__suggestion_item--selected,
+.c-search_autocomplete__suggestion_item--selected .c-base_list_entity--highlight-dark,
+.c-search_autocomplete__suggestion_item--selected .c-search_autocomplete__suggestion_item_metadata,
+.c-search_autocomplete__suggestion_item--selected .c-member__secondary-name,
+.c-search_autocomplete__suggestion_item--selected .c-icon {
+  color: var(--archon-orange) !important;
+}
+
+.c-search_autocomplete__suggestion_item--selected .c-base_list_entity--highlight-dark,
+.c-search_autocomplete__suggestion_item--selected .c-base_inline_entity--highlight-dark,
+.c-search_autocomplete__suggestion_item--selected .c-base_entity__avatar-container,
+.c-search_autocomplete__quick_message_item--selected .c-base_entity__avatar-container,
+.c-select_options_list__option--active .c-base_list_entity--highlight-dark,
+.c-select_options_list__option--active .c-base_inline_entity--highlight-dark {
+  background-color: transparent !important;
+}
+
+/* Crop rounded-corner matte pixels out of square-clipped workspace icons without adding a border */
+.c-team_icon {
+  background-position: center !important;
+  background-size: 112% !important;
+}
+
+.p-account_switcher__team_icon {
+  box-shadow: none !important;
+}
+
 .c-menu_separator__separator {
   border-top: 1px solid var(--archon-green) !important;
 }
@@ -1391,9 +1466,20 @@ body {
   color: var(--archon-bg) !important;
 }
 
-/* Emoji controls and UI icons (never recolor user avatars, photos, or attachments) */
+/* Emoji controls and UI icons (never recolor user avatars, photos, attachments, or status emojis) */
 .c-emoji {
   filter: grayscale(1) sepia(1) saturate(3) hue-rotate(65deg);
+}
+
+.c-custom_status .c-emoji,
+.c-custom_status__emoji_in_member_profile .c-emoji,
+.c-member__current-status .c-emoji,
+.p-ia__nav__user__status_icon .c-emoji,
+.p-channel_sidebar__channel_custom_status .c-emoji,
+.p-channel_sidebar__custom_status .c-emoji,
+.p-control_strip__user_tooltip--status .c-emoji,
+.p-contact_profile_flexpane__slack_status_card .c-emoji {
+  filter: none !important;
 }
 
 .c-emoji__unicode,
@@ -1423,6 +1509,15 @@ body {
 
 .p-emoji_picker__list_container {
   background-color: var(--archon-surface) !important;
+}
+
+.p-emoji_picker__footer {
+  background-color: var(--archon-surface) !important;
+  border-top: 1px solid var(--archon-green) !important;
+}
+
+.p-emoji_picker__handy_rxns {
+  border-bottom: 1px solid var(--archon-green) !important;
 }
 
 .p-emoji_picker__list_item:hover,
