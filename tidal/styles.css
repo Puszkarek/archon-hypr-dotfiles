@@ -1,12 +1,12 @@
 /* ==========================================================================
    Archon Grid — Tidal Hi-Fi Theme
    Palette sourced verbatim from vscode-theme/themes/color-theme.json.
-   Install into ~/.config/tidal-hifi/themes/archon-grid.css via ./apply-theme.sh
    ========================================================================== */
 
 :root,
-html {
-  color-scheme: dark;
+html,
+body {
+  color-scheme: dark !important;
 
   /* Exact Archon Grid palette (verbatim from vscode-theme/themes/color-theme.json) */
   --archon-bg: #23232d;
@@ -27,70 +27,88 @@ html {
   --archon-red: #ff6b6b;
   --archon-purple: #9d72ff;
   --archon-sage: #b5ccba;
+  --archon-text: #aee29e;
   --archon-modal-overlay: #00000050;
 
   /* Tidal Hi-Fi built-in theme variables */
-  --sidebar-background: var(--archon-surface);
-  --sidebar-hover-background: var(--archon-green-hover);
-  --sidebar-menu-top-text: var(--archon-cyan);
-  --sidebar-menu-playlist-text: var(--archon-cyan);
-  --search-background: var(--archon-surface);
-  --main-background: var(--archon-bg);
-  --main-navigation-control-background: var(--archon-surface);
-  --main-feed-button-background: var(--archon-surface);
-  --player-control-background: var(--archon-surface);
-  --player-control-active-button: var(--archon-orange);
-  --player-progress-bar: var(--archon-orange);
-  --indicator-hifi-background: var(--archon-yellow);
-  --indicator-hifi-span: var(--archon-surface);
-  --player-control-favorite: var(--archon-red);
-  --search-dialog-background: var(--archon-surface);
-  --right-queue-background: var(--archon-surface);
+  --sidebar-background: var(--archon-surface) !important;
+  --sidebar-hover-background: var(--archon-green-hover) !important;
+  --sidebar-menu-top-text: var(--archon-cyan) !important;
+  --sidebar-menu-playlist-text: var(--archon-green) !important;
+  --search-background: var(--archon-bg) !important;
+  --main-background: var(--archon-bg) !important;
+  --main-navigation-control-background: var(--archon-surface) !important;
+  --main-feed-button-background: var(--archon-surface) !important;
+  --player-control-background: var(--archon-surface) !important;
+  --player-control-active-button: var(--archon-orange) !important;
+  --player-progress-bar: var(--archon-orange) !important;
+  --indicator-hifi-background: var(--archon-yellow) !important;
+  --indicator-hifi-span: var(--archon-surface) !important;
+  --player-control-favorite: var(--archon-red) !important;
+  --search-dialog-background: var(--archon-surface) !important;
+  --right-queue-background: var(--archon-surface) !important;
 
   /* Tidal Market / divider tokens */
-  --market-divider-fill-color: var(--archon-green-muted);
-  --market-header-divider-color: var(--archon-green);
-  --market-core-divider-10-color: var(--archon-green-muted);
-  --market-core-divider-20-color: var(--archon-green);
-  --market-row-normal-state-separator-color: var(--archon-green-muted);
-  --market-row-hover-state-separator-color: var(--archon-green);
-  --market-row-hover-state-bg-color: var(--archon-green-hover);
-  --market-row-normal-state-bg-color: transparent;
-  --market-button-focus-ring-color: var(--archon-orange);
-  --market-core-focus-ring-color: var(--archon-orange);
+  --market-divider-fill-color: var(--archon-green-muted) !important;
+  --market-header-divider-color: var(--archon-green) !important;
+  --market-core-divider-10-color: var(--archon-green-muted) !important;
+  --market-core-divider-20-color: var(--archon-green) !important;
+  --market-row-normal-state-separator-color: var(--archon-green-muted) !important;
+  --market-row-hover-state-separator-color: var(--archon-green) !important;
+  --market-row-hover-state-bg-color: var(--archon-green-hover) !important;
+  --market-row-normal-state-bg-color: transparent !important;
+  --market-button-focus-ring-color: var(--archon-orange) !important;
+  --market-core-focus-ring-color: var(--archon-orange) !important;
 
   /* Tidal Wave design-system tokens */
-  --wave-color-solid-base-fill: var(--archon-bg);
-  --wave-color-solid-base-bright: var(--archon-surface);
-  --wave-color-solid-base-brighter: var(--archon-focus-bg);
-  --wave-color-solid-base-brightest: var(--archon-green-hover);
-  --wave-color-solid-contrast-fill: var(--archon-green);
-  --wave-color-solid-contrast-dark: var(--archon-green);
-  --wave-color-solid-contrast-darker: var(--archon-cyan);
-  --wave-color-solid-contrast-darkest: var(--archon-sage);
-  --wave-color-solid-accent-fill: var(--archon-orange);
-  --wave-color-solid-rainbow-yellow-fill: var(--archon-yellow);
-  --wave-color-opacity-base-bright-low: var(--archon-surface);
-  --wave-color-opacity-contrast-fill-ultra-low: var(--archon-green-hover);
-  --wave-color-opacity-contrast-fill-low: var(--archon-green-hover);
-  --wave-color-opacity-contrast-fill-medium: var(--archon-green-muted);
-  --wave-color-opacity-contrast-fill-high: var(--archon-green);
-  --wave-border-radius-xs: 0px;
-  --wave-border-radius-sm: 0px;
-  --wave-border-radius-md: 0px;
-  --wave-border-radius-lg: 0px;
-  --wave-border-radius-full: 0px;
+  --wave-color-solid-base-fill: var(--archon-bg) !important;
+  --wave-color-solid-base-bright: var(--archon-surface) !important;
+  --wave-color-solid-base-brighter: var(--archon-focus-bg) !important;
+  --wave-color-solid-base-brightest: var(--archon-green-hover) !important;
+  --wave-color-material-dark: var(--archon-surface) !important;
+  --wave-color-material-light: var(--archon-bg) !important;
+  --wave-color-solid-contrast-fill: var(--archon-green) !important;
+  --wave-color-solid-contrast-dark: var(--archon-green) !important;
+  --wave-color-solid-contrast-darker: var(--archon-cyan) !important;
+  --wave-color-solid-contrast-darkest: var(--archon-sage) !important;
+  --wave-color-text-main: var(--archon-green) !important;
+  --wave-color-text-secondary: var(--archon-cyan) !important;
+  --wave-color-text-tertiary: var(--archon-sage) !important;
+  --wave-color-solid-accent-fill: var(--archon-orange) !important;
+  --wave-color-solid-rainbow-yellow-fill: var(--archon-yellow) !important;
+  --wave-color-solid-warning-fill: var(--archon-yellow) !important;
+  --wave-color-solid-error-fill: var(--archon-red) !important;
+  --wave-color-solid-red-fill: var(--archon-red) !important;
+  --wave-color-opacity-base-bright-low: var(--archon-surface) !important;
+  --wave-color-opacity-base-bright-medium: var(--archon-surface) !important;
+  --wave-color-opacity-base-bright-high: var(--archon-surface) !important;
+  --wave-color-opacity-contrast-fill-ultra-low: var(--archon-surface) !important;
+  --wave-color-opacity-contrast-fill-low: var(--archon-green-hover) !important;
+  --wave-color-opacity-contrast-fill-medium: var(--archon-green-muted) !important;
+  --wave-color-opacity-contrast-fill-high: var(--archon-green) !important;
+  --wave-border-radius-xs: 0px !important;
+  --wave-border-radius-sm: 0px !important;
+  --wave-border-radius-md: 0px !important;
+  --wave-border-radius-lg: 0px !important;
+  --wave-border-radius-full: 0px !important;
 }
 
 /* ==========================================================================
-   Base Document, Typography, Links & Selection
+   Base Geometry, Typography, Wave Text Tokens & Selection
    ========================================================================== */
+
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
 
 html,
 body {
-  background-color: var(--archon-bg);
-  color: var(--archon-green);
-  font-family: "Space Grotesk", "Space Mono", sans-serif;
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
+  font-family: "Space Grotesk", "Space Mono", sans-serif !important;
 }
 
 button,
@@ -98,17 +116,68 @@ input,
 select,
 textarea {
   font-family: inherit;
-  border-radius: 0;
-  box-shadow: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--archon-green) !important;
+}
+
+p,
+[class*="bio"],
+[class*="Bio"],
+[class*="biography"],
+[class*="Biography"] {
+  color: var(--archon-text) !important;
+}
+
+[data-wave-color="textMain"],
+[data-wave-color="textDefault"],
+[data-wave-color="textPrimary"] {
+  color: var(--archon-green) !important;
+}
+
+[data-wave-color="textSecondary"],
+[data-wave-color="textMuted"] {
+  color: var(--archon-cyan) !important;
+}
+
+[data-wave-color="textTertiary"] {
+  color: var(--archon-text) !important;
+}
+
+[data-wave-color="textAccent"] {
+  color: var(--archon-orange) !important;
+}
+
+/* Title containers inherit Archon green so CSS text-overflow ellipses (...) are never white */
+[class*="title"]:not([class*="subtitle"]):not([class*="subTitle"]),
+[class*="Title"]:not([class*="subTitle"]):not([class*="SubTitle"]),
+[data-test*="title"],
+[class*="trackTitle"],
+[class*="cardTitle"] {
+  color: var(--archon-green) !important;
+}
+
+/* Subtitle/artist containers inherit cyan so truncated artist ellipses match */
+[class*="subtitle"],
+[class*="subTitle"],
+[class*="artistText"],
+[class*="ArtistText"] {
+  color: var(--archon-cyan) !important;
 }
 
 a {
-  color: var(--archon-blue);
+  color: var(--archon-green);
   transition: color 0.12s ease;
 }
 
 a:hover {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
 }
 
 ::selection {
@@ -117,7 +186,7 @@ a:hover {
 }
 
 *:focus-visible {
-  outline: 1px solid var(--archon-orange);
+  outline: 1px solid var(--archon-orange) !important;
   outline-offset: -1px;
 }
 
@@ -129,20 +198,29 @@ a:hover {
   background: var(--archon-surface) !important;
   color: var(--archon-green) !important;
   border-bottom: 1px solid var(--archon-green) !important;
-  box-shadow: none !important;
 }
 
 /* ==========================================================================
-   Left Sidebar Navigation
+   Left Sidebar Navigation & Logo
    ========================================================================== */
+
+#sidebar,
+#sidebar > div,
+#sidebar .os-viewport,
+#sidebar .os-content,
+#sidebar [data-overlayscrollbars-viewport],
+[data-test="sidebar"],
+[class*="_sidebarWrapper_"],
+[class*="sidebarWrapper"] {
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-green) !important;
+}
 
 #sidebar,
 [data-test="sidebar"],
 [class*="_sidebarWrapper_"],
 [class*="sidebarWrapper"] {
-  background-color: var(--archon-surface);
-  border-right: 1px solid var(--archon-green);
-  box-shadow: none;
+  border-right: 1px solid var(--archon-green) !important;
 }
 
 #sidebar [class*="_header_"],
@@ -152,112 +230,243 @@ a:hover {
   background-color: var(--archon-surface) !important;
 }
 
+/* Replace Tidal logo with official CPC emblem (File:Danghui.svg), green -> orange on hover */
+[class*="logoWrapper"] {
+  background: var(--archon-surface) !important;
+  border: none !important;
+  outline: none !important;
+}
+
 [class*="logoButton"],
 [data-test="sidebar-logo"],
 [class*="_logo_"][href="/"],
 [class*="logo_"][class*="logoVisible"] {
-  color: var(--archon-green);
+  background-color: transparent !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2034%2034%22%20fill=%22%2324bd5c%22%3E%3Cpath%20d=%22M4%2014l7.923966-7.923966A5.315073%205.315073%200%200%200%2017%205l2.5%202.5-4%204L33%2029l-4%204-17.5-17.5-3%203zm.5%208.5a16.62077%2016.62077%200%200%200%2012%205.12077A11.12077%2011.12077%200%200%200%2027.62077%2016.5%2016.62077%2016.62077%200%200%200%2017%201a16%2016%200%200%201%200%2032%2018%2018%200%200%201-14.979984-8.020016zM3%2029l2-2%202%202-2%202z%22/%3E%3Ccircle%20cx=%223.5%22%20cy=%2230.5%22%20r=%222.5%22/%3E%3C/svg%3E") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 26px 26px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  border: none !important;
+  outline: none !important;
 }
 
 [class*="logoButton"]:hover,
-[data-test="sidebar-logo"]:hover {
-  color: var(--archon-orange);
+[data-test="sidebar-logo"]:hover,
+[class*="_logo_"][href="/"]:hover,
+[class*="logo_"][class*="logoVisible"]:hover {
+  background-color: transparent !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2034%2034%22%20fill=%22%23ffa96b%22%3E%3Cpath%20d=%22M4%2014l7.923966-7.923966A5.315073%205.315073%200%200%200%2017%205l2.5%202.5-4%204L33%2029l-4%204-17.5-17.5-3%203zm.5%208.5a16.62077%2016.62077%200%200%200%2012%205.12077A11.12077%2011.12077%200%200%200%2027.62077%2016.5%2016.62077%2016.62077%200%200%200%2017%201a16%2016%200%200%201%200%2032%2018%2018%200%200%201-14.979984-8.020016zM3%2029l2-2%202%202-2%202z%22/%3E%3Ccircle%20cx=%223.5%22%20cy=%2230.5%22%20r=%222.5%22/%3E%3C/svg%3E") !important;
+  border: none !important;
+  outline: none !important;
+}
+
+[class*="logoButton"] svg,
+[data-test="sidebar-logo"] svg,
+[class*="_logo_"][href="/"] svg,
+[class*="logo_"][class*="logoVisible"] svg,
+[class*="logoButton"]::before,
+[class*="logoButton"]::after,
+[data-test="sidebar-logo"]::before,
+[data-test="sidebar-logo"]::after {
+  display: none !important;
+  opacity: 0 !important;
 }
 
 [class*="versionBadge"] {
-  color: var(--archon-sage);
-  font-family: "Space Mono", monospace;
+  background-color: transparent !important;
+  color: var(--archon-sage) !important;
+  font-family: "Space Mono", monospace !important;
 }
 
-[class*="_navigationItem_"],
-[class*="_contentItem_"] {
-  color: var(--archon-cyan);
-  border-radius: 0;
-  border: 1px solid transparent;
+/* Default sidebar icons (chevrons, nav icons, sort/create buttons) */
+#sidebar svg {
+  color: var(--archon-green) !important;
+  fill: currentColor;
+}
+
+#sidebar [class*="_navigationItem_"],
+#sidebar nav a,
+#sidebar nav button {
+  color: var(--archon-cyan) !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
   transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 
-[class*="_navigationItem_"]:hover,
-[class*="_contentItem_"]:hover {
-  background-color: var(--archon-green-hover);
-  color: var(--archon-orange);
-  border-color: var(--archon-green);
+#sidebar [class*="_navigationItem_"] svg,
+#sidebar nav a svg,
+#sidebar nav button svg {
+  color: var(--archon-cyan) !important;
 }
 
-[class*="_navigationItem_"][data-status="active"],
-[class*="_navigationItem_"][aria-current="page"],
-[class*="_contentItem_"][data-status="active"],
-[class*="_contentItem_"][aria-current="page"] {
-  background-color: var(--archon-orange-selection);
-  color: var(--archon-orange);
-  border-color: var(--archon-orange);
+#sidebar [class*="_navigationItem_"]:hover,
+#sidebar nav a:hover,
+#sidebar nav button:hover {
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+  border-color: var(--archon-green) !important;
+}
+
+#sidebar [class*="_navigationItem_"]:hover svg,
+#sidebar nav a:hover svg,
+#sidebar nav button:hover svg {
+  color: var(--archon-orange) !important;
+}
+
+#sidebar [class*="_navigationItem_"][data-status="active"],
+#sidebar [class*="_navigationItem_"][aria-current="page"],
+#sidebar nav a[aria-current="page"],
+#sidebar nav a[data-status="active"],
+#sidebar nav button[aria-current="page"],
+#sidebar nav button[data-status="active"] {
+  background-color: var(--archon-orange-selection) !important;
+  color: var(--archon-orange) !important;
+  border: 1px solid var(--archon-orange) !important;
+}
+
+#sidebar [class*="_navigationItem_"][data-status="active"] *,
+#sidebar [class*="_navigationItem_"][aria-current="page"] *,
+#sidebar nav a[aria-current="page"] *,
+#sidebar nav a[data-status="active"] * {
+  color: var(--archon-orange) !important;
+}
+
+/* Sidebar playlist section header & playlist rows */
+#sidebar [class*="_collectionWrapper_"] span,
+#sidebar [class*="sectionHeader"] span,
+#sidebar [class*="sectionTitle"] {
+  color: var(--archon-cyan) !important;
+}
+
+#sidebar [class*="_contentItem_"],
+#sidebar [class*="_contentItem_"] span,
+#sidebar [class*="playlist"] a,
+#sidebar [class*="playlist"] a span,
+#sidebar [data-test*="playlist"],
+#sidebar [data-test*="playlist"] span {
+  color: var(--archon-green) !important;
+}
+
+#sidebar [class*="_contentItem_"],
+#sidebar [class*="playlist"] a,
+#sidebar [data-test*="playlist"] {
+  border: 1px solid transparent !important;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+#sidebar [class*="_contentItem_"]:hover,
+#sidebar [class*="playlist"] a:hover,
+#sidebar [data-test*="playlist"]:hover {
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+  border-color: var(--archon-green) !important;
+}
+
+#sidebar [class*="_contentItem_"]:hover span,
+#sidebar [class*="playlist"] a:hover span,
+#sidebar [data-test*="playlist"]:hover span {
+  color: var(--archon-orange) !important;
+}
+
+#sidebar [class*="_contentItem_"][data-status="active"],
+#sidebar [class*="_contentItem_"][aria-current="page"] {
+  background-color: var(--archon-orange-selection) !important;
+  color: var(--archon-orange) !important;
+  border-color: var(--archon-orange) !important;
+}
+
+#sidebar [class*="_contentItem_"][data-status="active"] *,
+#sidebar [class*="_contentItem_"][aria-current="page"] * {
+  color: var(--archon-orange) !important;
+}
+
+#sidebar [class*="subtitle"],
+#sidebar [class*="subTitle"],
+#sidebar [class*="secondary"],
+#sidebar [class*="description"],
+#sidebar [class*="count"] {
+  color: var(--archon-cyan) !important;
 }
 
 [class*="_collectionWrapper_"],
 [class*="_fixedNavigation_"] {
-  border-color: var(--archon-green);
+  border-color: var(--archon-green) !important;
 }
 
 [class*="_actionButton_"],
 [class*="collapseButton"],
 [data-test="sidebar-collapse"],
 [data-test="sidebar-expand"],
-[data-test="create-folder-or-playlist"] {
-  color: var(--archon-cyan);
-  border-radius: 0;
-  border: 1px solid transparent;
+[data-test="create-folder-or-playlist"],
+#sidebar [class*="sort"] button,
+#sidebar [class*="header"] button:not([class*="logo"]):not([data-test="sidebar-logo"]) {
+  background-color: transparent !important;
+  color: var(--archon-green) !important;
+  border: 1px solid transparent !important;
 }
 
 [class*="_actionButton_"]:hover,
 [class*="collapseButton"]:hover,
 [data-test="sidebar-collapse"]:hover,
 [data-test="sidebar-expand"]:hover,
-[data-test="create-folder-or-playlist"]:hover {
-  color: var(--archon-orange);
-  background-color: var(--archon-green-hover);
-  border-color: var(--archon-green);
+[data-test="create-folder-or-playlist"]:hover,
+#sidebar [class*="sort"] button:hover,
+#sidebar [class*="header"] button:not([class*="logo"]):not([data-test="sidebar-logo"]):hover {
+  color: var(--archon-orange) !important;
+  background-color: var(--archon-green-hover) !important;
+  border-color: var(--archon-green) !important;
 }
 
-[data-test="shortcut-list"] [class*="shortcutItem"] {
-  color: var(--archon-green);
-  border-radius: 0;
+[class*="_actionButton_"]:hover svg,
+[class*="collapseButton"]:hover svg,
+[data-test="sidebar-collapse"]:hover svg,
+[data-test="sidebar-expand"]:hover svg,
+[data-test="create-folder-or-playlist"]:hover svg {
+  color: var(--archon-orange) !important;
 }
 
-[data-test="shortcut-list"] [class*="shortcutItem"]:hover {
-  background-color: var(--archon-green-hover);
-  color: var(--archon-orange);
-}
-
-[data-test="shortcut-list"] [class*="textWrapper"] {
-  color: inherit;
+/* Feed unread counter pill ONLY (never match logoBadge / versionBadge) */
+#sidebar [data-test="feed-badge"],
+#sidebar [class*="notificationBadge"],
+#sidebar [class*="unreadBadge"],
+#sidebar [class*="feedBadge"] {
+  background-color: var(--archon-red) !important;
+  color: var(--archon-surface) !important;
+  font-family: "Space Mono", monospace !important;
 }
 
 [class*="submenu_"] {
-  background-color: var(--archon-surface);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
-  box-shadow: none;
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
 [class*="submenuItem"] {
-  color: var(--archon-cyan);
-  border-radius: 0;
+  color: var(--archon-cyan) !important;
 }
 
 [class*="submenuItem"]:hover {
-  background-color: var(--archon-green-hover);
-  color: var(--archon-orange);
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
 }
 
 /* ==========================================================================
-   Top Header Bar, Navigation Arrows & Search
+   Top Header Bar, Navigation Arrows & Clean 4-Sided Search Box
    ========================================================================== */
 
-#mainHeader,
-[data-test="header"] {
-  background-color: var(--archon-surface);
-  border-bottom: 1px solid var(--archon-green);
-  box-shadow: none;
+/* Single clean bottom border on #mainHeader ONLY (no double/stray inner header lines) */
+#mainHeader {
+  background-color: var(--archon-surface) !important;
+  background-image: none !important;
+  border: none !important;
+  border-bottom: 1px solid var(--archon-green) !important;
+}
+
+#mainHeader [data-test="header"],
+#mainHeader > div {
+  background-color: transparent !important;
+  border: none !important;
 }
 
 [class*="_header_"]::before {
@@ -266,171 +475,506 @@ a:hover {
   background: transparent !important;
 }
 
+[data-test="navigation-arrows"] {
+  background-color: transparent !important;
+  border: none !important;
+  gap: 6px !important;
+}
+
 [data-test="navigation-arrows"] button {
-  color: var(--archon-green);
-  background-color: var(--archon-bg);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
+  color: var(--archon-green) !important;
+  background-color: var(--archon-bg) !important;
+  border: none !important;
+  outline: 1px solid var(--archon-green) !important;
+  outline-offset: -1px !important;
+  margin-right: 4px;
 }
 
 [data-test="navigation-arrows"] button:hover:not(:disabled) {
-  background-color: var(--archon-green-hover);
-  color: var(--archon-orange);
-  border-color: var(--archon-orange);
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+  outline-color: var(--archon-orange) !important;
 }
 
 [data-test="navigation-arrows"] button:disabled {
-  color: var(--archon-cyan);
-  border-color: var(--archon-green-muted);
-  opacity: 0.65;
+  color: var(--archon-cyan) !important;
+  outline-color: var(--archon-green-muted) !important;
+  opacity: 0.6;
 }
 
 [class*="_buttonContainer_"] button,
 [data-test="header-profile-menu-button"],
 [class*="profileMenuButton"] {
-  color: var(--archon-green);
-  border-radius: 0;
+  color: var(--archon-green) !important;
+  background-color: transparent !important;
+  border: none !important;
 }
 
 [class*="_buttonContainer_"] button:hover,
 [data-test="header-profile-menu-button"]:hover,
 [class*="profileMenuButton"]:hover {
-  color: var(--archon-orange);
-  background-color: var(--archon-green-hover);
+  color: var(--archon-orange) !important;
+  background-color: var(--archon-green-hover) !important;
 }
 
 [class*="profilePicture"] {
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
+  border: 1px solid var(--archon-green) !important;
 }
 
-[class*="_searchField_"][class*="_searchField_"],
-input[class*="_searchField_"],
-[class*="searchField"] {
-  background-color: var(--archon-bg);
-  color: var(--archon-green);
-  caret-color: var(--archon-green-bright);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
-  box-shadow: none;
-}
-
-[class*="_searchField_"][class*="_searchField_"]::placeholder,
-input[class*="_searchField_"]::placeholder,
-[class*="searchField"]::placeholder {
-  color: var(--archon-cyan);
-  opacity: 1;
-}
-
-[class*="_searchField_"][class*="_searchField_"]:focus,
-input[class*="_searchField_"]:focus,
-[class*="searchField"]:focus,
-[class*="searchField"]:focus-within {
-  background-color: var(--archon-focus-bg);
-  border-color: var(--archon-orange);
-  color: var(--archon-green);
-}
-
+/* Inset outline ensures all 4 edges of the search box render cleanly without clipping */
 [class*="_searchFieldWithPopover_"] [class*="_container_"],
 [class*="searchFieldWithPopover"] [class*="container"] {
-  background-color: var(--archon-bg);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
-  box-shadow: none;
+  background-color: var(--archon-bg) !important;
+  border: none !important;
+  outline: 1px solid var(--archon-green) !important;
+  outline-offset: -1px !important;
+  color: var(--archon-green) !important;
 }
 
 [class*="_searchFieldWithPopover_"] [class*="_container_"]:focus-within,
 [class*="searchFieldWithPopover"] [class*="container"]:focus-within {
-  background-color: var(--archon-focus-bg);
-  border-color: var(--archon-orange);
+  background-color: var(--archon-focus-bg) !important;
+  outline-color: var(--archon-orange) !important;
+}
+
+[class*="_searchFieldWithPopover_"] [class*="_container_"] svg,
+[class*="searchFieldWithPopover"] [class*="container"] svg {
+  color: var(--archon-green) !important;
+}
+
+[class*="_searchField_"][class*="_searchField_"],
+input[class*="_searchField_"],
+input[class*="searchField"],
+[class*="searchField"] input,
+#mainHeader input[type="search"],
+#mainHeader input[type="text"] {
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  color: var(--archon-green) !important;
+  caret-color: var(--archon-green-bright) !important;
+}
+
+[class*="_searchField_"][class*="_searchField_"]::placeholder,
+input[class*="_searchField_"]::placeholder,
+input[class*="searchField"]::placeholder,
+[class*="searchField"] input::placeholder,
+#mainHeader input::placeholder {
+  color: var(--archon-cyan) !important;
+  opacity: 1 !important;
 }
 
 [class*="_searchFieldFilter_"] {
-  background-color: var(--archon-surface);
-  color: var(--archon-green);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-green) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
 [data-test="search-popover-container"] {
-  background-color: var(--archon-surface);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
-  box-shadow: none;
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+}
+
+/* Flatten gradient boxes behind loupe icons in search suggestions */
+[data-test="search-popover-container"] [class*="icon"],
+[data-test="search-popover-container"] [class*="Icon"],
+[data-test="search-popover-container"] [class*="image"],
+[data-test="search-popover-container"] [class*="Image"],
+[data-test="search-popover-container"] [class*="thumbnail"],
+[data-test="search-popover-container"] div:has(> svg) {
+  background: var(--archon-bg) !important;
+  background-color: var(--archon-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--archon-green) !important;
+  color: var(--archon-green) !important;
+}
+
+[data-test="search-popover-container"] a:hover,
+[data-test="search-popover-container"] li:hover,
+[data-test="search-popover-container"] [role="option"]:hover,
+[data-test="search-popover-container"] [role="listitem"]:hover {
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
 }
 
 /* ==========================================================================
-   Main Content Canvas, Feed, Cards & Spotlight Banner
+   Main Content Canvas, Artist Pages, Feed Tabs, Shortcut Tiles & Carousels
    ========================================================================== */
 
+/* Uniform #23232d main canvas (scoped so #sidebar keeps #1c1c24) */
+#wimp,
 #main,
+main,
+[role="main"],
+#main > div,
+#main > div > div:not([class*="hero"]):not([class*="Hero"]):not([class*="banner"]):not([class*="Banner"]):not([class*="header"]):not([class*="Header"]),
+#main [data-overlayscrollbars-viewport],
+#main .os-viewport,
+#main .os-content,
 .mainContent,
 [class*="_mainContainer_"],
-[class*="_containerRow_"],
-[class*="_containerRow_"]:hover,
+[class*="mainContainer"],
+[class*="pageContainer"],
+[class*="pageWrapper"],
+[class*="artistPage"],
+[class*="albumPage"],
+[class*="playlistPage"],
+[class*="layoutContainer"],
+[class*="contentWrapper"],
+[class*="viewContainer"],
+[data-test="artist-page"],
+[class*="scrollContainer"],
+[class*="feed_"],
+[class*="feed_"][data-test="home-page-feed"] {
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
+}
+
+/* Strip blurred warm gradient bleed behind search tabs & placeholder artwork */
+#main [class*="searchHeader"],
+#main [class*="searchPage"] [class*="background"],
+#main [class*="searchPage"] [class*="gradient"],
+[class*="placeholder"],
+[class*="Placeholder"],
+[class*="fallback"],
+[class*="defaultImage"] {
+  background-image: none !important;
+}
+
+[class*="placeholder"],
+[class*="Placeholder"],
+[class*="fallback"],
+[class*="defaultImage"] {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+}
+
+/* Consistent Archon hover on search results, list items, and options (replaces grey wash) */
+#main [role="option"]:hover,
+#main [role="listitem"]:hover,
+#main [class*="searchResult"]:hover,
+#main [class*="resultItem"]:hover,
+#main [class*="listItem"]:hover,
+#main [class*="mediaItem"]:hover,
+#main [data-test*="search-result"]:hover {
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+}
+
+/* Keep inner content wrappers & artist hero headers transparent (no unpadded floating blocks) */
+#main [class*="_header_"],
 [class*="_headerContainer_"],
 [class*="headerContainer"],
-[class*="_dataContainer_"],
 [class*="_detailContainer_"],
 [class*="detailContainer"],
-[class*="pageHeader"],
-[class*="feed_"],
-[class*="feed_"][data-test="home-page-feed"],
+[class*="_dataContainer_"],
 [class*="_feedModule_"],
 [class*="_feedModule_"]:hover,
+[class*="_containerRow_"],
+[class*="_containerRow_"]:hover,
 [class*="_container_"][class*="_header_"],
-#main [class*="_sectionHeader_"] {
-  background-color: var(--archon-bg) !important;
-  color: var(--archon-green);
+#main [class*="_sectionHeader_"],
+[class*="pageHeader"] {
+  background-color: transparent !important;
+  color: var(--archon-green) !important;
 }
 
-#main [class*="_header_"] {
-  background-color: transparent;
+/* In-page playlist / collection filter search inputs (crisp #24bd5c border, #ffa96b on focus) */
+#main div:has(> input[type="search"]),
+#main div:has(> input[type="text"]),
+#main div:has(> input[placeholder]),
+[data-test="filter-input"],
+[class*="filterInput"],
+[class*="searchFilter"] {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+  color: var(--archon-green) !important;
 }
 
-[class*="_actionContainer_"] button {
-  border-radius: 0;
+#main div:has(> input[type="search"]:focus),
+#main div:has(> input[type="text"]:focus),
+#main div:has(> input[placeholder]:focus),
+[data-test="filter-input"]:focus-within,
+[class*="filterInput"]:focus-within,
+[class*="searchFilter"]:focus-within {
+  background-color: var(--archon-focus-bg) !important;
+  border-color: var(--archon-orange) !important;
+}
+
+#main input[type="search"],
+#main input[type="text"],
+#main input[placeholder] {
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  color: var(--archon-green) !important;
+  caret-color: var(--archon-green-bright) !important;
+}
+
+#main input::placeholder {
+  color: var(--archon-cyan) !important;
+  opacity: 1 !important;
+}
+
+/* Default Archon colors for all buttons & SVG icons inside #main (fixes grey/white ..., +, < >) */
+#main button {
+  color: var(--archon-green) !important;
+}
+
+#main button svg {
+  color: inherit !important;
+  fill: currentColor !important;
+}
+
+#main button:hover:not(:disabled) {
+  color: var(--archon-orange) !important;
+  background-color: var(--archon-green-hover) !important;
+}
+
+#main button:hover:not(:disabled) svg {
+  color: var(--archon-orange) !important;
+  fill: currentColor !important;
+}
+
+#main button:disabled {
+  color: var(--archon-cyan) !important;
+  opacity: 0.5 !important;
+}
+
+/* Artist fan count / metadata */
+[class*="fans"],
+[class*="followers"],
+[class*="metadata"],
+[data-test*="fans"] {
+  color: var(--archon-cyan) !important;
+}
+
+/* Home & Artist tabs ("For you / Staff Picks / Uploads", "All / Music / About") */
+[role="tablist"] {
+  border-bottom: 1px solid var(--archon-green-muted) !important;
+}
+
+[role="tab"] {
+  color: var(--archon-cyan) !important;
+  background-color: transparent !important;
+}
+
+[role="tab"]:hover {
+  color: var(--archon-orange) !important;
+  background-color: var(--archon-green-hover) !important;
+}
+
+[role="tab"][aria-selected="true"] {
+  color: var(--archon-orange) !important;
+  border-bottom-color: var(--archon-orange) !important;
+}
+
+[role="tab"][aria-selected="true"]::after {
+  background-color: var(--archon-orange) !important;
+}
+
+/* Top shortcut grid tiles ("Mainlander", "Måneskin", "My Tracks", etc.) */
+[data-test="shortcut-list"] [class*="shortcutItem"],
+[data-test="shortcut-list"] a,
+[class*="shortcutCard"],
+[class*="mediaShortcut"],
+[class*="_feedItem_"],
+[class*="_feedCard_"] {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+  color: var(--archon-green) !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+[data-test="shortcut-list"] [class*="shortcutItem"]:hover,
+[data-test="shortcut-list"] a:hover,
+[class*="shortcutCard"]:hover,
+[class*="mediaShortcut"]:hover,
+[class*="_feedItem_"]:hover,
+[class*="_feedCard_"]:hover {
+  background-color: var(--archon-green-hover) !important;
+  border-color: var(--archon-orange) !important;
+  color: var(--archon-orange) !important;
+}
+
+[data-test="shortcut-list"] [class*="textWrapper"] {
+  color: inherit !important;
+}
+
+/* Carousel prev/next buttons (including Artist page headers via :has()) */
+[data-test="carousel-prev"],
+[data-test="carousel-next"],
+[data-test*="carousel"] button,
+button[data-test*="previous"],
+button[data-test*="next"],
+button[aria-label*="Previous"],
+button[aria-label*="Next"],
+button[aria-label*="previous"],
+button[aria-label*="next"],
+[class*="carousel"] button[aria-label],
+[class*="arrowButton"],
+[class*="scrollButton"],
+#main [class*="sectionHeader"] button,
+#main [class*="Header"] button:not([data-test*="view"]),
+#main div:has(> h1, > h2, > h3) button:has(svg),
+#main section:has(> header) button:has(svg) {
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-green) !important;
+  border: 1px solid var(--archon-green) !important;
+}
+
+[data-test="carousel-prev"]:hover:not(:disabled),
+[data-test="carousel-next"]:hover:not(:disabled),
+[data-test*="carousel"] button:hover:not(:disabled),
+button[data-test*="previous"]:hover:not(:disabled),
+button[data-test*="next"]:hover:not(:disabled),
+button[aria-label*="Previous"]:hover:not(:disabled),
+button[aria-label*="Next"]:hover:not(:disabled),
+button[aria-label*="previous"]:hover:not(:disabled),
+button[aria-label*="next"]:hover:not(:disabled),
+[class*="carousel"] button[aria-label]:hover:not(:disabled),
+[class*="arrowButton"]:hover:not(:disabled),
+[class*="scrollButton"]:hover:not(:disabled),
+#main [class*="sectionHeader"] button:hover:not(:disabled),
+#main [class*="Header"] button:not([data-test*="view"]):hover:not(:disabled),
+#main div:has(> h1, > h2, > h3) button:has(svg):hover:not(:disabled),
+#main section:has(> header) button:has(svg):hover:not(:disabled) {
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+  border-color: var(--archon-orange) !important;
+}
+
+[data-test="carousel-prev"]:disabled,
+[data-test="carousel-next"]:disabled,
+[data-test*="carousel"] button:disabled,
+button[data-test*="previous"]:disabled,
+button[data-test*="next"]:disabled,
+button[aria-label*="Previous"]:disabled,
+button[aria-label*="Next"]:disabled,
+[class*="arrowButton"]:disabled,
+[class*="scrollButton"]:disabled,
+#main [class*="sectionHeader"] button:disabled,
+#main div:has(> h1, > h2, > h3) button:has(svg):disabled {
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-cyan) !important;
+  border-color: var(--archon-green-muted) !important;
+  opacity: 0.55 !important;
+}
+
+/* "View all" & "Read more" links, text buttons, and inner spans (including Artist page headers) */
+[data-test="view-all-link"],
+[data-test="view-all-link"] *,
+[data-test*="view-all"],
+[data-test*="view-all"] *,
+[data-test*="viewAll"],
+[data-test*="viewAll"] *,
+[data-test*="read-more"],
+[data-test*="read-more"] *,
+[class*="viewAllButton"],
+[class*="viewAllButton"] *,
+[class*="viewAll"],
+[class*="viewAll"] *,
+[class*="view-all"],
+[class*="view-all"] *,
+[class*="readMore"],
+[class*="readMore"] *,
+[class*="ReadMore"],
+[class*="ReadMore"] *,
+#main header a,
+#main header a *,
+#main header button:not(:has(svg)),
+#main header button:not(:has(svg)) *,
+#main [class*="_header_"] a,
+#main [class*="_header_"] a *,
+#main [class*="sectionHeader"] a,
+#main [class*="sectionHeader"] a *,
+#main [class*="Header"] a,
+#main [class*="Header"] a *,
+#main [class*="Header"] button:not(:has(svg)),
+#main [class*="Header"] button:not(:has(svg)) *,
+#main div:has(> h1, > h2, > h3, > div > h2, > div > h3) > a,
+#main div:has(> h1, > h2, > h3, > div > h2, > div > h3) > a *,
+#main div:has(> h1, > h2, > h3, > div > h2, > div > h3) > div > a,
+#main div:has(> h1, > h2, > h3, > div > h2, > div > h3) > div > a *,
+#main div:has(> h1, > h2, > h3, > div > h2, > div > h3) button:not(:has(svg)),
+#main div:has(> h1, > h2, > h3, > div > h2, > div > h3) button:not(:has(svg)) *,
+#main a[href*="/view/"],
+#main a[href*="/view/"] * {
+  background-color: transparent !important;
+  border: none !important;
+  color: var(--archon-blue) !important;
+}
+
+[data-test="view-all-link"]:hover,
+[data-test="view-all-link"]:hover *,
+[data-test*="view-all"]:hover,
+[data-test*="view-all"]:hover *,
+[data-test*="viewAll"]:hover,
+[data-test*="viewAll"]:hover *,
+[data-test*="read-more"]:hover,
+[data-test*="read-more"]:hover *,
+[class*="viewAllButton"]:hover,
+[class*="viewAllButton"]:hover *,
+[class*="viewAll"]:hover,
+[class*="viewAll"]:hover *,
+[class*="view-all"]:hover,
+[class*="view-all"]:hover *,
+[class*="readMore"]:hover,
+[class*="readMore"]:hover *,
+[class*="ReadMore"]:hover,
+[class*="ReadMore"]:hover *,
+#main header a:hover,
+#main header a:hover *,
+#main header button:not(:has(svg)):hover,
+#main header button:not(:has(svg)):hover *,
+#main [class*="_header_"] a:hover,
+#main [class*="_header_"] a:hover *,
+#main [class*="sectionHeader"] a:hover,
+#main [class*="sectionHeader"] a:hover *,
+#main [class*="Header"] a:hover,
+#main [class*="Header"] a:hover *,
+#main [class*="Header"] button:not(:has(svg)):hover,
+#main [class*="Header"] button:not(:has(svg)):hover *,
+#main div:has(> h1, > h2, > h3, > div > h2, > div > h3) > a:hover,
+#main div:has(> h1, > h2, > h3, > div > h2, > div > h3) > a:hover *,
+#main div:has(> h1, > h2, > h3, > div > h2, > div > h3) > div > a:hover,
+#main div:has(> h1, > h2, > h3, > div > h2, > div > h3) > div > a:hover *,
+#main div:has(> h1, > h2, > h3, > div > h2, > div > h3) button:not(:has(svg)):hover,
+#main div:has(> h1, > h2, > h3, > div > h2, > div > h3) button:not(:has(svg)):hover *,
+#main a[href*="/view/"]:hover,
+#main a[href*="/view/"]:hover * {
+  background-color: transparent !important;
+  color: var(--archon-orange) !important;
 }
 
 [class*="_actionContainer_"] button:hover {
-  background-color: var(--archon-green-hover);
-  color: var(--archon-orange);
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
 }
 
 [data-test="spotlight-banner"] [class*="slide_"] {
-  background-color: var(--archon-surface);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
-  box-shadow: none;
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
 [data-test="spotlight-banner"] [class*="leftSection"],
 [data-test="spotlight-banner"] [class*="brandingTitle"] {
-  color: var(--archon-green);
+  color: var(--archon-green) !important;
 }
 
+/* Card containers stay borderless so hovering an item never outlines the entire carousel row */
 [class*="_cardContainer_"],
 [class*="cardContainer"],
-[class*="card_"] {
-  background-color: var(--archon-bg);
-  border: 1px solid transparent;
-  border-radius: 0;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
-}
-
 [class*="_cardContainer_"]:hover,
-[class*="cardContainer"]:hover,
-[class*="card_"]:hover {
-  background-color: var(--archon-surface);
-  border-color: var(--archon-green);
+[class*="cardContainer"]:hover {
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
 }
 
-[class*="_feedItem_"],
-[class*="_feedCard_"] {
-  background-color: var(--archon-surface);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
-  box-shadow: none;
+[class*="card_"] {
+  background-color: transparent !important;
+  border: none !important;
 }
 
 [class*="_feedTitle_"],
@@ -438,8 +982,10 @@ input[class*="_searchField_"]:focus,
 [class*="_textContainer_"],
 [class*="textContent"],
 [class*="headerTitleContainer"],
-[class*="headerText"] {
-  color: var(--archon-green);
+[class*="headerText"],
+[class*="cardTitle"],
+[class*="artistName"] {
+  color: var(--archon-green) !important;
 }
 
 [class*="marketText"] {
@@ -448,93 +994,95 @@ input[class*="_searchField_"]:focus,
 
 [class*="_subtitle_"],
 [class*="subtitle"],
+[class*="subTitle"],
 [class*="_headerColumn_"],
 [class*="_overline_"],
 [class*="_filter_"],
 [class*="description"],
-[class*="album"] {
-  color: var(--archon-cyan);
+[class*="album"],
+[class*="creator"] {
+  color: var(--archon-cyan) !important;
 }
 
-[data-test="view-all-link"],
-[class*="viewAllButton"] {
-  color: var(--archon-blue);
-  border-radius: 0;
-}
-
-[data-test="view-all-link"]:hover,
-[class*="viewAllButton"]:hover {
-  color: var(--archon-orange);
-}
-
-/* Artwork borders & square framing (without overriding image backgrounds) */
-[class*="artworkContainer"],
-[data-test="player-details-toggle-now-playing"],
-[class*="cardContainer"] img,
-[class*="card_"] img,
-[class*="_cardContainer_"] img,
+/* Crisp square 1px Archon Grid frames on artwork & avatars (NOT artist hero backdrops) */
+#sidebar img,
+#footerPlayer img,
+#playQueueSidebar img,
+#mainHeader img,
 [data-test="tracklist-row"] img,
 [class*="trackRow_"] img,
-[data-test="playqueue-item"] img {
-  border: 1px solid var(--archon-green);
-  border-radius: 0 !important;
-  box-shadow: none !important;
+[data-test="playqueue-item"] img,
+[class*="card"] img,
+[data-test="grid-item"] img,
+[class*="artwork"] img,
+[class*="thumbnail"] img {
+  border: 1px solid var(--archon-green) !important;
+}
+
+/* Never put green borders around full-bleed artist hero / backdrop images */
+#main [class*="hero"] img,
+#main [class*="Hero"] img,
+#main [class*="banner"] img,
+#main [class*="Banner"] img,
+#main [class*="backdrop"] img,
+#main [class*="Backdrop"] img,
+#main [class*="background"] img,
+#main [class*="Background"] img,
+#main [class*="headerImage"] img,
+#main [class*="artistImage"] img {
+  border: none !important;
 }
 
 /* Card hover play button overlay */
 [class*="overlay"] [class*="css-75d7zy"],
 [class*="playButtonContainer"] [class*="playButtonInner"] {
-  background-color: var(--archon-green);
-  color: var(--archon-surface);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
-  box-shadow: none;
+  background-color: var(--archon-green) !important;
+  color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
 [class*="overlay"] [class*="css-75d7zy"]:hover,
 [class*="playButtonContainer"] [class*="playButtonInner"]:hover {
-  background-color: var(--archon-orange);
-  color: var(--archon-surface);
-  border-color: var(--archon-orange);
+  background-color: var(--archon-orange) !important;
+  color: var(--archon-surface) !important;
+  border-color: var(--archon-orange) !important;
 }
 
 /* ==========================================================================
-   Tracklists, Badges & Row Actions
+   Tracklists, Row Icons, Explicit & Quality Badges
    ========================================================================== */
 
 [class*="_trackListWrapper_"],
 [class*="trackListWrapper"],
 [class*="_tracklistHeaderContainer_"] {
-  background-color: var(--archon-bg);
+  background-color: transparent !important;
 }
 
 [class*="_tracklistHeaderContainer_"] {
-  border-bottom: 1px solid var(--archon-green);
+  border-bottom: 1px solid var(--archon-green) !important;
 }
 
 [class*="sortButton"] {
-  color: var(--archon-cyan);
-  border-radius: 0;
+  color: var(--archon-cyan) !important;
 }
 
 [class*="sortButton"]:hover {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
 }
 
 [data-test="tracklist-row"],
 [class*="_trackRow_"],
 [class*="trackRow_"] {
-  color: var(--archon-green);
+  color: var(--archon-green) !important;
   border-bottom: 1px solid var(--archon-green-muted);
-  border-radius: 0;
   transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 [data-test="tracklist-row"]:hover,
 [class*="_trackRow_"]:hover,
 [class*="trackRow_"]:hover {
-  background-color: var(--archon-green-hover);
-  color: var(--archon-orange);
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
 }
 
 [data-test="tracklist-row"][data-status="playing"],
@@ -543,73 +1091,167 @@ input[class*="_searchField_"]:focus,
 [class*="_trackRow_"][data-test-is-playing="true"],
 [class*="trackRow_"][data-status="playing"],
 [class*="trackRow_"][data-test-is-playing="true"] {
-  background-color: var(--archon-orange-selection);
-  color: var(--archon-orange);
+  background-color: var(--archon-orange-selection) !important;
+  color: var(--archon-orange) !important;
 }
 
+/* Track row numbers (#aee29e soft white-green monospace), play triangle, "+" and "..." icons */
+[data-test="tracklist-row"] > div:first-child,
+[data-test="tracklist-row"] > div:first-child span,
+[class*="trackRow_"] > div:first-child,
+[class*="trackRow_"] > div:first-child span,
+[data-test="tracklist-row"] [class*="index"],
+[data-test="tracklist-row"] [class*="Index"],
+[data-test="tracklist-row"] [data-test="track-number"],
+[class*="trackRow_"] [class*="index"],
+[class*="trackNumber"] {
+  color: var(--archon-text) !important;
+  font-family: "Space Mono", monospace !important;
+}
+
+[data-test="tracklist-row"] [class*="cell"],
+[class*="trackRow_"] [class*="cell"] {
+  color: var(--archon-green) !important;
+}
+
+[data-test="tracklist-row"] time,
+[class*="trackRow_"] time,
+[data-test="tracklist-row"] [class*="duration"],
+[class*="trackRow_"] [class*="duration"] {
+  color: var(--archon-text) !important;
+  font-family: "Space Mono", monospace !important;
+}
+
+[data-test="tracklist-row"] button,
+[class*="_trackRow_"] button,
+[class*="trackRow_"] button,
+[data-test="tracklist-row"] svg,
+[class*="_trackRow_"] svg,
+[class*="trackRow_"] svg,
 [class*="_mediaPlayerControls_"] button {
-  color: var(--archon-cyan);
-  border-radius: 0;
+  color: var(--archon-green) !important;
+  fill: currentColor !important;
 }
 
+[data-test="tracklist-row"] button:hover,
+[class*="_trackRow_"] button:hover,
+[class*="trackRow_"] button:hover,
+[data-test="tracklist-row"] button:hover svg,
+[class*="_trackRow_"] button:hover svg,
+[class*="trackRow_"] button:hover svg,
 [class*="_mediaPlayerControls_"] button:hover {
-  color: var(--archon-orange);
-  background-color: var(--archon-green-hover);
+  color: var(--archon-orange) !important;
+  fill: currentColor !important;
+  background-color: var(--archon-green-hover) !important;
 }
 
 [class*="_mediaPlayerControls_"] button[data-status="playing"] {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
 }
 
 [class*="_favoriteButton_"],
 [class*="favoriteButton"] {
-  color: var(--archon-cyan);
-  border-radius: 0;
+  color: var(--archon-green) !important;
 }
 
 [class*="_favoriteButton_"]:hover,
 [class*="favoriteButton"]:hover,
 [class*="_favoriteButton_"][data-favorite="true"],
+[class*="_favoriteButton_"][data-favorite="true"] svg,
 [class*="favoriteButton"][aria-checked="true"],
+[class*="favoriteButton"][aria-checked="true"] svg,
 [data-test="footer-favorite-button"][aria-checked="true"] svg,
 [data-test="now-playing-favorite-button"][aria-checked="true"] svg {
-  color: var(--archon-red);
+  color: var(--archon-red) !important;
+  fill: var(--archon-red) !important;
 }
 
+/* Explicit badge ([E]) — Archon Red (#ff6b6b) with dark E cutout, zero extra border box */
 [data-test="explicit-badge"],
+[data-test*="explicit"],
 [class*="explicitBadge"],
+[aria-label="Explicit"],
+[title="Explicit"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  filter: brightness(0.55) sepia(100%) saturate(1150%) hue-rotate(316deg) !important;
+}
+
+/* Audio quality badge ("16-bit 44.1kHz" / HiFi / Max) — strip radial/linear gradient */
 [data-test="quality-badge-LOSSLESS"],
 [data-test^="quality-badge"],
-[class*="qualityBadgeContainer"] {
-  color: var(--archon-yellow);
-  border-color: var(--archon-yellow);
-  border-radius: 0;
-  font-family: "Space Mono", monospace;
+[data-test="media-quality-badge"],
+[class*="qualityBadge"],
+[class*="qualityBadge"] *,
+[class*="qualityBadgeContainer"],
+[class*="qualityBadgeContainer"] * {
+  background: var(--archon-surface) !important;
+  background-color: var(--archon-surface) !important;
+  background-image: none !important;
+  color: var(--archon-yellow) !important;
+  border-color: var(--archon-yellow) !important;
+  font-family: "Space Mono", monospace !important;
+}
+
+[data-test="quality-badge-LOSSLESS"]:hover,
+[data-test^="quality-badge"]:hover,
+[data-test="media-quality-badge"]:hover,
+[class*="qualityBadge"]:hover {
+  background: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+  border-color: var(--archon-orange) !important;
+}
+
+[data-test="quality-badge-LOSSLESS"]:hover *,
+[data-test^="quality-badge"]:hover *,
+[data-test="media-quality-badge"]:hover *,
+[class*="qualityBadge"]:hover * {
+  background: transparent !important;
+  color: var(--archon-orange) !important;
 }
 
 /* ==========================================================================
-   Footer Player & Scrubber Bar
+   Footer Player & Scrubber Bar (Solid #1c1c24, Zero Album-Tint Bleed)
    ========================================================================== */
 
 #footerPlayer,
 [id^="footerPlayer"],
 [data-test="footer-player"],
 [class*="_footerPlayerWrapper_"],
-#footerPlayer [class*="background_"],
-[class*="playerContent"] {
+[class*="footerPlayer"],
+[class*="playerContent"],
+#footerPlayer [class*="background"],
+#footerPlayer [class*="Background"],
+#footerPlayer [class*="backdrop"],
+#footerPlayer [class*="Backdrop"],
+#footerPlayer [class*="gradient"],
+#footerPlayer [class*="Gradient"] {
+  background: var(--archon-surface) !important;
   background-color: var(--archon-surface) !important;
-  color: var(--archon-green);
-  box-shadow: none;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--archon-green) !important;
+}
+
+#footerPlayer::before,
+#footerPlayer::after,
+[data-test="footer-player"]::before,
+[data-test="footer-player"]::after {
+  background: none !important;
+  background-image: none !important;
+  opacity: 0 !important;
 }
 
 #footerPlayer,
 [data-test="footer-player"] {
-  border-top: 1px solid var(--archon-green);
+  border-top: 1px solid var(--archon-green) !important;
 }
 
 [class*="_controlWrapper_"] {
-  background-color: var(--archon-surface);
-  border-radius: 0;
+  background-color: var(--archon-surface) !important;
 }
 
 #footerPlayer [class*="_leftColumn_"],
@@ -617,41 +1259,70 @@ input[class*="_searchField_"]:focus,
 [class*="trackInfo"],
 [class*="trackContent"],
 [class*="titleArtistStack"] {
-  color: var(--archon-green);
+  color: var(--archon-green) !important;
 }
 
 #footerPlayer [class*="_leftColumn_"] a,
+[data-test="footer-track-title"],
 [data-test="footer-track-title"] a,
-[class*="titleContainer"] a {
-  color: var(--archon-green);
+[data-test="footer-track-title"] span,
+[class*="titleContainer"] a,
+[class*="titleContainer"] span {
+  color: var(--archon-green) !important;
 }
 
 #footerPlayer [class*="_leftColumn_"] a:hover,
 [data-test="footer-track-title"] a:hover,
 [class*="titleContainer"] a:hover {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
 }
 
 #footerPlayer [class*="_descriptionText_"] a,
 [class*="artist_"] [class*="item_"],
 [class*="artist_"] [class*="link_"] {
-  color: var(--archon-cyan);
+  color: var(--archon-cyan) !important;
 }
 
 #footerPlayer [class*="_descriptionText_"] a:hover,
 [class*="artist_"] [class*="item_"]:hover,
 [class*="artist_"] [class*="link_"]:hover {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
 }
 
-[class*="playingFromText"] a {
-  color: var(--archon-blue);
+[class*="playingFrom"] a,
+[class*="playingFrom"] svg,
+[class*="playingFromText"] a,
+[class*="playingFromText"] svg,
+#footerPlayer [class*="titleArtistStack"] > div:last-child svg {
+  color: var(--archon-blue) !important;
+  opacity: 1 !important;
 }
 
+[class*="playingFrom"] svg path:not([fill="none"]),
+#footerPlayer [class*="titleArtistStack"] > div:last-child svg path:not([fill="none"]) {
+  fill: var(--archon-blue) !important;
+}
+
+[class*="playingFrom"] svg path[stroke]:not([stroke="none"]),
+#footerPlayer [class*="titleArtistStack"] > div:last-child svg path[stroke]:not([stroke="none"]) {
+  stroke: var(--archon-blue) !important;
+}
+
+[class*="playingFrom"] a:hover,
+[class*="playingFrom"]:hover svg,
 [class*="playingFromText"] a:hover {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
 }
 
+[class*="playingFrom"]:hover svg path:not([fill="none"]) {
+  fill: var(--archon-orange) !important;
+}
+
+[class*="playingFrom"]:hover svg path[stroke]:not([stroke="none"]) {
+  stroke: var(--archon-orange) !important;
+}
+
+#footerPlayer button,
 #footerPlayer [class*="actions_"] button,
 [class*="blockButton"],
 [class*="contextMenuButton"],
@@ -667,11 +1338,11 @@ input[class*="_searchField_"]:focus,
 [data-test="mp-toggle-now-playing"],
 [class*="_toggleButton_"],
 [class*="_nowPlayingButton_"] {
-  color: var(--archon-green);
-  border-radius: 0;
+  color: var(--archon-green) !important;
   transition: color 0.12s ease, background-color 0.12s ease;
 }
 
+#footerPlayer button:hover,
 #footerPlayer [class*="actions_"] button:hover,
 [class*="blockButton"]:hover,
 [class*="contextMenuButton"]:hover,
@@ -685,30 +1356,37 @@ input[class*="_searchField_"]:focus,
 [data-test="mp-toggle-now-playing"]:hover,
 [class*="_toggleButton_"]:hover,
 [class*="_nowPlayingButton_"]:hover {
-  color: var(--archon-orange);
-  background-color: var(--archon-green-hover);
+  color: var(--archon-orange) !important;
+  background-color: var(--archon-green-hover) !important;
 }
 
 [class*="centerSection"],
 [class*="sliderContainer"] {
-  background-color: transparent;
+  background-color: transparent !important;
 }
 
-[class*="_playbackButton_"] button,
-[class*="playbackButton"],
+/* Only the center Play/Pause button gets the square frame; prev/next stay borderless */
+[data-test="play"],
+[data-test="pause"],
 [data-test="play-controls"] [class*="playButtonInner"] {
-  color: var(--archon-green);
-  background-color: var(--archon-bg);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
+  color: var(--archon-green) !important;
+  background-color: var(--archon-bg) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
-[class*="_playbackButton_"] button:hover,
-[class*="playbackButton"]:hover,
+[data-test="play"]:hover,
+[data-test="pause"]:hover,
 [data-test="play-controls"] [class*="playButtonInner"]:hover {
-  color: var(--archon-orange);
-  background-color: var(--archon-green-hover);
-  border-color: var(--archon-orange);
+  color: var(--archon-orange) !important;
+  background-color: var(--archon-green-hover) !important;
+  border-color: var(--archon-orange) !important;
+}
+
+[data-test="previous"],
+[data-test="next"],
+[class*="skipButton"] {
+  background-color: transparent !important;
+  border: none !important;
 }
 
 [class*="_mediaControlButtons_"] button[data-status="playing"],
@@ -717,7 +1395,7 @@ input[class*="_searchField_"]:focus,
 [data-test="shuffle"][aria-checked="true"],
 [class*="repeatButton"][aria-checked="true"],
 [data-test="repeat"][aria-checked="true"] {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
 }
 
 #playbackControlBar button.withBackground,
@@ -726,67 +1404,73 @@ input[class*="_searchField_"]:focus,
 [data-test="play-controls"] button.withBackground,
 [data-test="play-controls"] button[class*="activeButton"],
 [data-test="play-controls"] button.withBackground[aria-checked="true"] {
-  background-color: var(--archon-orange-selection);
-  border: 1px solid var(--archon-orange);
+  background-color: var(--archon-orange-selection) !important;
+  border: 1px solid var(--archon-orange) !important;
 }
 
 #playbackControlBar button[aria-checked="true"] path,
 #playbackControlBar button.withBackground[aria-checked="true"] path,
 [data-test="play-controls"] button[aria-checked="true"] path,
 [data-test="play-controls"] button.withBackground[aria-checked="true"] path {
-  fill: var(--archon-orange);
+  fill: var(--archon-orange) !important;
 }
 
 [data-test="play-queue-button"] {
-  color: var(--archon-green);
+  color: var(--archon-green) !important;
   background-color: transparent !important;
-  border: 1px solid transparent;
-  border-radius: 0;
+  border: 1px solid transparent !important;
 }
 
 [data-test="play-queue-button"]:hover {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
   background-color: var(--archon-green-hover) !important;
 }
 
 [data-test="play-queue-button"][aria-pressed="true"] {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
   background-color: var(--archon-orange-selection) !important;
-  border-color: var(--archon-orange);
+  border-color: var(--archon-orange) !important;
 }
 
-/* Progress / scrubber bar */
+/* Progress / scrubber bar & timestamps */
 #progressBar,
 [data-test="progress-bar"],
 [class*="_progressBarWrapper_"] {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
 }
 
 [class*="scrubberRow"],
 [class*="scrubberTime"],
-[class*="scrubberTimeText"] {
-  color: var(--archon-sage);
-  font-family: "Space Mono", monospace;
+[class*="scrubberTimeText"],
+[data-test="current-time"],
+[data-test="duration"],
+#footerPlayer time {
+  color: var(--archon-text) !important;
+  font-family: "Space Mono", monospace !important;
   font-variant-numeric: tabular-nums;
 }
 
 [class*="scrubberBar"],
 [class*="fillingBlock"][class*="range"] {
-  background-color: var(--archon-green-muted);
-  border-radius: 0;
+  background-color: var(--archon-green-muted) !important;
 }
 
 [class*="_progressBar_"] [class*="_progressBarFill_"],
 [class*="_indicator_"][class*="_fillingBlock_"],
 [class*="fillingBlock"][class*="indicator"] {
-  background-color: var(--archon-orange);
-  border-radius: 0;
+  background-color: var(--archon-orange) !important;
 }
 
 [class*="knob"] {
-  background-color: var(--archon-orange);
-  border: 1px solid var(--archon-surface);
-  border-radius: 0;
+  background-color: var(--archon-orange) !important;
+  border: 1px solid var(--archon-surface) !important;
+}
+
+/* Volume slider popover */
+[class*="volumePopover"],
+[data-test="volume-slider"] {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
 /* ==========================================================================
@@ -799,9 +1483,9 @@ input[class*="_searchField_"]:focus,
 [class*="newNowPlaying"] {
   background-color: var(--archon-bg) !important;
   background-image: none !important;
-  color: var(--archon-green);
-  --market-button-focus-ring-color: var(--archon-orange);
-  --market-core-focus-ring-color: var(--archon-orange);
+  color: var(--archon-green) !important;
+  --market-button-focus-ring-color: var(--archon-orange) !important;
+  --market-core-focus-ring-color: var(--archon-orange) !important;
 }
 
 [class*="_innerContainer_"],
@@ -816,47 +1500,46 @@ input[class*="_searchField_"]:focus,
 [class*="_dropContainer_"],
 [class*="_suggestionsTab_"],
 [class*="_creditsTab_"] {
-  background-color: transparent;
-  color: var(--archon-green);
+  background-color: transparent !important;
+  color: var(--archon-green) !important;
 }
 
 [class*="_playingFrom_"] {
-  color: var(--archon-cyan);
+  color: var(--archon-cyan) !important;
 }
 
 [class*="_playingFrom_"] a,
 [class*="_groupTitle_"] a {
-  color: var(--archon-blue);
+  color: var(--archon-blue) !important;
 }
 
 [class*="_playingFrom_"] a:hover,
 [class*="_groupTitle_"] a:hover {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
 }
 
 [class*="_baseButton_"][data-test="close-now-playing"],
 [class*="_baseButton_"][data-test="request-fullscreen"],
 [class*="_closeButton_"],
 [class*="_clearButton_"] {
-  color: var(--archon-green);
-  background-color: var(--archon-surface);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
+  color: var(--archon-green) !important;
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
 [class*="_baseButton_"][data-test="close-now-playing"]:hover,
 [class*="_baseButton_"][data-test="request-fullscreen"]:hover,
 [class*="_closeButton_"]:hover,
 [class*="_clearButton_"]:hover {
-  color: var(--archon-orange);
-  background-color: var(--archon-green-hover);
-  border-color: var(--archon-orange);
+  color: var(--archon-orange) !important;
+  background-color: var(--archon-green-hover) !important;
+  border-color: var(--archon-orange) !important;
 }
 
 [class*="_baseButton_"][data-test="close-now-playing"] span,
 [class*="_baseButton_"][data-test="request-fullscreen"] span,
 [class*="_closeButton_"] span {
-  color: inherit;
+  color: inherit !important;
 }
 
 [class*="_leftColumn_"][class*="_albumMediaQueries_"],
@@ -864,13 +1547,13 @@ input[class*="_searchField_"]:focus,
 [data-test="now-playing-track-title"],
 [class*="_titleArtistGroup_"],
 [class*="_groupTitle_"] {
-  color: var(--archon-green);
+  color: var(--archon-green) !important;
 }
 
 .overlay[class*="_albumImageOverlay_"],
 [class*="_albumImageOverlay_"] {
-  color: var(--archon-green);
-  background-color: var(--archon-modal-overlay);
+  color: var(--archon-green) !important;
+  background-color: var(--archon-modal-overlay) !important;
 }
 
 [class*="_artistNameColor_"],
@@ -878,43 +1561,41 @@ input[class*="_searchField_"]:focus,
 [class*="_subTitleText_"] a,
 [class*="_artistText_"],
 [class*="_artistText_"] a {
-  color: var(--archon-cyan);
+  color: var(--archon-cyan) !important;
 }
 
 [class*="_artistNameColor_"]:hover,
 [class*="_subTitleText_"] a:hover,
 [class*="_artistText_"] a:hover {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
 }
 
 [class*="_buttonsContainer_"] [data-test="now-playing-favorite-button"],
 [class*="_buttonsContainer_"] [data-test="now-playing-context-menu"] {
-  color: var(--archon-green);
-  border-radius: 0;
+  color: var(--archon-green) !important;
 }
 
 [class*="_buttonsContainer_"] [data-test="now-playing-favorite-button"]:hover,
 [class*="_buttonsContainer_"] [data-test="now-playing-context-menu"]:hover {
-  color: var(--archon-orange);
-  background-color: var(--archon-green-hover);
+  color: var(--archon-orange) !important;
+  background-color: var(--archon-green-hover) !important;
 }
 
 /* Now Playing Tabs */
 [class*="_tabs_"][class*="_tabItems_"] {
-  background-color: transparent;
-  border-bottom: 1px solid var(--archon-green);
+  background-color: transparent !important;
+  border-bottom: 1px solid var(--archon-green) !important;
 }
 
 [class*="_tabItem_"] {
-  color: var(--archon-cyan);
-  background-color: transparent;
-  border-radius: 0;
+  color: var(--archon-cyan) !important;
+  background-color: transparent !important;
   transition: color 0.12s ease, background-color 0.12s ease;
 }
 
 [class*="_tabItem_"]:hover {
-  color: var(--archon-orange);
-  background-color: var(--archon-green-hover);
+  color: var(--archon-orange) !important;
+  background-color: var(--archon-green-hover) !important;
 }
 
 [class*="_tabItem_"] span,
@@ -924,29 +1605,29 @@ input[class*="_searchField_"]:focus,
 }
 
 [class*="_tabItem_"][class*="_activeTab_"] {
-  color: var(--archon-orange);
-  background-color: var(--archon-orange-selection);
-  border-bottom: 2px solid var(--archon-orange);
+  color: var(--archon-orange) !important;
+  background-color: var(--archon-orange-selection) !important;
+  border-bottom: 2px solid var(--archon-orange) !important;
 }
 
 [class*="_stickyHeader_"] {
-  background-color: var(--archon-bg);
-  color: var(--archon-green);
-  border-bottom: 1px solid var(--archon-green-muted);
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
+  border-bottom: 1px solid var(--archon-green-muted) !important;
 }
 
 [class*="_textHigh_"],
 [class*="_nowPlayingIconContainer_"],
 [class*="_iconHigh_"] {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
 }
 
 [class*="_titleLink_"] {
-  color: var(--archon-green);
+  color: var(--archon-green) !important;
 }
 
 [class*="_titleLink_"]:hover {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
 }
 
 [class*="_containerPriorityHistory_"] {
@@ -962,7 +1643,7 @@ input[class*="_searchField_"]:focus,
 }
 
 [class*="_bottomGradient_"] {
-  background: linear-gradient(transparent, var(--archon-bg));
+  background: linear-gradient(transparent, var(--archon-bg)) !important;
 }
 
 [class*="_nowPlayingVisible_"] {
@@ -979,15 +1660,14 @@ input[class*="_searchField_"]:focus,
 [data-test="now-playing-mixes-and-radio-scroll"] [class*="card"] {
   background-color: transparent !important;
   background: transparent !important;
-  box-shadow: none !important;
 }
 
 [data-test="now-playing-similar-tracks"] [class*="radioSection"] [class*="contentContainer"] {
-  color: var(--archon-green);
+  color: var(--archon-green) !important;
 }
 
 [data-test="now-playing-similar-tracks"] [class*="radioSection"] [class*="subtitle"] {
-  color: var(--archon-cyan);
+  color: var(--archon-cyan) !important;
 }
 
 /* ==========================================================================
@@ -999,26 +1679,27 @@ input[class*="_searchField_"]:focus,
   background: var(--archon-surface) !important;
   border: none !important;
   border-left: 1px solid var(--archon-green) !important;
-  box-shadow: none !important;
   outline: none !important;
 }
 
 #playQueueSidebar > *,
+#playQueueSidebar .os-viewport,
+#playQueueSidebar .os-content,
+#playQueueSidebar [data-overlayscrollbars-viewport],
 [class*="playQueueWrapper"],
 [class*="_queueWrapper_"],
 [data-test="playqueue-header"],
 #playQueueSidebar [class*="stickyHeader"] {
   background-color: var(--archon-surface) !important;
-  color: var(--archon-green);
-  box-shadow: none !important;
+  color: var(--archon-green) !important;
 }
 
 [data-test="playqueue-header"] {
-  border-bottom: 1px solid var(--archon-green);
+  border-bottom: 1px solid var(--archon-green) !important;
 }
 
 [data-test="playqueue-title"] {
-  color: var(--archon-green);
+  color: var(--archon-green) !important;
 }
 
 [data-test="playqueue-header"] [class*="headerButton"],
@@ -1029,8 +1710,7 @@ input[class*="_searchField_"]:focus,
 [data-test="playqueue-item"] [class*="menu"],
 [class*="_actions_"] button,
 #playQueueSidebar [class*="actions_"] button {
-  color: var(--archon-cyan);
-  border-radius: 0;
+  color: var(--archon-cyan) !important;
 }
 
 [data-test="playqueue-header"] [class*="headerButton"]:hover,
@@ -1041,53 +1721,51 @@ input[class*="_searchField_"]:focus,
 [data-test="playqueue-item"] [class*="menu"]:hover,
 [class*="_actions_"] button:hover,
 #playQueueSidebar [class*="actions_"] button:hover {
-  color: var(--archon-orange);
-  background-color: var(--archon-green-hover);
+  color: var(--archon-orange) !important;
+  background-color: var(--archon-green-hover) !important;
 }
 
 [class*="playQueueItemsContainer"],
 [data-test="playqueue"],
 [class*="playQueueItems"] {
-  background-color: transparent;
+  background-color: transparent !important;
 }
 
 [data-test="playqueue-item"] {
-  color: var(--archon-green);
-  background-color: transparent;
-  border-bottom: 1px solid var(--archon-green-muted);
-  border-radius: 0;
+  color: var(--archon-green) !important;
+  background-color: transparent !important;
+  border-bottom: 1px solid var(--archon-green-muted) !important;
 }
 
 [data-test="playqueue-item"]:hover {
-  background-color: var(--archon-green-hover);
-  color: var(--archon-orange);
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
 }
 
 [data-test="playqueue-item"] [class*="artist"] {
-  color: var(--archon-cyan);
+  color: var(--archon-cyan) !important;
 }
 
 [data-test="playqueue-item"] [class*="duration"] {
-  color: var(--archon-sage);
-  font-family: "Space Mono", monospace;
+  color: var(--archon-sage) !important;
+  font-family: "Space Mono", monospace !important;
 }
 
 [class*="_removeButton_"],
 [class*="removeButton"],
 [data-test="remove-button"] {
-  color: var(--archon-cyan);
-  border-radius: 0;
+  color: var(--archon-cyan) !important;
 }
 
 [class*="_removeButton_"]:hover,
 [class*="removeButton"]:hover,
 [data-test="remove-button"]:hover {
-  color: var(--archon-red);
-  background-color: var(--archon-green-hover);
+  color: var(--archon-red) !important;
+  background-color: var(--archon-green-hover) !important;
 }
 
 #playQueueSidebar [class*="bottomGradient"] {
-  background: linear-gradient(transparent, var(--archon-surface));
+  background: linear-gradient(transparent, var(--archon-surface)) !important;
 }
 
 /* ==========================================================================
@@ -1096,76 +1774,127 @@ input[class*="_searchField_"]:focus,
 
 [class*="_modal_"],
 [class*="_dialog_"] {
-  background-color: var(--archon-surface);
-  color: var(--archon-green);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
-  box-shadow: none;
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-green) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
 [class*="_contextMenuWrapper_"] {
-  background-color: var(--archon-surface);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
-  box-shadow: none;
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
 [class*="_contextMenuItem_"] {
-  color: var(--archon-green);
-  border-radius: 0;
+  color: var(--archon-green) !important;
 }
 
 [class*="_contextMenuItem_"]:hover {
-  background-color: var(--archon-selection-bg);
-  color: var(--archon-orange);
+  background-color: var(--archon-selection-bg) !important;
+  color: var(--archon-orange) !important;
 }
 
-[class*="toolTip"] {
-  background-color: var(--archon-surface);
-  color: var(--archon-orange);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
-  box-shadow: none;
+/* Tooltips across Tidal (matches Archon Grid Zen & GTK tooltips) */
+[role="tooltip"],
+[class*="tooltip"],
+[class*="Tooltip"],
+[class*="toolTip"],
+.tippy-box {
+  background-color: var(--archon-surface) !important;
+  background-image: none !important;
+  color: var(--archon-orange) !important;
+  border: 1px solid var(--archon-green) !important;
+  padding: 4px 8px !important;
+}
+
+[role="tooltip"] *,
+[class*="tooltip"] *,
+[class*="Tooltip"] *,
+[class*="toolTip"] *,
+.tippy-box * {
+  background-color: transparent !important;
+  color: var(--archon-orange) !important;
+  border: none !important;
 }
 
 [class*="notificationWrapper"] {
-  color: var(--archon-green);
+  color: var(--archon-green) !important;
 }
 
+/* Action buttons (Play / Shuffle / More) spacing so icons never touch the top border */
+#main [class*="_actionContainer_"] button,
+#main [class*="actionButtons"] button,
+#main [class*="marketButton"] {
+  padding: 10px 14px !important;
+  gap: 6px !important;
+}
+
+/* Primary filled buttons (including Artist/Album Play button): dark #1c1c24 icon on #24bd5c */
+#main [class*="marketButton"][class*="primary"],
+#main [data-test="play-all"],
+#main [data-test="header-play-button"],
+#main button[class*="primary"],
 [class*="marketButton"][class*="primary"] {
-  background-color: var(--archon-green);
-  color: var(--archon-surface);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
+  background-color: var(--archon-green) !important;
+  color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
+#main [class*="marketButton"][class*="primary"] svg,
+#main [class*="marketButton"][class*="primary"] svg *,
+#main [data-test="play-all"] svg,
+#main [data-test="play-all"] svg *,
+#main [data-test="header-play-button"] svg,
+#main [data-test="header-play-button"] svg *,
+#main button[class*="primary"] svg,
+#main button[class*="primary"] svg *,
+[class*="marketButton"][class*="primary"] svg,
+[class*="marketButton"][class*="primary"] svg * {
+  color: var(--archon-surface) !important;
+  fill: var(--archon-surface) !important;
+}
+
+#main [class*="marketButton"][class*="primary"]:hover,
+#main [data-test="play-all"]:hover,
+#main [data-test="header-play-button"]:hover,
+#main button[class*="primary"]:hover,
 [class*="marketButton"][class*="primary"]:hover {
-  background-color: var(--archon-orange);
-  color: var(--archon-surface);
-  border-color: var(--archon-orange);
+  background-color: var(--archon-orange) !important;
+  color: var(--archon-surface) !important;
+  border-color: var(--archon-orange) !important;
 }
 
+#main [class*="marketButton"][class*="primary"]:hover svg,
+#main [class*="marketButton"][class*="primary"]:hover svg *,
+#main [data-test="play-all"]:hover svg,
+#main [data-test="header-play-button"]:hover svg,
+#main button[class*="primary"]:hover svg {
+  color: var(--archon-surface) !important;
+  fill: var(--archon-surface) !important;
+}
+
+#main [class*="marketButton"][class*="secondary"],
 [class*="marketButton"][class*="secondary"] {
-  background-color: var(--archon-surface);
-  color: var(--archon-green);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-green) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
+#main [class*="marketButton"][class*="secondary"]:hover,
 [class*="marketButton"][class*="secondary"]:hover {
-  background-color: var(--archon-green-hover);
-  color: var(--archon-orange);
-  border-color: var(--archon-orange);
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+  border-color: var(--archon-orange) !important;
 }
 
+#main [class*="marketButton"][class*="tertiary"],
 [class*="marketButton"][class*="tertiary"] {
-  color: var(--archon-cyan);
-  border-radius: 0;
+  color: var(--archon-cyan) !important;
 }
 
+#main [class*="marketButton"][class*="tertiary"]:hover,
 [class*="marketButton"][class*="tertiary"]:hover {
-  color: var(--archon-orange);
-  background-color: var(--archon-green-hover);
+  color: var(--archon-orange) !important;
+  background-color: var(--archon-green-hover) !important;
 }
 
 /* ==========================================================================
@@ -1183,29 +1912,28 @@ input[class*="_searchField_"]:focus,
 #sidebar ::-webkit-scrollbar-track,
 [data-test="playqueue-scroll"]::-webkit-scrollbar-track,
 .os-theme-tidal .os-scrollbar-track {
-  background-color: transparent;
+  background-color: transparent !important;
 }
 
 ::-webkit-scrollbar-thumb,
 #sidebar ::-webkit-scrollbar-thumb,
 [data-test="playqueue-scroll"]::-webkit-scrollbar-thumb,
 .os-theme-tidal .os-scrollbar-handle {
-  background-color: var(--archon-green-slider);
-  border-radius: 0;
+  background-color: var(--archon-green-slider) !important;
 }
 
 ::-webkit-scrollbar-thumb:hover,
 #sidebar ::-webkit-scrollbar-thumb:hover,
 [data-test="playqueue-scroll"]::-webkit-scrollbar-thumb:hover,
 .os-theme-tidal .os-scrollbar-handle:hover {
-  background-color: var(--archon-green-hover);
+  background-color: var(--archon-green-hover) !important;
 }
 
 ::-webkit-scrollbar-thumb:active,
 #sidebar ::-webkit-scrollbar-thumb:active,
 [data-test="playqueue-scroll"]::-webkit-scrollbar-thumb:active,
 .os-theme-tidal .os-scrollbar-handle:active {
-  background-color: var(--archon-orange-selection);
+  background-color: var(--archon-orange-selection) !important;
 }
 
 /* ==========================================================================
@@ -1222,48 +1950,45 @@ input[class*="_searchField_"]:focus,
   --white: var(--archon-green);
   --tidal-blue: var(--archon-blue);
   --tidal-red: var(--archon-red);
-  color: var(--archon-green);
-  background: var(--archon-bg);
+  color: var(--archon-green) !important;
+  background: var(--archon-bg) !important;
   overflow: hidden;
 }
 
 .settings-window__wrapper {
-  background: var(--archon-bg);
-  border: 1px solid var(--archon-green);
-  box-shadow: none;
+  background: var(--archon-bg) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
 .settings-window__close-button {
-  color: var(--archon-green);
-  border-radius: 0;
+  color: var(--archon-green) !important;
 }
 
 .settings-window__close-button:hover {
-  background: var(--archon-green-hover);
-  color: var(--archon-orange);
+  background: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
 }
 
 .tabs__trigger + label {
-  color: var(--archon-cyan);
+  color: var(--archon-cyan) !important;
 }
 
 .tabs__trigger + label:hover {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
 }
 
 .tabs__trigger:checked + label,
 .settings input:checked + label {
-  border-bottom: 2px solid var(--archon-orange);
-  color: var(--archon-orange);
+  border-bottom: 2px solid var(--archon-orange) !important;
+  color: var(--archon-orange) !important;
 }
 
 .tabs__separator {
-  border-color: var(--archon-green);
+  border-color: var(--archon-green) !important;
 }
 
 .tabs__content::-webkit-scrollbar-thumb {
-  background-color: var(--archon-green-slider);
-  border-radius: 0;
+  background-color: var(--archon-green-slider) !important;
 }
 
 .group {
@@ -1272,83 +1997,80 @@ input[class*="_searchField_"]:focus,
 
 .group__title,
 .group__content h4 {
-  color: var(--archon-green);
+  color: var(--archon-green) !important;
 }
 
 .group__option,
 .group__options-group {
-  background: var(--archon-surface);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
+  background: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
 .group__options-group .group__option {
-  border: none;
-  border-bottom: 1px solid var(--archon-green-muted);
+  border: none !important;
+  border-bottom: 1px solid var(--archon-green-muted) !important;
 }
 
 .group__content p,
 .group__description p {
-  color: var(--archon-cyan);
+  color: var(--archon-cyan) !important;
 }
 
 .group__description .text-input {
-  border-bottom: 1px solid var(--archon-green);
-  color: var(--archon-green);
+  border-bottom: 1px solid var(--archon-green) !important;
+  color: var(--archon-green) !important;
 }
 
 .group__description .text-input:focus {
-  border-color: var(--archon-orange);
-  color: var(--archon-green);
+  border-color: var(--archon-orange) !important;
+  color: var(--archon-green) !important;
 }
 
 .text-input,
 .select-input,
 .textarea {
-  background-color: var(--archon-bg);
-  color: var(--archon-green);
-  caret-color: var(--archon-green-bright);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
+  caret-color: var(--archon-green-bright) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
 .text-input:focus,
 .select-input:focus,
 .textarea:focus {
-  border-color: var(--archon-orange);
-  background-color: var(--archon-focus-bg);
+  border-color: var(--archon-orange) !important;
+  background-color: var(--archon-focus-bg) !important;
 }
 
 .text-input::placeholder,
 .textarea::placeholder {
-  color: var(--archon-cyan);
-  opacity: 1;
+  color: var(--archon-cyan) !important;
+  opacity: 1 !important;
 }
 
 .select-input option {
-  background-color: var(--archon-surface);
-  color: var(--archon-green);
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-green) !important;
 }
 
 .select-input option:disabled {
-  color: var(--archon-cyan);
+  color: var(--archon-cyan) !important;
 }
 
 .tags__tag {
-  background: var(--archon-green);
-  color: var(--archon-surface);
-  border-radius: 0;
+  background: var(--archon-green) !important;
+  color: var(--archon-surface) !important;
 }
 
 .tags__tag:hover,
 .tags__tag:focus-within {
-  background: var(--archon-orange);
-  color: var(--archon-surface);
+  background: var(--archon-orange) !important;
+  color: var(--archon-surface) !important;
 }
 
 .tags__tag__text,
 .tags__tag__remove {
-  color: inherit;
+  color: inherit !important;
 }
 
 .tags__tag__remove {
@@ -1360,90 +2082,81 @@ input[class*="_searchField_"]:focus,
 }
 
 .button {
-  background: var(--archon-surface);
-  color: var(--archon-green);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
+  background: var(--archon-surface) !important;
+  color: var(--archon-green) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
 .button:hover {
-  background: var(--archon-green-hover);
-  color: var(--archon-orange);
-  border-color: var(--archon-orange);
+  background: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
+  border-color: var(--archon-orange) !important;
 }
 
 .button.primary {
-  background: var(--archon-green);
-  color: var(--archon-surface);
-  border-color: var(--archon-green);
+  background: var(--archon-green) !important;
+  color: var(--archon-surface) !important;
+  border-color: var(--archon-green) !important;
 }
 
 .button.primary:hover {
-  background: var(--archon-orange);
-  color: var(--archon-surface);
-  border-color: var(--archon-orange);
+  background: var(--archon-orange) !important;
+  color: var(--archon-surface) !important;
+  border-color: var(--archon-orange) !important;
 }
 
 .hotkey-binding kbd {
-  background: var(--archon-surface);
-  color: var(--archon-orange);
-  border: 1px solid var(--archon-orange);
-  border-radius: 0;
-  font-family: "Space Mono", monospace;
+  background: var(--archon-surface) !important;
+  color: var(--archon-orange) !important;
+  border: 1px solid var(--archon-orange) !important;
+  font-family: "Space Mono", monospace !important;
 }
 
 .hotkey-binding.editing {
-  background: var(--archon-orange-selection);
-  border: 1px solid var(--archon-orange);
+  background: var(--archon-orange-selection) !important;
+  border: 1px solid var(--archon-orange) !important;
 }
 
 .switch {
-  border: none;
-  background-color: transparent;
+  border: none !important;
+  background-color: transparent !important;
 }
 
 .switch__slider {
-  background-color: var(--archon-bg);
-  border: 1px solid var(--archon-green);
-  border-radius: 0;
+  background-color: var(--archon-bg) !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
 .switch__slider::before {
-  background-color: var(--archon-cyan);
-  border-radius: 0;
+  background-color: var(--archon-cyan) !important;
 }
 
 .switch input:checked + .switch__slider {
-  background-color: var(--archon-orange-selection);
-  border-color: var(--archon-orange);
+  background-color: var(--archon-orange-selection) !important;
+  border-color: var(--archon-orange) !important;
 }
 
 .switch input:checked + .switch__slider::before {
-  background-color: var(--archon-orange);
-}
-
-.switch input:focus + .switch__slider {
-  box-shadow: none;
+  background-color: var(--archon-orange) !important;
 }
 
 .switch:has(:focus-visible) {
-  outline: 1px solid var(--archon-orange);
+  outline: 1px solid var(--archon-orange) !important;
   outline-offset: 2px;
-  border-radius: 0;
 }
 
 .footer__note {
-  color: var(--archon-sage);
+  color: var(--archon-sage) !important;
 }
 
 .footer__button,
 .external-link {
-  color: var(--archon-blue);
+  color: var(--archon-blue) !important;
 }
 
 .footer__button:hover,
 .external-link:hover {
-  color: var(--archon-orange);
+  color: var(--archon-orange) !important;
 }
 
 .file-msg {

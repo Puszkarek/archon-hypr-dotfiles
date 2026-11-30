@@ -355,11 +355,24 @@ body,
   background-color: var(--archon-green-hover-bg) !important;
 }
 
-/* Webview content frame */
-#tabbrowser-tabbox #tabbrowser-tabpanels .browserSidebarContainer {
+/* Webview content frame (hidden during HTML5/video DOM fullscreen) */
+:root:not([inDOMFullscreen]) #tabbrowser-tabbox #tabbrowser-tabpanels .browserSidebarContainer {
   border-radius: 0px !important;
   box-shadow: none !important;
   border: 1px solid var(--archon-green) !important;
+}
+
+:root[inDOMFullscreen] {
+  --zen-appcontent-border: none !important;
+}
+
+:root[inDOMFullscreen] #tabbrowser-tabbox,
+:root[inDOMFullscreen] #tabbrowser-tabpanels,
+:root[inDOMFullscreen] #tabbrowser-tabbox #tabbrowser-tabpanels .browserSidebarContainer,
+:root[inDOMFullscreen] #tabbrowser-tabbox #tabbrowser-tabpanels .browserContainer {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 /* ==========================================================================
