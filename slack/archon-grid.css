@@ -1344,14 +1344,33 @@ body {
   background-color: transparent !important;
 }
 
-/* Crop rounded-corner matte pixels out of square-clipped workspace icons without adding a border */
-.c-team_icon {
-  background-position: center !important;
-  background-size: 112% !important;
+/* Replace workspace icon with official CPC emblem SVG */
+.p-account_switcher__team_icon:not(.c-team_icon) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
-.p-account_switcher__team_icon {
+.c-team_icon {
+  background-color: transparent !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2034%2034%22%20fill=%22%2324bd5c%22%3E%3Cpath%20d=%22M4%2014l7.923966-7.923966A5.315073%205.315073%200%200%200%2017%205l2.5%202.5-4%204L33%2029l-4%204-17.5-17.5-3%203zm.5%208.5a16.62077%2016.62077%200%200%200%2012%205.12077A11.12077%2011.12077%200%200%200%2027.62077%2016.5%2016.62077%2016.62077%200%200%200%2017%201a16%2016%200%200%201%200%2032%2018%2018%200%200%201-14.979984-8.020016zM3%2029l2-2%202%202-2%202z%22/%3E%3Ccircle%20cx=%223.5%22%20cy=%2230.5%22%20r=%222.5%22/%3E%3C/svg%3E") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 92% !important;
+  border: none !important;
+  outline: none !important;
   box-shadow: none !important;
+}
+
+.c-team_icon:hover {
+  background-color: transparent !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2034%2034%22%20fill=%22%23ffa96b%22%3E%3Cpath%20d=%22M4%2014l7.923966-7.923966A5.315073%205.315073%200%200%200%2017%205l2.5%202.5-4%204L33%2029l-4%204-17.5-17.5-3%203zm.5%208.5a16.62077%2016.62077%200%200%200%2012%205.12077A11.12077%2011.12077%200%200%200%2027.62077%2016.5%2016.62077%2016.62077%200%200%200%2017%201a16%2016%200%200%201%200%2032%2018%2018%200%200%201-14.979984-8.020016zM3%2029l2-2%202%202-2%202z%22/%3E%3Ccircle%20cx=%223.5%22%20cy=%2230.5%22%20r=%222.5%22/%3E%3C/svg%3E") !important;
+  border: none !important;
+  outline: none !important;
+}
+
+.c-team_icon img {
+  opacity: 0 !important;
 }
 
 .c-menu_separator__separator {
@@ -1488,22 +1507,7 @@ body {
   color: var(--archon-bg) !important;
 }
 
-/* Emoji controls and UI icons (never recolor user avatars, photos, attachments, or status emojis) */
-.c-emoji {
-  filter: grayscale(1) sepia(1) saturate(3) hue-rotate(65deg);
-}
-
-.c-custom_status .c-emoji,
-.c-custom_status__emoji_in_member_profile .c-emoji,
-.c-member__current-status .c-emoji,
-.p-ia__nav__user__status_icon .c-emoji,
-.p-channel_sidebar__channel_custom_status .c-emoji,
-.p-channel_sidebar__custom_status .c-emoji,
-.p-control_strip__user_tooltip--status .c-emoji,
-.p-contact_profile_flexpane__slack_status_card .c-emoji {
-  filter: none !important;
-}
-
+/* Emoji controls and UI icons (keep natural colors on all emojis; only theme UI category icons) */
 .c-emoji__unicode,
 .c-emoji__text_mode_icon,
 .c-icon--emoji-nature,

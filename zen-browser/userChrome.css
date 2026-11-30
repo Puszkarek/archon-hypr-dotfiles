@@ -707,12 +707,22 @@ zen-folder[selected] > .tab-group-label-container::before {
 
 #urlbar #identity-box,
 #urlbar #identity-icon-box,
+#urlbar #identity-icon,
 #urlbar .urlbar-page-action,
 #urlbar #tracking-protection-icon-container,
 #notification-popup-box {
   border-radius: 0px !important;
   color: var(--archon-green) !important;
   fill: var(--archon-green) !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+}
+
+#urlbar:not(.searchButton) > .urlbar-input-container > #identity-box[pageproxystate="invalid"] #identity-icon,
+#urlbar:not(.searchButton) > #urlbar-input-container > #identity-box[pageproxystate="invalid"] #identity-icon {
+  fill: var(--archon-green) !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
 }
 
 #urlbar #identity-icon-box:hover,
@@ -873,6 +883,13 @@ toolbarbutton.toolbarbutton-1:not([disabled="true"]):hover,
   fill: var(--archon-orange) !important;
 }
 
+.titlebar-button:hover > .toolbarbutton-icon,
+.titlebar-button:hover:active > .toolbarbutton-icon,
+.titlebar-button.titlebar-close:hover > .toolbarbutton-icon,
+.titlebar-button.titlebar-close:hover:active > .toolbarbutton-icon {
+  background-color: transparent !important;
+}
+
 .titlebar-close:hover {
   background-color: var(--archon-red-bg) !important;
   color: var(--archon-red) !important;
@@ -989,6 +1006,25 @@ menuitem:where([_moz-menuactive]:not([disabled])) {
   color: var(--archon-orange) !important;
 }
 
+/* Distinguish bookmark folders (cyan) from bookmark links (green) */
+menu.bookmark-item[container],
+menu.bookmark-item[hostContainer],
+toolbarbutton.bookmark-item[container],
+toolbarbutton.bookmark-item[hostContainer] {
+  color: var(--archon-cyan) !important;
+  fill: var(--archon-cyan) !important;
+  --menuitem-icon-fill: var(--archon-cyan) !important;
+}
+
+menu.bookmark-item[container]:where([_moz-menuactive]:not([disabled])),
+menu.bookmark-item[hostContainer]:where([_moz-menuactive]:not([disabled])),
+toolbarbutton.bookmark-item[container]:hover,
+toolbarbutton.bookmark-item[hostContainer]:hover {
+  color: var(--archon-orange) !important;
+  fill: var(--archon-orange) !important;
+  --menuitem-icon-fill: var(--archon-orange) !important;
+}
+
 menu:where([disabled]),
 menuitem:where([disabled]) {
   color: var(--archon-cyan) !important;
@@ -1049,13 +1085,58 @@ toolbarseparator {
   background: var(--archon-bg) !important;
 }
 
-/* Modal / prompt dialogs */
+/* Modal / prompt dialogs & dialog buttons (overrides zen-theme.css) */
 .dialogBox {
   border-radius: 0px !important;
   border: 1px solid var(--archon-green) !important;
   outline: none !important;
   box-shadow: none !important;
   background-color: var(--archon-bg-elevated) !important;
+}
+
+dialog::part(dialog-button),
+.footer-button,
+.zen-big-accent-button {
+  --button-background-color: var(--archon-bg) !important;
+  --button-background-color-hover: var(--archon-green-hover-bg) !important;
+  --button-background-color-active: var(--archon-orange-bg) !important;
+  --button-background-color-primary: var(--archon-green) !important;
+  --button-background-color-primary-hover: var(--archon-orange) !important;
+  --button-background-color-primary-active: var(--archon-orange) !important;
+  border: 1px solid var(--archon-green) !important;
+  border-radius: 0px !important;
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
+dialog::part(dialog-button):hover,
+.footer-button:hover,
+.zen-big-accent-button:hover {
+  background-color: var(--archon-green-hover-bg) !important;
+  border-color: var(--archon-orange) !important;
+  color: var(--archon-orange) !important;
+}
+
+dialog::part(dialog-button):is([default="true"], [dlgtype="accept"], .primary),
+.footer-button.primary,
+.zen-big-accent-button.primary {
+  background-color: var(--archon-green) !important;
+  border-color: var(--archon-green) !important;
+  color: var(--archon-bg) !important;
+}
+
+dialog::part(dialog-button):is([default="true"], [dlgtype="accept"], .primary):hover,
+.footer-button.primary:hover,
+.zen-big-accent-button.primary:hover {
+  background-color: var(--archon-orange) !important;
+  border-color: var(--archon-orange) !important;
+  color: var(--archon-bg) !important;
+}
+
+checkbox > .checkbox-check {
+  border-radius: 0px !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
 /* Zen toasts (override Zen's green linear-gradient background-image) */
@@ -1185,13 +1266,15 @@ findbar {
   border-bottom: 1px solid var(--archon-green) !important;
 }
 
-/* Tooltip */
+/* Tooltip (override native GTK tooltip widget inside Zen Browser) */
 tooltip {
   appearance: none !important;
+  -moz-default-appearance: none !important;
   background-color: var(--archon-bg-elevated) !important;
   color: var(--archon-orange) !important;
   border: 1px solid var(--archon-green) !important;
   border-radius: 0px !important;
+  padding: 4px 8px !important;
 }
 
 /* ==========================================================================
@@ -1314,6 +1397,11 @@ zen-library[customizing] .zen-library-tab {
   background: var(--archon-orange-bg) !important;
   border-color: var(--archon-orange) !important;
   color: var(--archon-orange) !important;
+}
+
+.zen-library-search-box img {
+  opacity: 1 !important;
+  fill: var(--archon-green) !important;
 }
 
 .zen-library-search-box input::placeholder,

@@ -77,6 +77,10 @@
     --theme-accordion-header-hover-background: var(--archon-green-hover-bg) !important;
     --theme-accordion-header-hover-color: var(--archon-orange) !important;
     --table-zebra-background: var(--archon-bg-focus) !important;
+    --table-splitter-color: var(--archon-green-muted) !important;
+    --table-selection-background-hover: var(--archon-green-hover-bg) !important;
+    --table-selection-inline-icons-background-hover: var(--archon-bg-focus) !important;
+    --table-zebra-inline-icons-background: var(--archon-bg-focus) !important;
 
     /* Buttons & controls */
     --toolbarbutton-background: transparent !important;
@@ -126,7 +130,7 @@
 
     /* Splitters & borders */
     --theme-splitter-color: var(--archon-green) !important;
-    --theme-emphasized-splitter-color: var(--archon-orange) !important;
+    --theme-emphasized-splitter-color: var(--archon-green) !important;
     --theme-emphasized-splitter-color-hover: var(--archon-orange) !important;
 
     /* Text & icons */
@@ -191,26 +195,217 @@
     border-radius: 0px !important;
   }
 
+  .devtools-tab > img {
+    fill: var(--archon-cyan) !important;
+  }
+
   .devtools-tab:hover {
     background-color: var(--archon-green-hover-bg) !important;
     color: var(--archon-orange) !important;
   }
 
+  .devtools-tab:hover > img {
+    fill: var(--archon-orange) !important;
+  }
+
   .devtools-tab.selected {
     color: var(--archon-orange) !important;
-    background-color: var(--archon-bg) !important;
+    background-color: var(--archon-orange-bg) !important;
+  }
+
+  .devtools-tab.selected > img {
+    fill: var(--archon-orange) !important;
   }
 
   .devtools-tab-line {
-    background: var(--archon-orange) !important;
+    display: none !important;
   }
 
-  /* DevTools search & text inputs */
-  .devtools-searchinput,
-  .devtools-filterinput,
+  /* Inspector / sidebar sub-tabs (Rules, Layout, Computed, Changes, Compatibility) */
+  .tabs-menu-item {
+    border-radius: 0px !important;
+  }
+
+  .tabs-menu-item a {
+    color: var(--archon-cyan) !important;
+  }
+
+  .tabs-menu-item:hover {
+    background-color: var(--archon-green-hover-bg) !important;
+  }
+
+  .tabs-menu-item:hover a {
+    color: var(--archon-orange) !important;
+  }
+
+  .tabs-menu-item.is-active {
+    background-color: var(--archon-orange-bg) !important;
+  }
+
+  .tabs-menu-item.is-active a {
+    color: var(--archon-orange) !important;
+  }
+
+  /* DevTools standalone buttons (e.g. Network Reload & performance timer) */
+  .devtools-button,
+  .devtools-togglebutton {
+    border-radius: 0px !important;
+  }
+
+  .devtools-button.devtools-button-standalone,
+  .requests-list-reload-notice-button,
+  .requests-list-perf-notice-button {
+    background-color: var(--archon-bg-elevated) !important;
+    border: 1px solid var(--archon-green) !important;
+    border-radius: 0px !important;
+    color: var(--archon-green) !important;
+  }
+
+  .devtools-button.devtools-button-standalone::before,
+  .requests-list-perf-notice-button::before {
+    color: var(--archon-green) !important;
+  }
+
+  .devtools-button.devtools-button-standalone:hover,
+  .requests-list-reload-notice-button:hover,
+  .requests-list-perf-notice-button:hover {
+    background-color: var(--archon-green-hover-bg) !important;
+    border-color: var(--archon-orange) !important;
+    color: var(--archon-orange) !important;
+  }
+
+  .devtools-button.devtools-button-standalone:hover::before,
+  .requests-list-perf-notice-button:hover::before {
+    color: var(--archon-orange) !important;
+  }
+
+  /* DevTools toolbar checkboxes (fixes Disable Cache vertical alignment) */
+  .devtools-toolbar .devtools-checkbox-label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    color: var(--archon-cyan) !important;
+  }
+
+  .devtools-toolbar .devtools-checkbox-label:hover {
+    color: var(--archon-orange) !important;
+  }
+
+  .devtools-toolbar .devtools-checkbox,
+  #devtools-cache-checkbox {
+    position: relative !important;
+    bottom: 0 !important;
+    margin: 0 !important;
+    vertical-align: middle !important;
+    flex: none !important;
+  }
+
+  /* Network tab visual hierarchy (headers, filter chips, columns, throttling) */
+  #network-throttling-menu {
+    color: var(--archon-cyan) !important;
+  }
+
+  #network-throttling-menu:hover {
+    color: var(--archon-orange) !important;
+  }
+
+  .requests-list-filter-buttons .devtools-button:not(.checked, [aria-pressed="true"]) {
+    color: var(--archon-cyan) !important;
+  }
+
+  .requests-list-filter-buttons .devtools-button:hover {
+    background-color: var(--archon-green-hover-bg) !important;
+    color: var(--archon-orange) !important;
+  }
+
+  .requests-list-filter-buttons .devtools-button:is(.checked, [aria-pressed="true"]) {
+    background-color: var(--archon-orange-bg) !important;
+    color: var(--archon-orange) !important;
+  }
+
+  .requests-list-headers,
+  .message-list-headers,
+  .requests-list-headers th,
+  .message-list-headers th {
+    background-color: var(--archon-bg-elevated) !important;
+    color: var(--archon-cyan) !important;
+  }
+
+  .requests-list-headers th:not(:first-child),
+  .message-list-headers th:not(:first-child) {
+    border-inline-start: 1px solid var(--archon-green-muted) !important;
+  }
+
+  .requests-list-header-button:hover,
+  .message-list-header-button:hover {
+    background-color: var(--archon-green-hover-bg) !important;
+    color: var(--archon-orange) !important;
+  }
+
+  .requests-list-header-button[data-sorted],
+  .requests-list-header-button[data-sorted]:hover {
+    color: var(--archon-orange) !important;
+  }
+
+  .request-list-item .requests-list-initiator,
+  .request-list-item .requests-list-initiator-cause {
+    color: var(--archon-cyan) !important;
+  }
+
+  .request-list-item .requests-list-initiator-filename {
+    color: var(--archon-blue) !important;
+  }
+
+  .request-list-item .requests-list-size,
+  .request-list-item .requests-list-number-column,
+  .request-list-item .requests-list-timings-total {
+    color: var(--archon-sage) !important;
+  }
+
+  .request-list-item.selected,
+  .request-list-item.selected .requests-list-column,
+  .request-list-item.selected .requests-list-size,
+  .request-list-item.selected .requests-list-timings-total {
+    color: var(--archon-orange) !important;
+  }
+
+  /* DevTools search & filter boxes (Option B: inset bordered .devtools-searchbox) */
+  .devtools-searchbox,
+  .webconsole-filterbar-primary .devtools-searchbox,
+  .devtools-input-toolbar > .devtools-searchbox:first-child {
+    align-self: center !important;
+    align-items: center !important;
+    height: calc(100% - 6px) !important;
+    min-height: 20px !important;
+    margin-block: 3px !important;
+    margin-inline: 4px !important;
+    background-color: var(--archon-bg-elevated) !important;
+    border: 1px solid var(--archon-green) !important;
+    border-radius: 0px !important;
+    box-sizing: border-box !important;
+  }
+
+  .devtools-searchbox:focus-within {
+    border-color: var(--archon-orange) !important;
+    outline: none !important;
+  }
+
+  .devtools-searchbox > .devtools-searchinput,
+  .devtools-searchbox > .devtools-filterinput,
+  .devtools-searchbox > input {
+    background-color: transparent !important;
+    color: var(--archon-green) !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    height: 100% !important;
+    padding-block: 0 !important;
+  }
+
+  /* Standalone inputs outside .devtools-searchbox */
   .devtools-textinput,
-  input[type="search"],
-  input[type="text"] {
+  input[type="search"]:not(.devtools-searchinput):not(.devtools-filterinput),
+  input[type="text"]:not(.devtools-searchinput):not(.devtools-filterinput) {
     background-color: var(--archon-bg-elevated) !important;
     color: var(--archon-green) !important;
     border: 1px solid var(--archon-green) !important;
@@ -270,14 +465,14 @@
     color: var(--archon-orange) !important;
   }
 
-  /* Links inside DevTools */
-  a,
+  /* Links inside DevTools (exclude sidebar tab <a> items) */
+  a:not([role="tab"]),
   .theme-link,
   .frame-link-source {
     color: var(--archon-blue) !important;
   }
 
-  a:hover,
+  a:not([role="tab"]):hover,
   .theme-link:hover,
   .frame-link-source:hover {
     color: var(--archon-orange) !important;
@@ -457,5 +652,40 @@
     background-color: var(--archon-green-hover-bg) !important;
     color: var(--archon-orange) !important;
     border-radius: 0px !important;
+  }
+
+  dialog::part(dialog-button),
+  .footer-button {
+    --button-background-color: var(--archon-bg) !important;
+    --button-background-color-hover: var(--archon-green-hover-bg) !important;
+    --button-background-color-active: var(--archon-orange-bg) !important;
+    --button-background-color-primary: var(--archon-green) !important;
+    --button-background-color-primary-hover: var(--archon-orange) !important;
+    --button-background-color-primary-active: var(--archon-orange) !important;
+    border: 1px solid var(--archon-green) !important;
+    border-radius: 0px !important;
+    background-color: var(--archon-bg) !important;
+    color: var(--archon-green) !important;
+  }
+
+  dialog::part(dialog-button):hover,
+  .footer-button:hover {
+    background-color: var(--archon-green-hover-bg) !important;
+    border-color: var(--archon-orange) !important;
+    color: var(--archon-orange) !important;
+  }
+
+  dialog::part(dialog-button):is([default="true"], [dlgtype="accept"], .primary),
+  .footer-button.primary {
+    background-color: var(--archon-green) !important;
+    border-color: var(--archon-green) !important;
+    color: var(--archon-bg) !important;
+  }
+
+  dialog::part(dialog-button):is([default="true"], [dlgtype="accept"], .primary):hover,
+  .footer-button.primary:hover {
+    background-color: var(--archon-orange) !important;
+    border-color: var(--archon-orange) !important;
+    color: var(--archon-bg) !important;
   }
 }

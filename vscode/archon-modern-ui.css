@@ -32,3 +32,71 @@
 .monaco-workbench .pane-composite-part .composite-bar .action-item > .active-item-indicator {
   display: none !important;
 }
+
+/* ── Titlebar: hide top-left VS Code app icon ──────────────────────────── */
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon {
+  display: none !important;
+}
+
+/* ── Empty editor watermark: official CPC emblem + Karl Marx quote ─────── */
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper > .editor-group-watermark {
+  max-width: min(480px, 90%) !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper > .editor-group-watermark > .watermark-container {
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container .editor-group-watermark .letterpress,
+.monaco-workbench.vs-dark .part.editor > .content .editor-group-container .editor-group-watermark .letterpress,
+.monaco-workbench.hc-black .part.editor > .content .editor-group-container .editor-group-watermark .letterpress,
+.monaco-workbench .part-grid-slot-watermark,
+.monaco-workbench.vs-dark .part-grid-slot-watermark {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2034%2034%22%3E%3Cg%20fill=%22%2324bd5c%22%20opacity=%220.22%22%3E%3Cpath%20d=%22M4%2014l7.923966-7.923966A5.315073%205.315073%200%200%200%2017%205l2.5%202.5-4%204L33%2029l-4%204-17.5-17.5-3%203zm.5%208.5a16.62077%2016.62077%200%200%200%2012%205.12077A11.12077%2011.12077%200%200%200%2027.62077%2016.5%2016.62077%2016.62077%200%200%200%2017%201a16%2016%200%200%201%200%2032%2018%2018%200%200%201-14.979984-8.020016zM3%2029l2-2%202%202-2%202z%22/%3E%3Ccircle%20cx=%223.5%22%20cy=%2230.5%22%20r=%222.5%22/%3E%3C/g%3E%3C/svg%3E") !important;
+  max-width: 220px !important;
+  max-height: 220px !important;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .shortcuts > .watermark-box {
+  display: none !important;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .shortcuts {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 460px !important;
+  padding-inline: 16px !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow: visible !important;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .shortcuts::before {
+  content: "“The history of all hitherto existing society is the history of class struggles.”";
+  display: block !important;
+  width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  color: #24bd5c;
+  font-family: "Space Mono", monospace;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .shortcuts::after {
+  content: "— Karl Marx";
+  display: block !important;
+  white-space: normal !important;
+  color: #36d6c3;
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
