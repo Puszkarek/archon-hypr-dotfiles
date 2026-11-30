@@ -487,10 +487,17 @@ body {
   box-shadow: none !important;
 }
 
+.p-ia4_sidebar_header,
 .p-ia4_sidebar_header.p-ia4_home_header,
 .p-ia4_sidebar_header.p-ia4_home_header.p-ia4_home_header--with_divider {
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-green) !important;
   border-bottom: 1px solid var(--archon-green) !important;
   box-shadow: none !important;
+}
+
+.p-view_header__actions {
+  background-color: transparent !important;
 }
 
 .p-view_header__title,
@@ -512,34 +519,50 @@ body {
 }
 
 .p-tab_rail__button,
-.p-tab_rail__button .c-tabs__tab_content,
-.p-tab_rail__button__icon {
+.p-tab_rail__button__icon,
+.p-tab_rail__tab_menu.c-tabs__tab_menu--vertical .c-tabs__tab.c-tabs__tab--active,
+.p-tab_rail__tab_menu.c-tabs__tab_menu--vertical .c-tabs__tab.c-tabs__tab--active:hover {
   background-color: transparent !important;
+  border: none !important;
   color: var(--archon-green) !important;
 }
 
-.p-tab_rail__button:hover:not(.p-tab_rail__button--setup) .c-tabs__tab_content,
-.p-tab_rail__tab_menu.c-tabs__tab_menu--vertical .c-tabs__tab:not(.c-tabs__tab--active):hover {
+.p-tab_rail__button .c-tabs__tab_content {
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--archon-green) !important;
+}
+
+.p-tab_rail__button:hover:not(.p-tab_rail__button--setup) .c-tabs__tab_content {
+  background-color: var(--archon-green-hover) !important;
   color: var(--archon-orange) !important;
 }
 
-.p-tab_rail__button:hover:not(.p-tab_rail__button--setup) .p-tab_rail__button__icon {
-  background-color: var(--archon-green-hover) !important;
+.p-tab_rail__button:hover:not(.p-tab_rail__button--setup) .p-tab_rail__button__icon,
+.p-tab_rail__tab_menu.c-tabs__tab_menu--vertical .c-tabs__tab:not(.c-tabs__tab--active):hover {
+  background-color: transparent !important;
   color: var(--archon-orange) !important;
 }
 
 .p-tab_rail__button.p-tab_rail__button--active .c-tabs__tab_content,
 .p-tab_rail__button.p-tab_rail__button--active:hover .c-tabs__tab_content,
 .p-tab_rail__button:active:not(.p-tab_rail__button--setup) .c-tabs__tab_content {
+  background-color: var(--archon-orange-selection) !important;
+  border: 1px solid var(--archon-orange) !important;
   color: var(--archon-orange) !important;
 }
 
 .p-tab_rail__button.p-tab_rail__button--active .p-tab_rail__button__icon,
 .p-tab_rail__button.p-tab_rail__button--active:hover .p-tab_rail__button__icon,
 .p-tab_rail__button:active:not(.p-tab_rail__button--setup) .p-tab_rail__button__icon {
-  background-color: var(--archon-orange-selection) !important;
-  border: 1px solid var(--archon-orange) !important;
+  background-color: transparent !important;
+  border: none !important;
   color: var(--archon-orange) !important;
+}
+
+.p-tab_rail .p-unread_dot {
+  background-color: var(--archon-orange) !important;
+  border: 1px solid var(--archon-bg) !important;
 }
 
 .p-control_strip__circle_button {
@@ -701,16 +724,38 @@ body {
 /* Messages, sender names, timestamps, mentions, highlights, reactions, code, and links */
 .p-message_pane .c-message_kit__message,
 .p-message_pane .c-message_kit__text,
+.c-search_message__body {
+  color: var(--archon-green) !important;
+}
+
 .c-message__sender,
 .c-message__sender .c-message__sender_button,
 .c-search_message__sender,
-.c-search_message__sender .c-search_message__sender_button,
-.c-search_message__body,
+.c-search_message__sender .c-search_message__sender_button {
+  color: var(--archon-cyan) !important;
+}
+
 .c-timestamp,
 .c-timestamp__label,
 .c-message_group__header,
 .c-search_message__content_header--compact .c-message_group__header_name {
-  color: var(--archon-green) !important;
+  color: var(--archon-green-muted) !important;
+}
+
+.c-message_actions__group {
+  background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
+.c-message__actions--compact .c-message_actions__group {
+  background-color: transparent !important;
+  border: none !important;
+}
+
+.c-message_actions__button:hover {
+  background-color: var(--archon-green-hover) !important;
+  color: var(--archon-orange) !important;
 }
 
 .c-message_kit__background--hovered {
@@ -923,19 +968,79 @@ body {
 }
 
 .c-input_checkbox,
-.p-checkboxes_element .c-input_checkbox {
+.p-checkboxes_element .c-input_checkbox,
+.p-search_filter__checkbox_label input[type="checkbox"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
   accent-color: var(--archon-green) !important;
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+  padding: 0 !important;
+  position: relative !important;
+  background-color: var(--archon-checkbox-bg) !important;
+  border: 1px solid var(--archon-green) !important;
+  filter: none !important;
+}
+
+.c-input_checkbox:hover,
+.p-checkboxes_element .c-input_checkbox:hover,
+.p-search_filter__checkbox_label input[type="checkbox"]:hover {
+  background-color: var(--archon-green-hover) !important;
+  border-color: var(--archon-orange) !important;
+}
+
+.c-input_checkbox:is(:checked, :indeterminate),
+.p-checkboxes_element .c-input_checkbox:is(:checked, :indeterminate),
+.p-search_filter__checkbox_label input[type="checkbox"]:is(:checked, :indeterminate) {
   background-color: var(--archon-checkbox-bg) !important;
   border: 1px solid var(--archon-green) !important;
 }
 
-.p-checkboxes_element .c-input_checkbox:is(:checked, :indeterminate) {
-  background-color: var(--archon-checkbox-bg) !important;
-  border: 1px solid var(--archon-green) !important;
+.c-input_checkbox:checked::after,
+.p-search_filter__checkbox_label input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border-right: 2px solid var(--archon-green);
+  border-bottom: 2px solid var(--archon-green);
+  transform: rotate(45deg);
+}
+
+.c-input_checkbox:indeterminate::after,
+.p-search_filter__checkbox_label input[type="checkbox"]:indeterminate::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 5px;
+  width: 8px;
+  height: 2px;
+  background-color: var(--archon-green);
 }
 
 .p-checkboxes_element .c-input_checkbox:is(:checked, :indeterminate):before {
   background-color: var(--archon-green) !important;
+}
+
+.p-checkboxes_element .c-input_checkbox:is(:checked, :indeterminate)::after {
+  content: none !important;
+}
+
+.c-input_checkbox:disabled,
+.p-checkboxes_element .c-input_checkbox:disabled {
+  background-color: var(--archon-surface) !important;
+  border-color: var(--archon-green-muted) !important;
+}
+
+.p-step_channels input[type="checkbox"].c-input_checkbox {
+  width: 100% !important;
+  height: 100% !important;
+  background-color: transparent !important;
+  border: none !important;
 }
 
 .p-threads_footer__input_container__broadcast_controls,
@@ -1083,7 +1188,7 @@ body {
   box-shadow: none !important;
 }
 
-/* Tooltips, menus, modals, and dialogs (never style full-screen .c-popover wrapper) */
+/* Tooltips, menus, popups, search dialog, modals, and dialogs (never style full-screen .c-popover wrapper) */
 .c-tooltip__tip {
   --sk_tooltip-background: var(--archon-surface);
 
@@ -1096,13 +1201,60 @@ body {
 
 .c-tooltip__tip__arrow {
   background-color: var(--archon-surface) !important;
+  box-sizing: border-box !important;
+  border: 1px solid transparent !important;
+  z-index: 1 !important;
 }
 
-.c-menu {
+.c-tooltip__tip--left .c-tooltip__tip__arrow,
+.c-tooltip__tip--bottom-right .c-tooltip__tip__arrow {
+  border-top-color: var(--archon-green) !important;
+  border-right-color: var(--archon-green) !important;
+}
+
+.c-tooltip__tip--right .c-tooltip__tip__arrow,
+.c-tooltip__tip--bottom .c-tooltip__tip__arrow,
+.c-tooltip__tip--bottom-left .c-tooltip__tip__arrow {
+  border-top-color: var(--archon-green) !important;
+  border-left-color: var(--archon-green) !important;
+}
+
+.c-tooltip__tip--top .c-tooltip__tip__arrow,
+.c-tooltip__tip--top-left .c-tooltip__tip__arrow {
+  border-bottom-color: var(--archon-green) !important;
+  border-left-color: var(--archon-green) !important;
+}
+
+.c-tooltip__tip--top-right .c-tooltip__tip__arrow {
+  border-bottom-color: var(--archon-green) !important;
+  border-right-color: var(--archon-green) !important;
+}
+
+.c-menu,
+.c-select_options_list__wrapper,
+.p-peek_card--as-card,
+.c-search_modal .popover > div,
+.c-search__static_omniswitcher .c-search_autocomplete__container,
+.c-search_autocomplete__container.c-search_autocomplete__container--compact {
   background-color: var(--archon-surface) !important;
   border: 1px solid var(--archon-green) !important;
   color: var(--archon-green) !important;
   box-shadow: none !important;
+}
+
+.c-search__input_box,
+.c-search_autocomplete__container.c-search_autocomplete__container--inline,
+.c-search__static_omniswitcher--shared-layout .c-search_autocomplete__container {
+  background-color: var(--archon-surface) !important;
+}
+
+.c-search__input_wrapper {
+  border-bottom: 1px solid var(--archon-green) !important;
+}
+
+.c-select_options_list__option--active {
+  background-color: var(--archon-orange-selection) !important;
+  color: var(--archon-orange) !important;
 }
 
 .c-menu_separator__separator {
@@ -1156,11 +1308,17 @@ body {
 }
 
 .c-sk-modal,
+.c-sk-modal_content,
+.c-dialog__content,
+.c-dialog__cancel {
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-green) !important;
+}
+
+.c-sk-modal,
 .c-dialog__content {
-  background-color: var(--archon-bg) !important;
   border: 1px solid var(--archon-green) !important;
   box-shadow: none !important;
-  color: var(--archon-green) !important;
 }
 
 .c-sk-modal_header,
@@ -1264,7 +1422,7 @@ body {
 }
 
 .p-emoji_picker__list_container {
-  background-color: var(--archon-bg) !important;
+  background-color: var(--archon-surface) !important;
 }
 
 .p-emoji_picker__list_item:hover,
