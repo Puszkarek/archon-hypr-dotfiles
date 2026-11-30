@@ -3,30 +3,47 @@
   color-scheme: dark;
 
   --archon-bg: #23232d;
+  --archon-bg-rgb: 35, 35, 45;
   --archon-surface: #1c1c24;
-  --archon-surface-hover: #21212b;
+  --archon-surface-rgb: 28, 28, 36;
   --archon-green: #24bd5c;
+  --archon-green-rgb: 36, 189, 92;
   --archon-green-hover: #24bd5c34;
   --archon-orange: #ffa96b;
+  --archon-orange-rgb: 255, 169, 107;
   --archon-orange-selection: #ffa96b34;
   --archon-blue: #5494fc;
   --archon-cyan: #36d6c3;
+  --archon-cyan-rgb: 54, 214, 195;
   --archon-yellow: #f9c859;
   --archon-red: #ff6b6b;
-  --archon-border: #24bd5c;
+}
 
-  --sk_primary_background: var(--archon-bg);
-  --sk_secondary_background: var(--archon-surface);
-  --sk_primary_foreground: var(--archon-green);
-  --sk_highlight: var(--archon-green);
-  --sk_secondary_highlight: var(--archon-orange);
-  --sk_inverted_highlight: var(--archon-bg);
-  --sk_foreground_max: var(--archon-green);
-  --sk_foreground_high: var(--archon-green);
-  --sk_foreground_mid: var(--archon-cyan);
-  --sk_foreground_low: var(--archon-cyan);
-  --sk_foreground_min: var(--archon-cyan);
-  --sk_border: var(--archon-border);
+.sk-client-theme--dark,
+.sk-client-theme--light,
+.sk-client-theme--light-inverted-sidebar {
+  color-scheme: dark;
+
+  --sk_primary_background: var(--archon-bg-rgb);
+  --sk_primary_foreground: var(--archon-green-rgb);
+  --sk_inverted_foreground: var(--archon-bg-rgb);
+  --sk_inverted_background: var(--archon-green-rgb);
+  --sk_foreground_max: var(--archon-green-rgb);
+  --sk_foreground_high: var(--archon-green-rgb);
+  --sk_foreground_mid: var(--archon-cyan-rgb);
+  --sk_foreground_low: var(--archon-cyan-rgb);
+  --sk_foreground_soft: var(--archon-cyan-rgb);
+  --sk_foreground_min: var(--archon-cyan-rgb);
+  --sk_foreground_max_solid: var(--archon-green-rgb);
+  --sk_foreground_high_solid: var(--archon-green-rgb);
+  --sk_foreground_mid_solid: var(--archon-cyan-rgb);
+  --sk_foreground_low_solid: var(--archon-cyan-rgb);
+  --sk_foreground_soft_solid: var(--archon-cyan-rgb);
+  --sk_foreground_min_solid: var(--archon-cyan-rgb);
+  --sk_highlight: var(--archon-green-rgb);
+  --sk_highlight_hover: var(--archon-orange-rgb);
+  --sk_highlight_accent: 84, 148, 252;
+  --sk_secondary_highlight: 249, 200, 89;
 }
 
 html,
@@ -36,213 +53,190 @@ body {
   color: var(--archon-green) !important;
 }
 
-.p-workspace,
+.p-workspace-layout,
 .p-workspace__primary_view,
+.p-workspace__primary_view_body,
 .p-workspace__primary_view_contents,
 .p-message_pane,
-.p-message_pane__message_list,
-.p-message_pane__content,
-.p-threads_view,
-.p-search {
+.p-view_contents {
   background-color: var(--archon-bg) !important;
   color: var(--archon-green) !important;
 }
 
-.p-channel_sidebar,
-.p-dm_sidebar,
 .p-workspace__sidebar,
-.p-topbar,
-.p-workspace__topbar,
-.p-ia__view_header,
+.p-channel_sidebar,
+.p-tab_rail {
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
+}
+
+.p-view_header,
+.p-workspace__secondary_view_header,
 .p-message_input,
-.p-message_input_file_upload,
-.p-threads_view__default_background,
-.p-search__search_page {
+.c-wysiwyg_container.p-message_input__input_container_unstyled {
   background-color: var(--archon-surface) !important;
   color: var(--archon-green) !important;
 }
 
-.p-workspace,
-.p-channel_sidebar,
-.p-dm_sidebar,
-.p-workspace__sidebar,
-.p-topbar,
-.p-workspace__topbar,
-.p-ia__view_header,
-.p-message_input,
-.p-threads_view,
-.p-search,
-.p-message_container {
-  border-color: var(--archon-border) !important;
-}
-
 .p-channel_sidebar__channel,
 .p-channel_sidebar__link,
-.p-dm_sidebar__item,
-.p-tab_rail__tab {
+.p-channel_sidebar__static_list__item,
+.p-channel_sidebar__section_heading,
+.p-tab_rail__button {
   background-color: transparent !important;
   color: var(--archon-green) !important;
 }
 
 .p-channel_sidebar__channel:hover,
 .p-channel_sidebar__link:hover,
-.p-dm_sidebar__item:hover,
-.p-tab_rail__tab:hover {
+.p-channel_sidebar__static_list__item:hover,
+.p-channel_sidebar__section_heading:hover,
+.p-tab_rail__button:hover {
   background-color: var(--archon-green-hover) !important;
   color: var(--archon-orange) !important;
 }
 
 .p-channel_sidebar__channel--selected,
 .p-channel_sidebar__link--selected,
-.p-dm_sidebar__item--selected,
-.p-tab_rail__tab--active,
-.p-tab_rail__tab--selected {
+.p-channel_sidebar__static_list__item--selected,
+.p-channel_sidebar__section_heading--selected,
+.p-tab_rail__button--active {
   background-color: var(--archon-orange-selection) !important;
   color: var(--archon-orange) !important;
 }
 
+.p-channel_sidebar__channel--selected .p-channel_sidebar__channel_icon_prefix,
+.p-channel_sidebar__channel--selected .p-channel_sidebar__avatar,
 .p-channel_sidebar__channel--selected .c-icon_button,
-.p-channel_sidebar__channel--selected .p-channel_sidebar__channel_icon,
-.p-channel_sidebar__link--selected .c-icon_button,
-.p-dm_sidebar__item--selected .c-icon_button,
-.p-tab_rail__tab--active .c-icon_button,
-.p-tab_rail__tab--selected .c-icon_button,
-.p-tab_rail__tab--active .p-tab_rail__tab_icon,
-.p-tab_rail__tab--selected .p-tab_rail__tab_icon {
+.p-tab_rail__button--active .p-tab_rail__button__icon,
+.p-tab_rail__button--active .p-tab_rail__button__icon_inner {
   background-color: transparent !important;
 }
 
-.p-channel_sidebar__channel--selected .c-icon_button:hover,
-.p-channel_sidebar__link--selected .c-icon_button:hover,
-.p-dm_sidebar__item--selected .c-icon_button:hover,
-.p-tab_rail__tab--active .c-icon_button:hover,
-.p-tab_rail__tab--selected .c-icon_button:hover {
-  background-color: transparent !important;
-}
-
-.p-message,
-.p-message__body,
-.p-message__sender,
-.p-message__sender_link,
-.p-message__metadata,
-.p-message__timestamp,
+.p-message_pane,
+.p-message_pane .c-message_kit__message,
+.p-message_pane .c-message_kit__text,
 .p-channel_sidebar__name,
-.p-ia__view_header__title,
-.p-threads_view__reply {
+.p-view_header__title,
+.p-workspace__secondary_view_header {
   color: var(--archon-green) !important;
 }
 
-.p-channel_sidebar__section_heading,
-.p-dm_sidebar__section_heading,
-.p-message__timestamp,
-.p-message__metadata {
-  color: var(--archon-cyan) !important;
-}
-
-.p-message_input textarea,
-.p-message_input input,
-.p-search__input,
-.ql-editor,
+.p-message_input__input_container_unstyled,
+.c-wysiwyg_container.p-message_input__input_container_unstyled,
 .c-input_textarea,
-.c-input_text {
+.c-input_text,
+.p-workspace__input,
+.ql-editor {
   background-color: var(--archon-surface) !important;
-  border: 1px solid var(--archon-border) !important;
-  border-radius: 0 !important;
   color: var(--archon-green) !important;
   caret-color: var(--archon-green) !important;
 }
 
-.p-message_input textarea::placeholder,
-.p-message_input input::placeholder,
-.p-search__input::placeholder,
+.p-message_input__input_container_unstyled ::placeholder,
+.c-input_textarea::placeholder,
+.c-input_text::placeholder,
+.p-workspace__input::placeholder,
 .ql-editor.ql-blank::before {
   color: var(--archon-cyan) !important;
 }
 
 .c-button,
-.c-icon_button {
-  border-radius: 0 !important;
+.c-icon_button,
+.p-tab_rail__button {
   color: var(--archon-green) !important;
 }
 
-.c-button--primary,
-.p-message_input__button--send {
+.c-button--primary {
   background-color: var(--archon-green) !important;
   color: var(--archon-bg) !important;
 }
 
-.c-button--primary:hover,
-.p-message_input__button--send:hover {
+.c-button--primary:hover {
   background-color: var(--archon-orange) !important;
   color: var(--archon-bg) !important;
 }
 
-.p-message a,
+.c-message_kit__text a,
 .c-link {
   color: var(--archon-blue) !important;
 }
 
-.p-message a:hover,
+.c-message_kit__text a:hover,
 .c-link:hover {
   color: var(--archon-orange) !important;
 }
 
-.p-message__body code,
-.p-message__body pre,
-.c-code {
+.c-message_kit__text code,
+.c-message_kit__text pre {
   background-color: var(--archon-surface) !important;
   color: var(--archon-cyan) !important;
 }
 
-.c-tooltip,
-.p-tooltip,
-.c-menu,
-.c-menu__item,
-.c-popover,
-.c-dialog,
-.c-modal,
-.p-search__popover,
-.p-emoji_picker,
-.p-reaction_picker {
+.c-tooltip__tip {
+  --sk_tooltip-background: var(--archon-surface);
+
   background-color: var(--archon-surface) !important;
-  border: 1px solid var(--archon-border) !important;
-  border-radius: 0 !important;
+  color: var(--archon-green) !important;
   box-shadow: none !important;
+  filter: none !important;
+}
+
+.c-tooltip__tip__arrow {
+  background-color: var(--archon-surface) !important;
+}
+
+.c-menu {
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
+.c-menu_item__button {
   color: var(--archon-green) !important;
 }
 
-.c-menu__item:hover,
-.p-search__result:hover,
-.p-file_list__item:hover {
+.c-menu_item__button:hover,
+.c-menu_item__button--highlighted {
   background-color: var(--archon-green-hover) !important;
   color: var(--archon-orange) !important;
 }
 
-.p-search__result--selected {
-  background-color: var(--archon-orange-selection) !important;
+.c-menu_item__button:hover .c-menu_item__icon,
+.c-menu_item__button--highlighted .c-menu_item__icon,
+.c-menu_item__button:hover .c-menu_item__description,
+.c-menu_item__button--highlighted .c-menu_item__description {
   color: var(--archon-orange) !important;
 }
 
-.p-reaction {
-  background-color: var(--archon-surface) !important;
-  border: 1px solid var(--archon-border) !important;
-  border-radius: 0 !important;
+.c-badge--education,
+.c-badge--inverse_education,
+.c-badge--blue {
+  background-color: var(--archon-green) !important;
+  color: var(--archon-bg) !important;
+}
+
+.c-emoji {
+  filter: grayscale(1) sepia(1) saturate(3) hue-rotate(65deg);
+}
+
+.c-emoji__unicode,
+.c-emoji__text_mode_icon,
+.c-icon--emoji-nature,
+.c-icon--emoji-food,
+.c-icon--emoji-celebration,
+.c-icon--emoji-activities,
+.c-icon--emoji-travel,
+.c-icon--emoji-objects,
+.c-icon--emoji-symbols {
   color: var(--archon-green) !important;
 }
 
-.p-reaction--reacted {
-  border-color: var(--archon-orange) !important;
-  color: var(--archon-orange) !important;
-}
-
-.c-alert--error,
-.c-inline_alert--error {
-  color: var(--archon-red) !important;
-}
-
-.c-alert--warning,
-.c-inline_alert--warning {
-  color: var(--archon-yellow) !important;
+*,
+*::before,
+*::after {
+  border: 0 !important;
+  border-radius: 0 !important;
 }
 
 ::selection {

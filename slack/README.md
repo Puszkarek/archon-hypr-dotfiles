@@ -10,6 +10,8 @@ The theme uses the same UI colors as the Archon Grid VS Code theme in `vscode-th
 
 `archon-grid.css` is embedded into Slack's Electron preload and applied at document start. No WebSocket listener or separate runtime process is used.
 
+The overrides target Slack's component selectors (including the sidebar section headings, active channel rows, tab-rail buttons, menus, tooltips, and emoji). Slack's `.c-popover` is a full-screen positioning layer, so the theme deliberately styles the tooltip bubble and menu themselves instead of painting that wrapper.
+
 ## Apply or update the theme
 
 1. Quit Slack completely.
