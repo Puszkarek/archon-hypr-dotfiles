@@ -78,6 +78,24 @@ body {
   color: var(--archon-green) !important;
 }
 
+.p-workspace__sidebar,
+.p-tab_rail {
+  border-right: 1px solid var(--archon-green) !important;
+}
+
+.p-workspace__secondary_view_header,
+.p-view_header {
+  border-bottom: 1px solid var(--archon-green) !important;
+}
+
+.p-message_input,
+.c-wysiwyg_container.p-message_input__input_container_unstyled,
+.c-input_textarea,
+.c-input_text,
+.p-workspace__input {
+  border: 1px solid var(--archon-green) !important;
+}
+
 .p-channel_sidebar__channel,
 .p-channel_sidebar__link,
 .p-channel_sidebar__static_list__item,
@@ -177,6 +195,7 @@ body {
   --sk_tooltip-background: var(--archon-surface);
 
   background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
   color: var(--archon-green) !important;
   box-shadow: none !important;
   filter: none !important;
@@ -188,6 +207,7 @@ body {
 
 .c-menu {
   background-color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
   color: var(--archon-green) !important;
   box-shadow: none !important;
 }
@@ -235,7 +255,6 @@ body {
 *,
 *::before,
 *::after {
-  border: 0 !important;
   border-radius: 0 !important;
 }
 
