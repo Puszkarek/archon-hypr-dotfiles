@@ -150,7 +150,7 @@ body,
   --dt_color-base-hgl-1-hover: var(--archon-green-hover) !important;
   --dt_color-base-hgl-1-pressed: var(--archon-orange-selection) !important;
   --dt_color-base-hgl-2: var(--archon-selection-bg) !important;
-  --dt_color-base-hgl-3: var(--archon-orange-match) !important;
+  --dt_color-base-hgl-3: var(--archon-orange-selection) !important;
   --dt_color-base-imp: var(--archon-red-tint) !important;
   --dt_color-base-imp-hover: var(--archon-red-tint) !important;
   --dt_color-base-imp-pressed: var(--archon-red-tint) !important;
@@ -187,7 +187,7 @@ body,
   --dt_color-surf-hgl-1: var(--archon-blue-tint) !important;
   --dt_color-surf-hgl-1-hover: var(--archon-green-hover) !important;
   --dt_color-surf-hgl-2: var(--archon-teal-tint) !important;
-  --dt_color-surf-hgl-3: var(--archon-orange-match) !important;
+  --dt_color-surf-hgl-3: var(--archon-orange-selection) !important;
   --dt_color-surf-imp: var(--archon-red-tint) !important;
   --dt_color-surf-imp-hover: var(--archon-red-tint) !important;
   --dt_color-surf-imp-pressed: var(--archon-red-tint) !important;
@@ -818,7 +818,7 @@ body {
 .c-member_slug--link,
 .c-mrkdwn__user_group--link,
 .c-member_slug--search-filter {
-  background-color: var(--archon-blue-tint) !important;
+  background-color: var(--archon-surface) !important;
   color: var(--archon-blue) !important;
 }
 
@@ -831,17 +831,27 @@ body {
 
 .c-member_slug--mention,
 .c-member_slug--mention:hover,
+.c-member_slug--mention a,
+.c-member_slug--mention .c-link,
+.c-message_kit__text a.c-member_slug--mention,
 .sk-client-theme--dark .c-member_slug--mention,
 .sk-client-theme--dark .c-member_slug--mention:hover,
 .c-mrkdwn__mention,
 .c-mrkdwn__mention:hover,
+.c-mrkdwn__mention a,
+.c-mrkdwn__mention .c-link,
+.c-message_kit__text a.c-mrkdwn__mention,
 .c-mrkdwn__broadcast--mention,
 .c-mrkdwn__broadcast--mention:hover,
 .c-mrkdwn__user_group--mention,
 .c-mrkdwn__user_group--mention:hover,
+.c-mrkdwn__user_group--mention a,
+.c-mrkdwn__user_group--mention .c-link,
+.c-message_kit__text a.c-mrkdwn__user_group--mention,
 .c-mrkdwn__highlight,
+.c-mrkdwn__highlight a,
 .sk-client-theme--dark .c-mrkdwn__highlight {
-  background-color: var(--archon-orange-match) !important;
+  background-color: var(--archon-orange-selection) !important;
   color: var(--archon-orange) !important;
 }
 
@@ -891,8 +901,8 @@ body {
   color: var(--archon-orange) !important;
 }
 
-.c-message_kit__text a,
-.c-link:not(.c-button),
+.c-message_kit__text a:not(:is(.c-member_slug--mention, .c-mrkdwn__mention, .c-mrkdwn__broadcast--mention, .c-mrkdwn__user_group--mention, .c-mrkdwn__highlight)),
+.c-link:not(.c-button):not(:is(.c-member_slug--mention, .c-mrkdwn__mention, .c-mrkdwn__broadcast--mention, .c-mrkdwn__user_group--mention, .c-mrkdwn__highlight)),
 .c-link--button,
 .p-search_filter__select-label-highlight-sort {
   color: var(--archon-blue) !important;
@@ -903,6 +913,18 @@ body {
 .c-link--button:hover,
 .p-search_filter__select-label-highlight-sort:hover,
 .p-search_filter__select-label-highlight-sort--open {
+  color: var(--archon-orange) !important;
+}
+
+.c-message_kit__text .c-member_slug--mention,
+.c-message_kit__text .c-member_slug--mention .c-link,
+.c-message_kit__text .c-mrkdwn__mention,
+.c-message_kit__text .c-mrkdwn__mention .c-link,
+.c-message_kit__text .c-mrkdwn__broadcast--mention,
+.c-message_kit__text .c-mrkdwn__user_group--mention,
+.c-message_kit__text .c-mrkdwn__user_group--mention .c-link,
+.c-message_kit__text .c-mrkdwn__highlight,
+.c-message_kit__text .c-mrkdwn__highlight .c-link {
   color: var(--archon-orange) !important;
 }
 

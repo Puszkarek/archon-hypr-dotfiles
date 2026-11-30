@@ -1,836 +1,1441 @@
+/* ==========================================================================
+   Archon Grid — Zen Browser userChrome.css
+   Palette sourced verbatim from vscode-theme/themes/color-theme.json.
+   Targeted against live Zen Browser (omni.ja) tokens and selectors.
+   ========================================================================== */
+
 :root {
-  --theme-body-font-size: 11px;
-  --theme-code-font-size: 11px;
+  /* ------------------------------------------------------------------------
+     1. Archon Grid Palette (verbatim from vscode-theme/themes/color-theme.json)
+     ------------------------------------------------------------------------ */
+  --archon-bg: #23232d;
+  --archon-bg-elevated: #1c1c24;
+  --archon-bg-focus: #21212b;
+
+  --archon-green: #24bd5c;
+  --archon-green-bright: #26be5e;
+  --archon-green-muted: #24bd5c75;
+  --archon-green-hover-bg: #24bd5c34;
+  --archon-green-scrollbar: #24bd5c38;
+  --archon-green-selection: #1b4e2ad6;
+  --archon-green-selection-inactive: #1b4e2a9f;
+  --archon-green-pressed: #1b4e2ac1;
+  --archon-green-checkbox-bg: #1b4e2a7d;
+  --archon-green-match-bg: #33653ed6;
+
+  --archon-orange: #ffa96b;
+  --archon-orange-bg: #ffa96b34;
+  --archon-orange-strong-bg: #ffa96b55;
+
+  --archon-cyan: #36d6c3;
+  --archon-teal: #299a82;
+  --archon-teal-bg: #299a827c;
+  --archon-blue: #5494fc;
+  --archon-blue-bg: #5494fc33;
+  --archon-yellow: #f9c859;
+  --archon-yellow-bg: #f9c8592c;
+  --archon-red: #ff6b6b;
+  --archon-red-bg: #8930347c;
+  --archon-purple: #9d72ff;
+  --archon-purple-bg: #9d72ff33;
+  --archon-transparent: #00000000;
+
+  /* ------------------------------------------------------------------------
+     2. Zen Browser Native Design Tokens (zen-theme.css, zen-browser-ui.css)
+     ------------------------------------------------------------------------ */
+  --zen-primary-color: var(--archon-green) !important;
+  --zen-colors-primary: var(--archon-bg-elevated) !important;
+  --zen-colors-secondary: var(--archon-bg) !important;
+  --zen-colors-tertiary: var(--archon-bg) !important;
+  --zen-colors-border: var(--archon-green) !important;
+  --zen-colors-border-contrast: var(--archon-green) !important;
+  --zen-colors-input-bg: var(--archon-bg-elevated) !important;
+  --zen-colors-primary-foreground: var(--archon-green) !important;
+  --zen-themed-toolbar-bg-transparent: var(--archon-bg) !important;
+  --zen-main-browser-background: var(--archon-bg) !important;
+  --zen-main-browser-background-toolbar: var(--archon-bg-elevated) !important;
+  --zen-main-browser-background-old: var(--archon-bg) !important;
+  --zen-main-browser-background-toolbar-old: var(--archon-bg-elevated) !important;
+  --zen-dialog-background: var(--archon-bg-elevated) !important;
+  --zen-urlbar-background: var(--archon-bg-elevated) !important;
+  --zen-urlbar-background-base: var(--archon-bg-elevated) !important;
+  --zen-urlbar-background-transparent: var(--archon-bg-elevated) !important;
+  --zen-branding-bg: var(--archon-bg) !important;
+  --zen-branding-bg-reverse: var(--archon-green) !important;
+  --zen-branding-dark: var(--archon-bg-elevated) !important;
+  --zen-branding-paper: var(--archon-green) !important;
+
+  --zen-toolbar-element-bg: var(--archon-bg-elevated) !important;
+  --zen-toolbar-element-bg-hover: var(--archon-green-hover-bg) !important;
+  --zen-input-border-color: var(--archon-green) !important;
+  --zen-appcontent-border: 1px solid var(--archon-green) !important;
+  --zen-sidebar-themed-icon-fill: var(--archon-green) !important;
+  --zen-sidebar-notification-bg: var(--archon-bg-elevated) !important;
+  --zen-sidebar-notification-outline: 1px solid var(--archon-green) !important;
+  --zen-sidebar-notification-shadow: none !important;
+  --zen-accent-button-color: var(--archon-green) !important;
+  --zen-accent-button-background: var(--archon-green) !important;
   --zen-big-shadow: none !important;
-  --theme-code-line-height: calc(15 / 11);
-  --theme-toolbar-height: 24px;
-  --theme-toolbar-tall-height: 28px;
-  --theme-focus-outline-color: var(--primary-color);
-  --theme-focus-textinput-outline-color: var(--primary-color);
-  --theme-focus-outline-size: 1px;
-  --theme-focus-outline: var(--theme-focus-outline-size) solid var(--theme-focus-outline-color);
-  --theme-outline-offset: 0px;
-  --theme-outline-box-shadow-size: 0;
-  --theme-outline-box-shadow: 0 0 0 0 0;
-  --expression-item-height: 20.5px;
-  --animation-curve: cubic-bezier(0.07, 0.95, 0, 1);
-  --dimmed-highlighter-box-content-color: hsl(197, 71%, 73%, 0.3);
-  --magenta-50: #ff1ad9;
-  --magenta-65: #dd00a9;
-  --magenta-70: #b5007f;
-  --purple-50: #9400ff;
-  --purple-60: #8000d7;
-  --purple-30: #c069ff;
-  --blue-30: #75baff;
-  --blue-40: #45a1ff;
-  --blue-50: #0a84ff;
-  --blue-50-a30: rgba(10, 132, 255, 0.3);
-  --blue-55: #0074e8;
-  --blue-60: #0060df;
-  --blue-70: #003eaa;
-  --blue-80: #002275;
-  --teal-60: #00c8d7;
-  --teal-70: #008ea4;
-  --green-50: #30e60b;
-  --green-60: #12bc00;
-  --green-70: #058b00;
-  --yellow-50: #ffe900;
-  --yellow-60: #d7b600;
-  --yellow-65: #be9b00;
-  --yellow-70: #a47f00;
-  --yellow-75: #8b6801;
-  --yellow-80: #715100;
-  --red-05: #ffe6e8;
-  --red-20: #ffb3d2;
-  --red-40: #ff3b6b;
-  --red-40-a90: rgba(255, 59, 107, 0.9);
-  --red-50: #ff0039;
-  --red-60: #d70022;
-  --red-70: #a4000f;
-  --grey-10: #f9f9fa;
-  --grey-10-a20: rgba(249, 249, 250, 0.2);
-  --grey-10-a25: rgba(249, 249, 250, 0.25);
-  --grey-10-a30: rgba(249, 249, 250, 0.3);
-  --grey-20: #ededf0;
-  --grey-25: #e0e0e2;
-  --grey-30: #d7d7db;
-  --grey-40: #b1b1b3;
-  --grey-43: #a4a4a4;
-  --grey-45: #939395;
-  --grey-50: #737373;
-  --grey-55: #5c5c5f;
-  --grey-60: #4a4a4f;
-  --grey-70: #38383d;
-  --grey-80: #2a2a2e;
-  --grey-85: #1b1b1d;
-  --grey-90: #0c0c0d;
-  --grey-90-a10: rgba(12, 12, 13, 0.1);
-  --grey-90-a20: rgba(12, 12, 13, 0.2);
-  --grey-90-a30: rgba(12, 12, 13, 0.3);
-  --theme-body-background: var(--primary-background);
-  --theme-body-emphasized-background: var(--secondary-background);
-  --theme-body-alternate-emphasized-background: var(--secondary-background);
-  --theme-sidebar-background: var(--secondary-background);
-  --theme-tab-toolbar-background: transparent;
-  --theme-toolbar-background: transparent;
-  --theme-toolbar-color: var(--primary-color);
-  --theme-toolbar-selected-color: var(--secondary-color);
-  --theme-toolbar-highlighted-color: var(--secondary-color);
-  --theme-toolbar-background-hover: transparent;
-  --theme-toolbar-background-alt: light-dark(#f5f5f5, var(--grey-85));
-  --theme-toolbar-background-highlighted: light-dark(#b9dcff, var(--blue-60));
-  --theme-toolbar-error-background: light-dark(var(--red-05), var(--red-70));
-  --theme-toolbar-hover: var(--secondary-color);
-  --theme-toolbar-hover-active: var(var(--secondary-color));
-  --theme-toolbar-separator: var(--primary-color);
-  --toolbarbutton-background: transparent;
-  --toolbarbutton-hover-background: transparent;
-  --toolbarbutton-focus-background: transparent;
-  --toolbarbutton-focus-color: var(--secondary-color);
-  --toolbarbutton-checked-background: transparent;
-  --toolbarbutton-checked-focus-background: transparent;
-  --toolbarbutton-checked-color: var(--tertiary-color);
-  --theme-button-background: light-dark(rgba(12, 12, 13, 0.05), rgba(249, 249, 250, 0.1));
-  --theme-button-active-background: light-dark(rgba(12, 12, 13, 0.1), rgba(249, 249, 250, 0.15));
-  --theme-accordion-header-background: light-dark(var(--theme-toolbar-background), #232327);
-  --theme-accordion-header-hover: light-dark(var(--theme-toolbar-hover), #2a2a2e);
-  --theme-selection-background: #33653ed6;
-  --theme-selection-background-hover: #33653ed6;
-  --theme-selection-focus-background: #ff6b6b4a;
-  --theme-selection-color: #ffa96b;
-  --theme-text-selection-background: #33653ed6;
-  --theme-text-selection-unfocused-background: #33653ed6;
-  --theme-splitter-color: light-dark(var(--grey-25), var(--grey-70));
-  --theme-emphasized-splitter-color: light-dark(var(--grey-30), var(--grey-60));
-  --theme-emphasized-splitter-color-hover: light-dark(var(--grey-40), var(--grey-50));
-  --theme-icon-color: #ff6b6b;
-  --theme-icon-hover-color: #ffa96b;
-  --theme-icon-dimmed-color: light-dark(rgba(135, 135, 137, 0.9), rgba(147, 147, 149, 0.9));
-  --theme-icon-disabled-color: #b5ccba;
-  --theme-icon-checked-color: #ffa96b;
-  --theme-icon-error-color: #ff6b6b;
-  --theme-icon-warning-color: #f9c859;
-  --theme-comment: #b5ccba;
-  --theme-body-color: #ff6b6b;
-  --theme-link-color: #5494fc;
-  --theme-internal-link-color: #5494fc;
-  --theme-text-color-alt: light-dark(var(--grey-50), var(--grey-45));
-  --theme-text-color-inactive: light-dark(var(--grey-40), var(--grey-50));
-  --theme-text-color-error: light-dark(var(--red-60), var(--grey-10));
-  --theme-text-color-strong: light-dark(var(--grey-90), var(--grey-30));
-  --theme-stack-trace-text: light-dark(var(--red-70), var(--red-20));
-  --theme-highlight-green: light-dark(var(--green-70), #86de74);
-  --theme-highlight-blue: light-dark(var(--blue-55), #75bfff);
-  --theme-highlight-purple: light-dark(var(--blue-70), #b98eff);
-  --theme-highlight-red: light-dark(var(--magenta-65), #ff7de9);
-  --theme-highlight-yellow: #fff89e;
-  --theme-highlight-bluegrey: light-dark(#0072ab, #5e88b0);
-  --theme-highlight-lightorange: light-dark(#d97e00, #d99b28);
-  --theme-highlight-orange: light-dark(#f13c00, #d96629);
-  --theme-highlight-pink: light-dark(#b82ee5, #df80ff);
-  --theme-highlight-gray: light-dark(#dde1e4, #e9f4fe);
-  --theme-graphs-purple: light-dark(#b693eb, #df80ff);
-  --theme-graphs-yellow: light-dark(#efc052, #d99b28);
-  --theme-graphs-orange: light-dark(#d97e00, #d96629);
-  --theme-graphs-grey: light-dark(#cccccc, #757873);
-  --theme-graphs-full-red: #ff6b6b;
-  --theme-popup-background: #1c1c24;
-  --theme-popup-color: #ff6b6b;
-  --theme-popup-border-color: #ff6b6b;
-  --theme-popup-dimmed: light-dark(hsla(0, 0%, 80%, 0.3), rgba(249, 249, 250, 0.1));
-  --theme-popup-hover-background: #1b4e2a9f;
-  --theme-popup-hover-color: var(--theme-popup-color);
-  --theme-toolbarbutton-background: none;
-  --theme-toolbarbutton-color: light-dark(var(--grey-70), var(--grey-40));
-  --theme-toolbarbutton-hover-background: #1b4e2a9f;
-  --theme-toolbarbutton-checked-background: transparent;
-  --theme-toolbarbutton-checked-color: var(--tertiary-color);
-  --theme-toolbarbutton-checked-hover-background: #ffa96b34;
-  --theme-toolbarbutton-checked-hover-color: var(--secondary-color);
-  --theme-toolbarbutton-active-background: transparent;
-  --theme-select-background: transparent;
-  --theme-select-color: var(--secondary-color);
-  --theme-select-hover-border-color: var(--secondary-color);
-  --theme-warning-background: light-dark(hsl(54, 100%, 92%), hsl(42, 37%, 19%));
-  --theme-warning-border: light-dark(rgba(215, 182, 0, 0.28), hsl(60, 30%, 26%));
-  --theme-warning-color: light-dark(var(--yellow-80), hsl(43, 94%, 81%));
-  --theme-contrast-background: light-dark(#fff699, #4f4b1f);
-  --theme-contrast-background-alpha: light-dark(rgba(255, 233, 0, 0.4), rgba(255, 233, 0, 0.15));
-  --theme-contrast-color: light-dark(black, white);
-  --theme-contrast-border: light-dark(var(--yellow-70), var(--yellow-65));
-  --theme-search-results-background: var(--theme-contrast-background);
-  --theme-search-results-color: var(--theme-contrast-color);
-  --theme-search-results-border-color: var(--theme-contrast-border);
-  --text-color-disabled: #b5ccba !important;
-  --toolbar-bgcolor: #23232d !important;
+
+  /* Square corners across Zen UI */
+  --zen-border-radius: 0px !important;
+  --zen-native-inner-radius: 0px !important;
+  --zen-squircle-value: 1 !important;
+
+  /* ------------------------------------------------------------------------
+     3. Firefox / Acorn Chrome Design Tokens (tokens-shared.css, browser-colors.css)
+     ------------------------------------------------------------------------ */
+  color-scheme: dark !important;
+  accent-color: var(--archon-green) !important;
+
+  --background-color-canvas: var(--archon-bg) !important;
+  --background-color-box: var(--archon-bg-elevated) !important;
+  --background-color-box-info: var(--archon-bg-elevated) !important;
+  --background-color-list-item-hover: var(--archon-green-hover-bg) !important;
+  --background-color-critical: var(--archon-red-bg) !important;
+  --background-color-warning: var(--archon-yellow-bg) !important;
+  --background-color-information: var(--archon-blue-bg) !important;
+  --background-color-success: var(--archon-teal-bg) !important;
+
+  --text-color: var(--archon-green) !important;
+  --text-color-deemphasized: var(--archon-cyan) !important;
+  --text-color-disabled: var(--archon-green-muted) !important;
+  --text-color-error: var(--archon-red) !important;
+  --text-color-list-item-hover: var(--archon-orange) !important;
+  --text-color-accent-primary-selected: var(--archon-bg) !important;
+
+  --color-accent-primary: var(--archon-green) !important;
+  --color-accent-primary-hover: var(--archon-orange) !important;
+  --color-accent-primary-active: var(--archon-orange) !important;
+  --color-accent-primary-selected: var(--archon-orange) !important;
+  --color-accent-attention: var(--archon-yellow) !important;
+
+  --border-color: var(--archon-green) !important;
+  --border-color-deemphasized: var(--archon-green-muted) !important;
+  --border-color-interactive: var(--archon-green) !important;
+  --border-color-interactive-hover: var(--archon-orange) !important;
+  --border-color-interactive-active: var(--archon-orange) !important;
+  --border-color-interactive-disabled: var(--archon-green-muted) !important;
+  --border-color-selected: var(--archon-orange) !important;
+  --border-color-error: var(--archon-red) !important;
+
+  --focus-outline-color: var(--archon-green) !important;
+  --focus-outline: 1px solid var(--archon-green) !important;
+
+  --border-radius-xsmall: 0px !important;
+  --border-radius-small: 0px !important;
+  --border-radius-medium: 0px !important;
+  --border-radius-large: 0px !important;
+  --border-radius-xlarge: 0px !important;
+  --border-radius-circle: 0px !important;
+  --window-border-radius: 0px !important;
+
+  --box-shadow-level-1: none !important;
+  --box-shadow-level-2: none !important;
+  --box-shadow-level-3: none !important;
+  --box-shadow-level-4: none !important;
+  --content-area-shadow: none !important;
+  --chrome-content-separator-color: var(--archon-green) !important;
+
+  --toolbox-background-color: var(--archon-bg) !important;
+  --toolbox-background-color-inactive: var(--archon-bg) !important;
+  --toolbox-text-color: var(--archon-green) !important;
+  --toolbox-text-color-inactive: var(--archon-green) !important;
+  --toolbox-textcolor: var(--archon-green) !important;
+  --toolbox-textcolor-inactive: var(--archon-green) !important;
+
+  --toolbar-bgcolor: var(--archon-bg) !important;
+  --toolbar-background-color: var(--archon-bg) !important;
+  --toolbar-color: var(--archon-green) !important;
+  --toolbar-text-color: var(--archon-green) !important;
+  --toolbar-field-background-color: var(--archon-bg-elevated) !important;
+  --toolbar-field-background-color-focus: var(--archon-bg-elevated) !important;
+  --toolbar-field-border-color: var(--archon-green) !important;
+  --toolbar-field-border-color-focus: var(--archon-green) !important;
+  --toolbar-field-color: var(--archon-green) !important;
+  --toolbar-field-text-color: var(--archon-green) !important;
+  --toolbar-field-focus-background-color: var(--archon-bg-elevated) !important;
+  --toolbar-field-focus-color: var(--archon-green) !important;
+  --toolbar-field-text-color-focus: var(--archon-green) !important;
+  --toolbarseparator-color: var(--archon-green) !important;
+
+  --lwt-text-color: var(--archon-green) !important;
+  --lwt-accent-color: var(--archon-bg) !important;
+  --lwt-accent-color-inactive: var(--archon-bg) !important;
+  --lwt-toolbar-field-highlight: var(--archon-green-selection) !important;
+  --lwt-toolbar-field-highlight-text: var(--archon-green) !important;
+  --lwt-tab-line-color: var(--archon-orange) !important;
+
+  --toolbarbutton-border-radius: 0px !important;
+  --toolbarbutton-background-color: transparent !important;
+  --toolbarbutton-background-color-hover: var(--archon-green-hover-bg) !important;
+  --toolbarbutton-background-color-active: var(--archon-orange-bg) !important;
+  --toolbarbutton-hover-background: var(--archon-green-hover-bg) !important;
+  --toolbarbutton-active-background: var(--archon-orange-bg) !important;
+  --toolbarbutton-icon-fill: var(--archon-green) !important;
+  --toolbarbutton-icon-fill-hover: var(--archon-orange) !important;
+  --toolbarbutton-icon-fill-active: var(--archon-orange) !important;
+  --toolbarbutton-icon-fill-attention: var(--archon-orange) !important;
+  --toolbarbutton-icon-fill-attention-text: var(--archon-bg) !important;
+  --toolbarbutton-badge-background-color: var(--archon-orange) !important;
+
+  --tab-border-radius: 0px !important;
+  --tab-background-color: transparent !important;
+  --tab-background-color-hover: var(--archon-green-hover-bg) !important;
+  --tab-background-color-selected: var(--archon-orange-bg) !important;
+  --tab-text-color: var(--archon-green) !important;
+  --tab-text-color-hover: var(--archon-orange) !important;
+  --tab-text-color-selected: var(--archon-orange) !important;
+  --tab-selected-bgcolor: var(--archon-orange-bg) !important;
+  --tab-selected-textcolor: var(--archon-orange) !important;
+  --tab-box-shadow-selected: none !important;
+  --tab-attention-dot-color: var(--archon-yellow) !important;
+  --tab-icon-fill-loading: var(--archon-orange) !important;
+  --tab-dragover-outline-color: var(--archon-orange) !important;
+
+  --urlbar-box-bgcolor: var(--archon-bg-elevated) !important;
+  --urlbar-box-hover-bgcolor: var(--archon-green-hover-bg) !important;
+  --urlbar-box-active-bgcolor: var(--archon-orange-bg) !important;
+  --urlbar-box-focus-bgcolor: var(--archon-bg-elevated) !important;
+  --urlbar-box-text-color: var(--archon-green) !important;
+  --urlbar-box-hover-text-color: var(--archon-orange) !important;
+  --urlbar-icon-fill-opacity: 1 !important;
+  --urlbar-icon-border-radius: 0px !important;
+  --urlbar-popup-url-color: var(--archon-blue) !important;
+  --urlbar-popup-action-color: var(--archon-cyan) !important;
+  --urlbarview-separator-color: var(--archon-green) !important;
+
+  --arrowpanel-background: var(--archon-bg-elevated) !important;
+  --arrowpanel-color: var(--archon-green) !important;
+  --arrowpanel-border-color: var(--archon-green) !important;
+  --arrowpanel-border-radius: 0px !important;
+  --panel-background-color: var(--archon-bg-elevated) !important;
+  --panel-text-color: var(--archon-green) !important;
+  --panel-border-color: var(--archon-green) !important;
+  --panel-border-radius: 0px !important;
+  --panel-box-shadow: none !important;
+  --panel-separator-color: var(--archon-green) !important;
+  --panel-footer-background-color: var(--archon-bg) !important;
+  --panel-menuitem-border-radius: 0px !important;
+  --panel-item-hover-bgcolor: var(--archon-green-hover-bg) !important;
+  --panel-item-active-bgcolor: var(--archon-orange-bg) !important;
+  --panel-icon-fill: var(--archon-green) !important;
+  --popup-background-color: var(--archon-bg-elevated) !important;
+  --popup-border-color: var(--archon-green) !important;
+  --popup-border-radius: 0px !important;
+  --popup-box-shadow: none !important;
+  --menuitem-border-radius: 0px !important;
+
+  --button-border-radius: 0px !important;
+  --button-background-color: var(--archon-bg-elevated) !important;
+  --button-background-color-hover: var(--archon-green-hover-bg) !important;
+  --button-background-color-active: var(--archon-orange-bg) !important;
+  --button-text-color: var(--archon-green) !important;
+  --button-text-color-hover: var(--archon-orange) !important;
+  --button-text-color-active: var(--archon-orange) !important;
+  --button-border-color: var(--archon-green) !important;
+  --button-border-color-hover: var(--archon-orange) !important;
+  --button-background-color-primary: var(--archon-green) !important;
+  --button-background-color-primary-hover: var(--archon-orange) !important;
+  --button-background-color-primary-active: var(--archon-orange) !important;
+  --button-text-color-primary: var(--archon-bg) !important;
+  --button-background-color-destructive: var(--archon-red) !important;
+  --button-text-color-destructive: var(--archon-bg) !important;
+
+  --input-border-radius: 0px !important;
+  --input-bgcolor: var(--archon-bg-elevated) !important;
+  --input-color: var(--archon-green) !important;
+  --input-text-color: var(--archon-green) !important;
+  --input-border-color: var(--archon-green) !important;
+
+  --link-color: var(--archon-blue) !important;
+  --link-color-hover: var(--archon-orange) !important;
+  --link-color-active: var(--archon-orange) !important;
+  --link-color-visited: var(--archon-purple) !important;
+
+  --icon-color: var(--archon-green) !important;
+  --icon-color-critical: var(--archon-red) !important;
+  --icon-color-information: var(--archon-blue) !important;
+  --icon-color-success: var(--archon-green-bright) !important;
+  --icon-color-warning: var(--archon-yellow) !important;
+
+  --sidebar-background-color: var(--archon-bg) !important;
+  --sidebar-border-color: var(--archon-green) !important;
+  --sidebar-text-color: var(--archon-green) !important;
+
+  --inactive-titlebar-opacity: 1 !important;
+  scrollbar-color: var(--archon-green-scrollbar) transparent;
+  scrollbar-width: thin;
 }
 
-splitter {
-  background-color: var(--primary-color) !important;
+/* Remove Zen's superellipse corner distortion when using crisp square corners */
+*:not(.no-squircles),
+.zen-squircle-before::before,
+.zen-squircle-after::after {
+  corner-shape: round !important;
 }
 
-:root {
-  --text-color: #e4d5ea;
+/* ==========================================================================
+   4. Main Window, Chrome Surfaces & Compact Mode
+   ========================================================================== */
 
-  --primary-color: #ff6b6b;
-  --primary-color-hover: #b200cc;
-  --primary-color-disabled: #9d72ff;
-
-  --secondary-color: #ffa96b;
-  --secondary-color-hover: #ffa96b;
-  --secondary-color-disabled: #fff;
-
-  --tertiary-color: #ffd700;
-  --tertiary-color-hover: #fff;
-  --tertiary-color-disabled: #d1caa7;
-
-  --indicador-color: rgba(225, 0, 255, 0.3);
-  --backdrop-color: #ff6b6b;
-  --backdrop-hover-color: #ff6b6b;
-  --backdrop-active-color: #ffa96b;
-
-  --hover-color: #ffa96b;
-  --selection-color: #ff6b6b4a;
-  --active-color: #ffa96b;
-  --active-disabled-color: #d1caa7;
-
-  --accent-color: #ffa96b;
-  --accent-color-hover: #ffa96b;
-  --highlight-color: #9d00b3;
-
-  --primary-background-hover: transparent;
-  --primary-backdrop-background: #23232d;
-  --secondary-background: #1c1c24;
-  --secondary-background-hover: transparent;
-
-  --yellow: #ffd700;
-  --orange: #ffa500;
-  --red: #ff6b6b;
-  --green: #00ff00;
-  --cyan: #ffa96b;
-  --purple: #ff6b6b;
-
-  --urlbarView-separator-color: var(--primary-color);
-  --vertical-tabs-scrollbar-color: var(--primary-background);
-  --vertical-tabs-scrollbar-color: var(--primary-background);
-  --background-color: var(--primary-background);
-  --arrowpanel-background: var(--secondary-background);
-  --background-color-box: var(--secondary-background);
-  --background-color-canvas: Canvas;
-  --background-color-critical: light-dark(#ffe8e8, #690f22);
-  --background-color-information: light-dark(#deeafc, #003070);
-  --background-color-success: light-dark(#d8eedc, #004725);
-  --background-color-warning: light-dark(#ffebcd, #5a3100);
-  --button-background-color: transparent;
-  --button-background-color-active: transparent;
-  --button-background-color-destructive: light-dark(#d7264c, #f37f98);
-  --button-background-color-destructive-active: light-dark(#8a1831, #ffe8e8);
-  --button-background-color-destructive-disabled: light-dark(#d7264c, #f37f98);
-  --button-background-color-destructive-hover: light-dark(#ac1e3d, #ffbdc5);
-  --button-background-color-disabled: transparent;
-  --button-background-color-ghost: transparent;
-  --button-background-color-ghost-active: transparent;
-  --button-background-color-ghost-disabled: transparent;
-  --button-background-color-ghost-hover: transparent;
-  --button-background-color-hover: transparent;
-  --button-background-color-primary: transparent;
-  --button-background-color-primary-active: transparent;
-  --button-background-color-primary-disabled: transparent;
-  --button-background-color-primary-hover: transparent;
-  --ext-theme-background-transition: background-color 0.1s cubic-bezier(0.17, 0.67, 0.83, 0.67);
-  --in-content-button-background: transparent;
-  --in-content-button-background-hover: transparent;
-  --in-content-page-background: color-mix(in srgb, #ffb787 1%, light-dark(#ebebeb, #202020) 99%);
-  --in-content-primary-button-background: transparent;
-  --in-content-primary-button-background-active: transparent;
-  --in-content-primary-button-background-hover: transparent;
-  --lwt-background-alignment: right top;
-  --lwt-background-tiling: no-repeat;
-  --newtab-background-color: var(--primary-background);
-  --newtab-background-color-secondary: var(--secondary-background);
-  --panel-banner-item-background-color: transparent;
-  --primary-backdrop-background: var(--primary-backdrop-background);
-  --primary-background: #23232d;
-  --primary-background-hover: #21212b;
-  --secondary-background: #1c1c24;
-  --secondary-background-hover: #21243c;
-  --short-notification-background: #0250bb;
-  --sidebar-background-color: var(--secondary-background);
-  --tab-collapsed-background-width: 36px;
-  --tab-hover-background-color: transparent;
-  --tab-pinned-expanded-background-width: 40px;
-  --tabpanel-background-color: transparent;
-  --toolbar-field-background-color: transparent;
-  --toolbar-field-focus-background-color: transparent;
-  --toolbarbutton-active-background: transparent;
-  --toolbarbutton-hover-background: transparent;
-  --urlbarView-action-button-background-color: transparent;
-  --urlbarView-action-button-hover-background-color: transparent;
-  --urlbarView-highlight-background: transparent;
-  --urlbarView-hover-background: transparent;
-  --urlbarView-result-button-background-opacity: 60%;
-  --urlbarView-result-button-hover-background-color: transparent;
-  --urlbarView-result-button-selected-background-color: inherit;
-  --zen-in-content-dialog-background: light-dark(#ebebeb, #202020);
-  --zen-main-browser-background: #23232d;
-  --zen-main-browser-background-toolbar: #23232d;
-  --zen-urlbar-background: var(--primary-background);
-
-  --arrowpanel-border-radius: 0;
-  --arrowpanel-menuitem-border-radius: 0;
-  --border-radius-circle: 0;
-  --toolbarbutton-icon-fill: var(--primary-color);
-  --toolbarbutton-active-background: transparent;
-  --panel-separator-color: var(--primary-color);
-  --zen-colors-border: var(--primary-color);
-
-  --urlbar-box-hover-text-color: var(--secondary-color);
-  --toolbarbutton-hover-outline-color: var(--secondary-color);
-  --panel-item-hover-bgcolor: transparent;
-  --panel-item-active-bgcolor: transparent;
-  --theme-body-color: var(--primary-color);
-  --theme-popup-background: var(--secondary-color);
-  --theme-tab-toolbar-background: var(--secondary-background);
-}
-
-:root {
-  &[lwtheme] {
-    --link-color: #5494fc;
-    --tabs-navbar-separator-color: #ff6b6b;
-    --attention-dot-color: #5494fc;
-    --toolbox-bgcolor: #23232d;
-    --toolbox-bgcolor-inactive: #23232d;
-    --toolbox-textcolor: #ff6b6b;
-    --toolbox-textcolor-inactive: #b5ccba;
-  }
-}
-
-#navigator-toolbox {
-  --border-radius-medium: 0;
-  --tab-border-radius: 0;
-}
-
-html#main-window {
-  --toolbar-color: var(--primary-color) !important;
-  --input-color: rgb(251, 251, 254);
-  --urlbarView-separator-color: rgb(82, 82, 94);
-  --arrowpanel-dimmed-further: color-mix(in srgb, currentColor 14%, transparent);
-  --urlbar-icon-fill-opacity: 1;
-  --panel-separator-zap-gradient: linear-gradient(90deg, #9059ff 0%, #ff4aa2 52.08%, #ffbd4f 100%);
-  --zen-main-browser-background: var(--zen-themed-toolbar-bg-transparent);
-  --lwt-accent-color: rgb(28, 27, 34);
-  --lwt-text-color: rgba(251, 251, 254);
-  --arrowpanel-background: rgb(66, 65, 77);
-  --arrowpanel-color: rgb(251, 251, 254);
-  --arrowpanel-border-color: rgb(82, 82, 94);
-  --toolbar-field-background-color: rgba(0, 0, 0, 0.30000001192092896);
-  --toolbar-bgcolor: rgb(43, 42, 51);
-  --toolbar-field-color: rgb(251, 251, 254);
-  --toolbar-field-border-color: rgba(0, 0, 0, 0);
-  --toolbar-field-focus-background-color: rgba(66, 65, 77, 1);
-  --toolbar-field-focus-color: rgb(251, 251, 254);
-  --toolbarbutton-icon-fill: rgb(251, 251, 254);
-  --newtab-background-color: #23232d;
-  --newtab-background-color-secondary: rgb(66, 65, 77);
-  --newtab-text-primary-color: rgb(251, 251, 254);
-  --lwt-accent-color-inactive: #23232d !important;
-  --tab-selected-bgcolor: rgba(106, 106, 120, 0.699999988079071);
-  --tab-selected-textcolor: rgb(255, 255, 255);
-  --lwt-tab-line-color: rgba(0, 0, 0, 0);
-  --tabs-navbar-separator-color: rgba(0, 0, 0, 0);
-  --tabs-navbar-separator-style: none;
-  --chrome-content-separator-color: rgb(82, 82, 94);
-  --urlbarView-highlight-background: rgb(43, 42, 51);
-  --sidebar-background-color: rgb(28, 27, 34);
-  --sidebar-text-color: rgb(249, 249, 250);
-  --sidebar-border-color: rgb(82, 82, 94);
-  --zen-primary-color: rgb(255, 199, 166);
-  --zen-border-radius: 8px;
-  --zen-element-separation: 8px;
-  --zen-grainy-background-opacity: 0;
-  --zen-main-browser-background-toolbar: var(--zen-themed-toolbar-bg);
-  --chrome-content-separator-color: #ff6b6b !important;
-  --input-border-color: #ff6b6b !important;
-  --toolbar-field-color: #b5ccba !important;
-  --toolbar-field-background-color: #23232d !important;
-  --input-bgcolor: #23232d !important;
-  --input-color: #b5ccba !important;
-  --toolbar-field-focus-background-color: #1c1c24 !important;
-  --toolbar-field-focus-color: #ff6b6b !important;
-  --toolbar-field-focus-border-color: #ff6b6b !important;
-}
-
-body {
-  font-family: 'Space Grotesk', monospace;
-  --zen-border-radius: 0;
-  --lwt-accent-color-inactive: #23232d;
-}
-
+html#main-window,
+body,
 #browser,
-#tabbrowser-tabpanels {
-  border: 1px solid var(--primary-color);
+#zen-main-app-wrapper {
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
 }
 
-#browser {
-  --zen-main-browser-background: var(--primary-background);
+/* Prevent Zen's window-inactive grey wash */
+#zen-main-app-wrapper:-moz-window-inactive,
+:root:-moz-window-inactive {
+  --zen-themed-toolbar-bg-transparent: var(--archon-bg) !important;
+  --zen-main-browser-background: var(--archon-bg) !important;
+  --zen-main-browser-background-toolbar: var(--archon-bg-elevated) !important;
+  --toolbox-textcolor: var(--archon-green) !important;
+  --toolbox-textcolor-inactive: var(--archon-green) !important;
 }
 
-.urlbar-input-container {
-  --toolbarbutton-border-radius: 0;
-  border-radius: 0;
-}
-
-#nav-bar {
-  outline: 1px solid var(--primary-color);
-}
-
-.tabbrowser-tab:hover {
-  background-color: transparent;
-  background: transparent;
-  color: var(--secondary-color);
-  border: 1px solid black;
-}
-
-#tabbrowser-tabs {
-  --tab-selected-bgcolor: none;
-  color: var(--primary-color);
-  --tab-selected-textcolor: var(--secondary-color);
-  --tab-hover-background-color: transparent;
-}
-
-.tabbrowser-tab {
-  border: 1px solid transparent;
-}
-
-.tabbrowser-tab:hover {
-  border: 1px solid var(--primary-color);
-  color: var(--primary-color);
-}
-
-.toolbarbutton {
-  color: var(--primary-color);
+.zen-browser-generic-background::after {
+  background: var(--archon-bg) !important;
 }
 
 #navigator-toolbox {
-  --border-radius-medium: 0;
-  --tab-border-radius: 0;
-  --tab-hover-background-color: transparent;
-  --toolbarbutton-hover-background: transparent;
-  --toolbarbutton-hover-outline-color: var(--primary-color);
+  --border-radius-medium: 0px !important;
+  --tab-border-radius: 0px !important;
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
 }
 
-toolbarbutton {
-  --zen-toolbar-element-bg: #23232d;
-}
-toolbarbutton:hover {
-  color: var(--secondary-color);
-}
-
-toolbarbutton:active {
-  background-color: transparent;
+/* Compact Mode floating sidebar & floating top bar:
+   Keep #navigator-toolbox transparent so its outer --zen-compact-float padding
+   doesn't bleed past .zen-toolbar-background's true outer border. */
+:root[zen-compact-mode="true"] #navigator-toolbox {
+  background: transparent !important;
 }
 
-#urlbar-background {
-  --zen-toolbar-element-bg: transparent;
-  outline: 1px solid var(--primary-color);
+.zen-toolbar-background {
+  background: var(--archon-bg-elevated) !important;
+  backdrop-filter: none !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
 }
 
-#urlbar {
-  --toolbarbutton-border-radius: 0;
+.zen-toolbar-background::before {
+  outline: none !important;
+  border: none !important;
+  border-radius: 0px !important;
 }
 
-#urlbar {
-  --toolbarbutton-border-radius: 0;
-  --urlbarView-separator-color: #ff6b6b !important;
-  --urlbarView-hover-background: transparent;
-  --urlbarView-highlight-background: transparent;
-  --urlbar-box-bgcolor: transparent !important;
+.zen-toolbar-background::after {
+  background: var(--archon-bg-elevated) !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: 1px solid var(--archon-green) !important;
+  outline-offset: -1px !important;
 }
 
-#titlebar {
-  --zen-dialog-background: #23232d;
+#zen-appcontent-navbar-wrapper,
+#zen-appcontent-navbar-container,
+#nav-bar,
+#PersonalToolbar {
+  background-color: transparent !important;
+  color: var(--archon-green) !important;
 }
 
-:root[zen-compact-mode='true']:not([customizing]):not([inDOMFullscreen='true']) {
-  @media (-moz-bool-pref: 'zen.view.compact.hide-tabbar') or (-moz-bool-pref: 'zen.view.use-single-toolbar') {
-    & #navigator-toolbox:not([animate='true']) #titlebar {
-      --zen-dialog-background: #23232d;
-      background: #23232d !important;
-
-      --zen-colors-border-contrast: #ff6b6b;
-    }
-  }
+/* Sidebar splitter */
+#zen-sidebar-splitter {
+  background-color: transparent !important;
+  border: none !important;
 }
 
-@media (-moz-bool-pref: 'zen.view.compact') {
-  :root:not([customizing]):not([inDOMFullscreen='true']) {
-    @media (-moz-bool-pref: 'zen.view.compact.hide-tabbar') or (-moz-bool-pref: 'zen.view.use-single-toolbar') {
-      & #navigator-toolbox:not([animate='true']) #titlebar {
-        outline-color: var(--primary-color) !important;
-      }
-    }
-  }
+#zen-sidebar-splitter:hover {
+  background-color: var(--archon-green-hover-bg) !important;
 }
 
-.urlbarView-url {
-  color: var(--primary-color) !important;
+/* Webview content frame */
+#tabbrowser-tabbox #tabbrowser-tabpanels .browserSidebarContainer {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--archon-green) !important;
 }
 
-#urlbar:is([focused], [open]) {
-  --toolbar-field-focus-color: var(--primary-color);
+/* ==========================================================================
+   5. Vertical Tabs, Essentials, Pinned Tabs & Folders
+   ========================================================================== */
+
+/* Zen sets --tab-background-color-selected and --tab-text-color-selected with
+   !important directly on zen-workspace in zen-workspaces.css; override here. */
+zen-workspace {
+  --toolbar-color: var(--archon-green) !important;
+  --tab-background-color-selected: var(--archon-orange-bg) !important;
+  --tab-box-shadow-selected: none !important;
+  --tab-text-color-selected: var(--archon-orange) !important;
+  color: var(--archon-green) !important;
 }
 
-#urlbar:not([breakout-extend='true']) {
-  &:hover #urlbar-background {
-    background-color: #ffa96b34 !important;
-  }
+/* Hide grey scroll-overflow hairlines cutting across the bottom tab strip */
+zen-workspace > arrowscrollbox[overflowing]::before,
+zen-workspace > arrowscrollbox[overflowing]::after {
+  display: none !important;
+}
+
+/* Clean Archon border separating the tab list from the bottom footer bar */
+#zen-sidebar-foot-buttons {
+  border-top: 1px solid var(--archon-green) !important;
+  padding-top: 4px !important;
+  margin-top: 4px !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab {
+  color: var(--archon-green) !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab .tab-background {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  border: 1px solid transparent !important;
+}
+
+/* Unloaded / pending tabs use cyan (matching VS Code tab.inactiveForeground) */
+#tabbrowser-tabs .tabbrowser-tab[pending="true"]:not([selected], [visuallyselected]) {
+  color: var(--archon-cyan) !important;
+  opacity: 0.85;
+}
+
+#tabbrowser-tabs .tabbrowser-tab:not([selected], [visuallyselected], [multiselected="true"]):hover {
+  color: var(--archon-orange) !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab:not([selected], [visuallyselected], [multiselected="true"]):hover .tab-background {
+  background: var(--archon-green-hover-bg) !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab:is([selected], [visuallyselected], [multiselected="true"]) {
+  color: var(--archon-orange) !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab:is([selected], [visuallyselected], [multiselected="true"]) .tab-background {
+  background: var(--archon-orange-bg) !important;
+  box-shadow: none !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab .tab-icon-image {
+  border-radius: 0px !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab .zen-tab-sublabel {
+  color: var(--archon-cyan) !important;
+}
+
+/* Tab close / reset buttons */
+.tab-close-button,
+.tab-reset-button,
+.tab-reset-pin-button {
+  border-radius: 0px !important;
+  color: inherit !important;
+  fill: currentColor !important;
+}
+
+.tab-close-button:hover,
+.tab-reset-button:hover,
+.tab-reset-pin-button:hover {
+  background-color: var(--archon-green-hover-bg) !important;
+  color: var(--archon-orange) !important;
+}
+
+.tab-close-button:hover:active,
+.tab-reset-button:hover:active,
+.tab-reset-pin-button:hover:active {
+  background-color: var(--archon-orange-bg) !important;
+}
+
+/* Pinned tabs separator */
+.pinned-tabs-container-separator {
+  --zen-pinned-separator-color: var(--archon-green) !important;
+}
+
+.pinned-tabs-container-separator toolbarbutton {
+  color: var(--archon-cyan) !important;
+}
+
+.pinned-tabs-container-separator toolbarbutton:hover {
+  color: var(--archon-orange) !important;
+}
+
+/* Essentials tile grid */
+.tabbrowser-tab[zen-essential="true"] {
+  --tab-background-color-selected: var(--archon-orange-bg) !important;
+}
+
+.tabbrowser-tab[zen-essential="true"] .tab-background {
+  border-radius: 0px !important;
+}
+
+.tabbrowser-tab[zen-essential="true"]:not([visuallyselected], [multiselected="true"]) .tab-background {
+  background: var(--archon-bg-elevated) !important;
+  border: 1px solid var(--archon-green) !important;
+}
+
+.tabbrowser-tab[zen-essential="true"]:not([visuallyselected], [multiselected="true"]):hover .tab-background {
+  background: var(--archon-green-hover-bg) !important;
+  border-color: var(--archon-orange) !important;
+}
+
+.tabbrowser-tab[zen-essential="true"][visuallyselected] > .tab-stack > .tab-background {
+  background: var(--archon-orange-bg) !important;
+  border: 1px solid var(--archon-orange) !important;
+}
+
+/* Disable blurred favicon glow layer on selected essential tiles */
+.tabbrowser-tab[zen-essential="true"][visuallyselected] > .tab-stack > .tab-background::before,
+.tabbrowser-tab[zen-essential="true"][visuallyselected] > .tab-stack > .tab-background::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Essential glance nested badge */
+#tabbrowser-tabs .tabbrowser-tab[zen-essential="true"] .tabbrowser-tab .tab-background {
+  background: var(--archon-bg-elevated) !important;
+  border: 1px solid var(--archon-green) !important;
+  border-radius: 0px !important;
+}
+
+/* New tab button in vertical tabs */
+#tabs-newtab-button {
+  color: var(--archon-cyan) !important;
+  border-radius: 0px !important;
+}
+
+#tabs-newtab-button:hover {
+  background: var(--archon-green-hover-bg) !important;
+  color: var(--archon-orange) !important;
+}
+
+#tabs-newtab-button[in-urlbar] {
+  background: var(--archon-orange-bg) !important;
+  color: var(--archon-orange) !important;
+  box-shadow: none !important;
+}
+
+/* Tab Folders */
+:root,
+zen-folder {
+  --zen-folder-behind-bgcolor: var(--archon-green-selection) !important;
+  --zen-folder-front-bgcolor: var(--archon-bg-elevated) !important;
+  --zen-folder-stroke: var(--archon-green) !important;
+}
+
+zen-folder > .tab-group-label-container::before {
+  border-radius: 0px !important;
+}
+
+zen-folder > .tab-group-label-container > label {
+  color: var(--archon-cyan) !important;
+}
+
+zen-folder > .tab-group-label-container:hover > label {
+  color: var(--archon-orange) !important;
+}
+
+zen-folder > .tab-group-label-container:hover::before {
+  background-color: var(--archon-green-hover-bg) !important;
+}
+
+zen-folder[selected] > .tab-group-label-container::before {
+  background-color: var(--archon-orange-bg) !important;
+}
+
+/* Folder tabs popup */
+#zen-folder-tabs-popup .tabs-list-header {
+  border-bottom: 1px solid var(--archon-green) !important;
+}
+
+#zen-folder-tabs-popup #zen-folder-tabs-list-search {
+  color: var(--archon-green) !important;
+}
+
+.folders-tabs-list-item-label {
+  color: var(--archon-green) !important;
+}
+
+.tab-list-item-secondary-label {
+  color: var(--archon-cyan) !important;
+  opacity: 1 !important;
+}
+
+.folders-tabs-list-item-content {
+  border-radius: 0px !important;
+}
+
+.folders-tabs-list-item:hover .folders-tabs-list-item-content {
+  background-color: var(--archon-green-hover-bg) !important;
+}
+
+.folders-tabs-list-item[selected] .folders-tabs-list-item-content {
+  background-color: var(--archon-orange-bg) !important;
+}
+
+.folders-tabs-list-item[selected] .folders-tabs-list-item-label {
+  color: var(--archon-orange) !important;
+}
+
+/* Tab rename input */
+#tab-label-input {
+  color: var(--archon-green) !important;
+  background-color: var(--archon-bg-elevated) !important;
+  border: 1px solid var(--archon-green) !important;
+  border-radius: 0px !important;
+}
+
+/* Tab drag indicator */
+#zen-drag-indicator {
+  --zen-drag-indicator-bg: var(--archon-orange) !important;
+  border-radius: 0px !important;
+}
+
+/* ==========================================================================
+   6. Workspaces Indicator & Switcher
+   ========================================================================== */
+
+.zen-current-workspace-indicator::before {
+  border-radius: 0px !important;
+}
+
+.zen-current-workspace-indicator .zen-current-workspace-indicator-icon {
+  color: var(--archon-cyan) !important;
+  fill: var(--archon-cyan) !important;
+}
+
+.zen-current-workspace-indicator .zen-current-workspace-indicator-name {
+  color: var(--archon-cyan) !important;
+}
+
+.zen-current-workspace-indicator:hover .zen-current-workspace-indicator-name,
+.zen-current-workspace-indicator[open="true"] .zen-current-workspace-indicator-name {
+  color: var(--archon-orange) !important;
+}
+
+.zen-current-workspace-indicator .zen-workspaces-actions image {
+  border-radius: 0px !important;
+}
+
+#zen-workspaces-button toolbarbutton {
+  border-radius: 0px !important;
+  color: var(--archon-green) !important;
+  fill: var(--archon-green) !important;
+  filter: none !important;
+}
+
+#zen-workspaces-button toolbarbutton:hover {
+  background-color: var(--archon-green-hover-bg) !important;
+  color: var(--archon-orange) !important;
+  fill: var(--archon-orange) !important;
+}
+
+#zen-workspaces-button toolbarbutton[active="true"] {
+  background-color: var(--archon-orange-bg) !important;
+  color: var(--archon-orange) !important;
+}
+
+#zen-workspaces-button toolbarbutton[active="true"] .zen-workspace-icon {
+  fill: var(--archon-orange) !important;
+  color: var(--archon-orange) !important;
+}
+
+.zen-workspace-scroll-to-tab {
+  border-radius: 0px !important;
+  background: var(--archon-bg-elevated) !important;
+  color: var(--archon-orange) !important;
+  border: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   7. URL Bar & Floating Omnibox (zen-omnibox.css)
+   ========================================================================== */
+
+#urlbar,
+.urlbar {
+  --urlbar-icon-border-radius: 0px !important;
+  color: var(--archon-green) !important;
+}
+
+#urlbar .urlbar-background,
+.urlbar .urlbar-background {
+  background: var(--archon-bg-elevated) !important;
+  border: 1px solid var(--archon-green) !important;
+  outline: none !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+#urlbar:not([breakout-extend]):hover .urlbar-background {
+  background: var(--archon-bg-focus) !important;
+  border-color: var(--archon-orange) !important;
+}
+
+#urlbar[focused="true"] .urlbar-background,
+#urlbar[breakout-extend] .urlbar-background,
+#urlbar[open][zen-floating-urlbar="true"] .urlbar-background,
+:root:not([zen-single-toolbar="true"]) #urlbar[breakout-extend]:not([zen-floating-urlbar="true"]) .urlbar-background {
+  background: var(--archon-bg-elevated) !important;
+  border: 1px solid var(--archon-green) !important;
+  outline: none !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+#urlbar-input {
+  color: var(--archon-green) !important;
+  caret-color: var(--archon-green-bright) !important;
+}
+
+#urlbar-input::placeholder {
+  color: var(--archon-cyan) !important;
+  opacity: 0.85 !important;
+}
+
+#urlbar-input::selection {
+  background-color: var(--archon-green-selection) !important;
+  color: var(--archon-green) !important;
+}
+
+#urlbar #identity-box,
+#urlbar #identity-icon-box,
+#urlbar .urlbar-page-action,
+#urlbar #tracking-protection-icon-container,
+#notification-popup-box {
+  border-radius: 0px !important;
+  color: var(--archon-green) !important;
+  fill: var(--archon-green) !important;
+}
+
+#urlbar #identity-icon-box:hover,
+#urlbar .urlbar-page-action:hover,
+#urlbar #tracking-protection-icon-container:hover {
+  background-color: var(--archon-green-hover-bg) !important;
+  color: var(--archon-orange) !important;
+  fill: var(--archon-orange) !important;
+}
+
+#urlbar-label-box,
+#urlbar-search-mode-indicator {
+  background-color: var(--archon-green-selection) !important;
+  color: var(--archon-green) !important;
+  border: 1px solid var(--archon-green) !important;
+  border-radius: 0px !important;
+}
+
+/* URL bar results view */
+.urlbarView {
+  color: var(--archon-green) !important;
+}
+
+#urlbar[open] > .urlbarView > .urlbarView-results {
+  border-top: 1px solid var(--archon-green) !important;
 }
 
 .urlbarView-row {
-  margin: 0 3px;
-  color: #5494fc !important;
-  --urlbarView-highlight-color: #ff6b6b;
-
-  .urlbarView-favicon {
-    display: none !important;
-  }
-
-  &:hover {
-    color: #ff6b6b;
-    background-color: #1b4e2ad6 !important;
-
-    & .urlbarView-url,
-    & .urlbarView-title,
-    & .urlbarView-action,
-    & .urlbarView-title-separator::before {
-      color: #ff6b6b !important;
-    }
-  }
-
-  & [selected] {
-    --urlbarView-highlight-color: #ffa96b;
-    color: #ffa96b;
-    background-color: #1b4e2ad6 !important;
-
-    & .urlbarView-url,
-    & .urlbarView-title,
-    & .urlbarView-action,
-    & .urlbarView-title-separator::before {
-      color: #ffa96b !important;
-    }
-  }
-}
-
-.urlbarView-row {
-  &[selected] {
-    & *,
-    & .urlbarView-title-separator::before {
-      color: #ffa96b !important;
-    }
-  }
-}
-
-.urlbarView-title-separator::before {
-  color: var(--secondary-color) !important;
-}
-
-panel toolbarseparator {
-  --panel-separator-color: var(--primary-color);
-}
-
-toolbar .toolbarbutton-1 {
-  & > .toolbarbutton-icon,
-  & > .toolbarbutton-text,
-  & > .toolbarbutton-badge-stack {
-    --toolbarbutton-border-radius: 0;
-    --toolbarbutton-outline: transparent;
-  }
-}
-
-#urlbar {
-  --zen-colors-border: var(--primary-color);
-  --urlbarView-separator-color: var(--primary-color);
-}
-
-#urlbar[open] {
-  border: 1px solid var(--primary-color) !important;
-  background-color: var(--secondary-background) !important;
-  & #urlbar-background {
-    outline-color: transparent !important;
-    background-color: transparent !important;
-    margin: 0;
-    border: 1px solid transparent !important;
-  }
-}
-
-.toolbarbutton-badge-stack,
-.toolbarbutton-icon {
-  fill: var(--secondary-color);
-}
-
-:is(menupopup, panel):where([type='arrow']) {
-  --arrowpanel-background: var(--secondary-background);
-  --arrowpanel-color: var(--secondary-color);
-  --panel-color: var(--secondary-color);
-  --panel-border-radius: 0;
-}
-
-:is(panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is(:not([cui-areatype='toolbar']), [overflowedItem='true']) > toolbarbutton) {
-  --panel-item-hover-bgcolor: transparent;
-  --panel-item-active-bgcolor: transparent;
-
-  &:not([disabled]):hover {
-    background: transparent;
-    outline: 1px solid var(--primary-color);
-    color: var(--primary-color);
-  }
-}
-
-:is(panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is(:not([cui-areatype='toolbar']), [overflowedItem='true']) > toolbarbutton) {
-  &:not([disabled]):hover {
-    &:active {
-      --panel-item-active-bgcolor: transparent;
-    }
-  }
-}
-
-menu,
-menuitem {
-  color: var(--primary-color);
-}
-
-menu,
-menuitem {
-  &:where([_moz-menuactive]:not([disabled='true'])) {
-    background-color: transparent;
-    color: var(--secondary-color);
-  }
-}
-
-#urlbar:not([breakout-extend='true']) #identity-box.chromeUI:not([pageproxystate='invalid']) #identity-icon-box {
-  border-radius: 0 !important;
-}
-
-#identity-box.chromeUI:not([pageproxystate='invalid']) {
-  & #identity-icon-box {
-    background: transparent !important;
-  }
+  border-radius: 0px !important;
+  color: var(--archon-green) !important;
 }
 
 .urlbarView-title {
-}
-.urlbarView-action {
-  color: var(--primary-color) !important;
-  border-radius: 0;
-  --urlbar-box-text-color: var(--primary-color);
-  --urlbar-box-hover-bgcolor: transparent;
+  color: var(--archon-green) !important;
 }
 
-#urlbar .urlbarView-action,
-#urlbar #tracking-protection-icon-container,
-#urlbar:not([breakout-extend='true']) #identity-box:is(:not(.chromeUI), [pageproxystate='invalid']) #identity-icon-box {
-  border-radius: 0 !important;
+.urlbarView-url {
+  color: var(--archon-blue) !important;
 }
 
-.urlbar-input-container {
-  color: var(--primary-color);
+.urlbarView-title-separator::before {
+  color: var(--archon-cyan) !important;
 }
 
-.urlbar-input-container:hover {
-  color: var(--secondary-color);
+.urlbarView-favicon {
+  border-radius: 0px !important;
 }
 
-.tab-background {
-  &:is([selected], [multiselected]) {
-    --tab-selected-bgcolor: none;
-    --tab-selected-shadow: none;
-    --tab-selected-outline-color: var(--secondary-color);
-  }
+.urlbarView-prettyName,
+.urlbarView-tabGroup,
+.urlbarView-shortcutContent {
+  border-radius: 0px !important;
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-cyan) !important;
+  border: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
 }
 
-.tab-background {
-  --border-radius-medium: 0;
-
-  .tabbrowser-tab:hover > .tab-stack > &:not([selected], [multiselected]) {
-    --tab-hover-background-color: transparent;
-    --tab-hover-outline-color: var(--primary-color);
-  }
+/* Distinct yellow color for "Switch to Tab" / remote tab action badges */
+.urlbarView-row[has-action]:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) .urlbarView-action {
+  color: var(--archon-yellow) !important;
+  opacity: 1 !important;
 }
 
-#vertical-pinned-tabs-container-separator {
-  background: var(--primary-color) !important;
+.urlbarView-row[has-action]:is([type="switchtab"], [type="remotetab"], [type="clipboard"]):hover .urlbarView-action,
+.urlbarView-row[selected][has-action]:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) .urlbarView-action {
+  color: var(--archon-orange) !important;
+  opacity: 1 !important;
 }
 
-:root {
-  --arrowpanel-menuitem-border-radius: 0;
-
-  --uc-contextmenu-border-radius: 0;
-  --uc-contextmenu-menuitem-border-radius: 0;
-
-  --zen-colors-border: var(--primary-color);
-  ---zen-panel-radius: 0;
-  --panel-border-radius: 0;
-  --panel-item-hover-bgcolor: transparent;
-  --panel-item-active-bgcolor: transparent;
+/* Square result menu ("...") and action buttons inside omnibox rows */
+.urlbarView-button,
+.urlbarView-button-result-menu {
+  border-radius: 0px !important;
+  background-color: transparent !important;
+  color: var(--archon-green) !important;
 }
 
-menuseparator::before {
-  --panel-separator-color: var(--primary-color);
+.urlbarView-button:is(:hover, [aria-expanded="true"]),
+.urlbarView-button-result-menu:is(:hover, [aria-expanded="true"]) {
+  background-color: var(--archon-green-hover-bg) !important;
+  color: var(--archon-orange) !important;
 }
+
+.urlbarView-row:is(:hover, [selected]) > .urlbarView-row-buttons > .urlbarView-button:not(:hover, [aria-expanded="true"]) {
+  background-color: transparent !important;
+  color: var(--archon-green) !important;
+}
+
+.urlbarView-row:hover {
+  background-color: var(--archon-green-hover-bg) !important;
+}
+
+.urlbarView-row:hover .urlbarView-title {
+  color: var(--archon-orange) !important;
+}
+
+.urlbarView-row:hover .urlbarView-favicon {
+  background-color: transparent !important;
+}
+
+/* Override zen-omnibox.css white-on-accent [selected] rules */
+.urlbarView-row[selected] {
+  --zen-selected-bg: var(--archon-orange-bg) !important;
+  --zen-selected-color: var(--archon-orange) !important;
+  background-color: var(--archon-orange-bg) !important;
+}
+
+.urlbarView-row[selected] *,
+.urlbarView-row[selected] .urlbarView-title,
+.urlbarView-row[selected] .urlbarView-title-separator::before {
+  color: var(--archon-orange) !important;
+}
+
+.urlbarView-row[selected] .urlbarView-url {
+  color: var(--archon-cyan) !important;
+}
+
+.urlbarView-row[selected] .urlbarView-favicon,
+.urlbarView-row[selected]:where([type="switchtab"], [type="dynamic"], [type^="history"], [type^="autofill_"], [type="top_site"], [type="bookmark"]) .urlbarView-favicon {
+  background-color: transparent !important;
+  fill: var(--archon-orange) !important;
+  stroke: var(--archon-orange) !important;
+}
+
+.urlbarView-row[selected] .urlbarView-shortcutContent,
+.urlbarView-row[selected] .urlbarView-prettyName,
+.urlbarView-row[selected] .urlbarView-tabGroup {
+  background-color: var(--archon-bg-elevated) !important;
+  color: var(--archon-orange) !important;
+  border: 1px solid var(--archon-orange) !important;
+}
+
+/* ==========================================================================
+   8. Toolbar Buttons & Window Controls
+   ========================================================================== */
+
+toolbarbutton.toolbarbutton-1,
+#zen-sidebar-top-buttons toolbarbutton,
+#zen-sidebar-foot-buttons toolbarbutton,
+.titlebar-button {
+  color: var(--archon-green) !important;
+  fill: var(--archon-green) !important;
+  border-radius: 0px !important;
+}
+
+toolbarbutton.toolbarbutton-1 > .toolbarbutton-icon,
+toolbarbutton.toolbarbutton-1 > .toolbarbutton-badge-stack,
+#zen-overflow-extensions-list .unified-extensions-item-action-button {
+  border-radius: 0px !important;
+}
+
+toolbarbutton.toolbarbutton-1:not([disabled="true"]):hover,
+#zen-sidebar-top-buttons toolbarbutton:not([disabled="true"]):hover,
+#zen-sidebar-foot-buttons toolbarbutton:not([disabled="true"]):hover,
+.titlebar-button:hover {
+  color: var(--archon-orange) !important;
+  fill: var(--archon-orange) !important;
+}
+
+.titlebar-close:hover {
+  background-color: var(--archon-red-bg) !important;
+  color: var(--archon-red) !important;
+  fill: var(--archon-red) !important;
+}
+
+/* ==========================================================================
+   9. Split View & Glance (zen-split-view.css, zen-glance.css)
+   ========================================================================== */
+
+#tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"] {
+  --zen-active-split-outline-color: var(--archon-orange) !important;
+}
+
+:root:not([inDOMFullscreen="true"]) #tabbrowser-tabpanels[zen-split-view="true"] .browserSidebarContainer.deck-selected:not(.zen-glance-overlay) {
+  outline: 2px solid var(--archon-orange) !important;
+  outline-offset: -2px !important;
+}
+
+tab-group[split-view-group] .tab-group-container {
+  border-radius: 0px !important;
+  outline: 1px solid var(--archon-green) !important;
+}
+
+tab-group[split-view-group]:where([hasactivetab]) .tab-group-container {
+  outline-color: var(--archon-orange) !important;
+  background-color: var(--archon-orange-bg) !important;
+  box-shadow: none !important;
+}
+
+.zen-view-splitter-header {
+  background-color: var(--archon-bg-elevated) !important;
+  border: 1px solid var(--archon-green) !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+.zen-view-splitter-header-container toolbarbutton {
+  color: var(--archon-green) !important;
+  fill: var(--archon-green) !important;
+  border-radius: 0px !important;
+}
+
+.zen-view-splitter-header-container toolbarbutton:hover {
+  color: var(--archon-orange) !important;
+  fill: var(--archon-orange) !important;
+}
+
+#zen-splitview-dropzone,
+#zen-split-view-fake-browser {
+  border-radius: 0px !important;
+  border: 1px solid var(--archon-green) !important;
+  background-color: var(--archon-yellow-bg) !important;
+  box-shadow: none !important;
+}
+
+.zen-glance-sidebar-container toolbarbutton {
+  background: var(--archon-bg-elevated) !important;
+  color: var(--archon-green) !important;
+  fill: var(--archon-green) !important;
+  border: 1px solid var(--archon-green) !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+.zen-glance-sidebar-container toolbarbutton:hover {
+  background: var(--archon-green-hover-bg) !important;
+  color: var(--archon-orange) !important;
+  fill: var(--archon-orange) !important;
+  border-color: var(--archon-orange) !important;
+}
+
+.zen-glance-sidebar-container .zen-glance-sidebar-close[waitconfirmation] {
+  background: var(--archon-red) !important;
+  color: var(--archon-bg) !important;
+  fill: var(--archon-bg) !important;
+  border-color: var(--archon-red) !important;
+}
+
+/* ==========================================================================
+   10. Context Menus, Arrow Panels, Popups, Dialogs & Toasts
+   ========================================================================== */
 
 menupopup,
 panel {
-  --arrowpanel-background: var(--secondary-background);
-  --zen-appcontent-border: 1px solid var(--primary-color);
-  --panel-border-radius: 0;
-  ---zen-panel-radius: 0;
-  --panel-item-hover-bgcolor: transparent;
-  --panel-item-active-bgcolor: transparent;
-  border-radius: 0;
-}
-
-menupopup,
-panel {
-  &::part(content) {
-    --panel-border-radius: 0;
-  }
-}
-
-* {
-  border-radius: 0 !important;
-}
-
-/* app menu */
-.addon-banner-item,
-.panel-banner-item {
-  --arrowpanel-menuitem-border-radius: 0;
-}
-
-/* firefox profile avatar in appmenu */
-#appMenu-fxa-label2::before {
-  border-radius: 0;
-}
-
-/* zoom controls */
-#appMenu-zoom-controls {
-  --panel-separator-color: var(--primary-color);
-}
-
-#appMenu-zoom-controls > #appMenu-fullscreen-button2::before {
-  --panel-separator-color: var(--primary-color);
-}
-
-#appMenu-zoomReduce-button2:not([disabled], [open], :active):is(:hover),
-#appMenu-zoomEnlarge-button2:not([disabled], [open], :active):is(:hover),
-#appMenu-fullscreen-button2:not([disabled], [open], :active):is(:hover),
-#appMenu-zoomReset-button2:not([disabled], [open], :active):is(:hover) {
-  --panel-item-hover-bgcolor: transparent;
-  --panel-item-active-bgcolor: transparent;
-}
-
-#appMenu-zoomReduce-button2:not([disabled]):is([open], :hover:active),
-#appMenu-zoomEnlarge-button2:not([disabled]):is([open], :hover:active),
-#appMenu-fullscreen-button2:not([disabled]):is([open], :hover:active),
-#appMenu-zoomReset-button2:not([disabled]):is([open], :hover:active) {
-  --panel-item-hover-bgcolor: transparent;
-  --panel-item-active-bgcolor: transparent;
+  --panel-background-color: var(--archon-bg-elevated) !important;
+  --panel-text-color: var(--archon-green) !important;
+  --panel-border-color: var(--archon-green) !important;
+  --panel-border-radius: 0px !important;
+  --panel-box-shadow: none !important;
+  --panel-separator-color: var(--archon-green) !important;
+  --menuitem-border-radius: 0px !important;
 }
 
 menupopup::part(content),
 panel::part(content) {
-  --zen-appcontent-border: 1px solid var(--primary-color);
+  background: var(--archon-bg-elevated) !important;
+  color: var(--archon-green) !important;
+  border: 1px solid var(--archon-green) !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
 }
 
-/* Context menu */
 menu,
-menuitem {
-  &:where([_moz-menuactive]:not([disabled='true'])) {
-    --button-hover-bgcolor: transparent;
-    --button-hover-color: var(--secondary-color);
-  }
+menuitem,
+menucaption {
+  color: var(--archon-green) !important;
+  border-radius: 0px !important;
 }
 
-.workspace-trigger {
-  --input-border-color: var(--primary-color);
-  border-radius: 0;
-  --zen-colors-tertiary: var(--secondary-background);
+menu:where([_moz-menuactive]:not([disabled])),
+menuitem:where([_moz-menuactive]:not([disabled])) {
+  background-color: var(--archon-green-selection) !important;
+  color: var(--archon-orange) !important;
 }
 
-#editBMPanel_workspaceList {
-  --zen-colors-border: var(--primary-color);
-  border-radius: 0;
-  --zen-colors-tertiary: var(--secondary-background);
-  background-color: var(--zen-colors-tertiary);
-  box-shadow: none;
+menu:where([disabled]),
+menuitem:where([disabled]) {
+  color: var(--archon-cyan) !important;
+  opacity: 0.65;
 }
 
-toolbar {
-  --toolbarbutton-active-background: transparent;
+menuitem > .menu-accel {
+  color: var(--archon-cyan) !important;
 }
 
-#nav-bar-overflow-button {
-  height: 26px;
-  width: 26px;
-  margin-right: 2px !important;
+menuseparator::before,
+toolbarseparator {
+  border-color: var(--archon-green) !important;
 }
 
-.identity-box-button,
-#tracking-protection-icon-container {
-  &:hover:not([open='true']) {
-    --urlbar-box-hover-bgcolor: transparent;
-    --urlbar-box-hover-text-color: var(--secondary-color);
-  }
+/* Arrow panel buttons & headers */
+.subviewbutton,
+.panel-subview-body toolbarbutton {
+  color: var(--archon-green) !important;
+  border-radius: 0px !important;
 }
 
-.identity-box-button,
-#tracking-protection-icon-container {
-  &:hover:active,
-  &[open='true'] {
-    --urlbar-box-active-bgcolor: transparent;
-    --toolbarbutton-active-outline-color: var(--secondary-color);
-  }
+.subviewbutton:not([disabled="true"]):hover,
+.panel-subview-body toolbarbutton:not([disabled="true"]):hover {
+  background-color: var(--archon-green-hover-bg) !important;
+  color: var(--archon-orange) !important;
+}
+
+.subviewbutton:not([disabled="true"]):hover:active,
+.panel-subview-body toolbarbutton:not([disabled="true"]):hover:active {
+  background-color: var(--archon-orange-bg) !important;
+  color: var(--archon-orange) !important;
+}
+
+.panel-header,
+.panel-subview-footer-button {
+  color: var(--archon-green) !important;
+}
+
+/* Tab hover preview */
+#tab-preview-panel .tab-preview-title {
+  color: var(--archon-green) !important;
+}
+
+#tab-preview-panel .tab-preview-uri {
+  color: var(--archon-blue) !important;
+}
+
+#tab-preview-panel .tab-preview-thumbnail-container > canvas {
+  border-radius: 0px !important;
+  border: 1px solid var(--archon-green) !important;
+}
+
+/* Bookmark panel favicon box */
+#zenEditBookmarkPanelFaviconContainer {
+  border-radius: 0px !important;
+  border: 1px solid var(--archon-green) !important;
+  background: var(--archon-bg) !important;
+}
+
+/* Modal / prompt dialogs */
+.dialogBox {
+  border-radius: 0px !important;
+  border: 1px solid var(--archon-green) !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: var(--archon-bg-elevated) !important;
+}
+
+/* Zen toasts (override Zen's green linear-gradient background-image) */
+#zen-toast-container .zen-toast {
+  background: var(--archon-bg-elevated) !important;
+  background-image: none !important;
+  color: var(--archon-green-bright) !important;
+  border: 1px solid var(--archon-green) !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+#zen-toast-container .zen-toast label span {
+  background: var(--archon-bg) !important;
+  color: var(--archon-cyan) !important;
+  border: 1px solid var(--archon-green) !important;
+  border-radius: 0px !important;
+}
+
+#zen-toast-container .zen-toast button {
+  background: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
+  border: 1px solid var(--archon-green) !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+#zen-toast-container .zen-toast button:hover {
+  background: var(--archon-green-hover-bg) !important;
+  color: var(--archon-orange) !important;
+  border-color: var(--archon-orange) !important;
+}
+
+/* ==========================================================================
+   11. Findbar, Status Panel, Media Controls & Sidebar
+   ========================================================================== */
+
+findbar {
+  background-color: var(--archon-bg-elevated) !important;
+  color: var(--archon-green) !important;
+  border-top: 1px solid var(--archon-green) !important;
 }
 
 .findbar-textbox {
-  &[status='notfound'] {
-    background-color: #c66e7334;
-    color: #b5ccba !important;
-  }
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
+  border: 1px solid var(--archon-green) !important;
+  border-radius: 0px !important;
 }
 
-.vertical-pinned-tabs-container-separator {
-  background: #ff6b6b !important;
+.findbar-textbox:focus {
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
+  border-color: var(--archon-orange) !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
-:root:not([inDOMFullscreen='true']):not([chromehidden~='location']):not([chromehidden~='toolbar']) {
-  & #tabbrowser-tabbox #tabbrowser-tabpanels .browserSidebarContainer,
-  & #tabbrowser-tabpanels[dragging-split='true'] {
-    & browser[transparent='true'] {
-      background-color: var(--primary-background) !important;
-    }
-  }
+.findbar-textbox[status="notfound"] {
+  background-color: var(--archon-red-bg) !important;
+  border-color: var(--archon-red) !important;
+  color: var(--archon-red) !important;
 }
 
-/* Checkboxes */
-
-.menu-iconic-left {
-  image {
-    appearance: none !important;
-  }
+.findbar-textbox[flash="true"] {
+  background-color: var(--archon-orange-strong-bg) !important;
 }
 
-.menu-iconic-left,
-.checkbox-check {
+.findbar-find-status[status="notfound"] {
+  color: var(--archon-red) !important;
+}
+
+.findbar-find-previous,
+.findbar-find-next,
+.close-icon.findbar-closebutton {
+  border-radius: 0px !important;
+  fill: var(--archon-green) !important;
+}
+
+.findbar-find-previous:not([disabled]):hover,
+.findbar-find-next:not([disabled]):hover,
+.close-icon.findbar-closebutton:hover {
+  background-color: var(--archon-green-hover-bg) !important;
+  fill: var(--archon-orange) !important;
+}
+
+/* Status link preview overlay */
+#statuspanel-label {
+  background-color: var(--archon-bg-elevated) !important;
+  color: var(--archon-green) !important;
+  border: 1px solid var(--archon-green) !important;
+  border-radius: 0px !important;
+}
+
+/* Media controls card */
+#zen-media-controls-toolbar .zen-media-card {
+  background-color: var(--archon-bg-elevated) !important;
+  outline: 1px solid var(--archon-green) !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+#zen-media-controls-toolbar .zen-media-progress-bar {
+  border-radius: 0px !important;
+  background-color: var(--archon-bg) !important;
+}
+
+#zen-media-controls-toolbar .zen-media-progress-bar::-moz-range-progress,
+#zen-media-controls-toolbar .zen-media-progress-bar::-moz-range-thumb {
+  background: var(--archon-green) !important;
+  border-radius: 0px !important;
+}
+
+/* Built-in Firefox Sidebar (Bookmarks / History) */
+#sidebar-box,
+#sidebar-header {
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
+}
+
+#sidebar-box {
+  border-inline-end: 1px solid var(--archon-green) !important;
+}
+
+#sidebar-header {
+  border-bottom: 1px solid var(--archon-green) !important;
+}
+
+/* Tooltip */
+tooltip {
   appearance: none !important;
-  background-color: #1c1c24;
-  color: #5494fc;
-  border: 1px solid #24bd5c;
-  display: inline-block;
+  background-color: var(--archon-bg-elevated) !important;
+  color: var(--archon-orange) !important;
+  border: 1px solid var(--archon-green) !important;
+  border-radius: 0px !important;
 }
 
-.menu-iconic-left[checked='true'],
-.checkbox-check[checked='true'] {
-  background-color: #24bd5c;
-  outline: 2px solid #1c1c24;
-  outline-offset: -3px;
+/* ==========================================================================
+   12. Zen Library (zen-library.css: Routing, Media, Downloads, Boosts,
+       Spaces, History)
+   ========================================================================== */
+
+zen-library {
+  --zen-library-radius: 0px !important;
+  --zen-library-pill-bg: var(--archon-bg-elevated) !important;
+  --zen-library-pill-hover-bg: var(--archon-green-hover-bg) !important;
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
+  border-inline-end: 1px solid var(--archon-green) !important;
 }
+
+:root[zen-right-side="true"] zen-library {
+  border-inline-end: none !important;
+  border-inline-start: 1px solid var(--archon-green) !important;
+}
+
+zen-library #zen-library-side {
+  background: var(--archon-bg-elevated) !important;
+  box-shadow: none !important;
+  border-inline-end: 1px solid var(--archon-green) !important;
+}
+
+:root[zen-right-side="true"] zen-library #zen-library-side {
+  border-inline-end: none !important;
+  border-inline-start: 1px solid var(--archon-green) !important;
+}
+
+#zen-library-content {
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green) !important;
+}
+
+#zen-library-footer {
+  border-top: 1px solid var(--archon-green) !important;
+}
+
+/* Library left navigation tabs */
+.zen-library-tab {
+  color: var(--archon-green) !important;
+}
+
+.zen-library-tab::before {
+  border-radius: 0px !important;
+}
+
+.zen-library-tab:hover {
+  color: var(--archon-orange) !important;
+}
+
+.zen-library-tab:hover::before {
+  background: var(--archon-green-hover-bg) !important;
+}
+
+.zen-library-tab[active] {
+  color: var(--archon-orange) !important;
+}
+
+.zen-library-tab[active]::before {
+  background: var(--archon-orange-bg) !important;
+}
+
+.zen-library-tab[active] .zen-library-tab-icon-image {
+  --stroke: var(--archon-orange) !important;
+  --fill: var(--archon-orange-bg) !important;
+}
+
+.zen-library-tab:not([active]):hover .zen-library-tab-icon-image {
+  --stroke: var(--archon-orange) !important;
+}
+
+zen-library[customizing] .zen-library-tab {
+  border-radius: 0px !important;
+  outline: 1px dashed var(--archon-green) !important;
+}
+
+.zen-library-tab-toggle {
+  border-radius: 0px !important;
+  background: var(--archon-bg-elevated) !important;
+  border: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
+.zen-library-tab-toggle:hover {
+  background: var(--archon-green-hover-bg) !important;
+  border-color: var(--archon-orange) !important;
+}
+
+/* Library search bar, filter button, chips & routing form controls */
+.zen-library-search-box,
+.zen-library-filter-button,
+.zen-library-filter-done,
+.zen-library-filter-chip,
+.zen-library-routing-reference,
+.zen-library-routing-select,
+.zen-library-routing-form-buttons button {
+  border-radius: 0px !important;
+  background: var(--archon-bg-elevated) !important;
+  border: 1px solid var(--archon-green) !important;
+  color: var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
+.zen-library-filter-button:hover,
+.zen-library-filter-done:hover,
+.zen-library-filter-chip:hover,
+.zen-library-routing-select:is(:hover, [menu-open]),
+.zen-library-routing-form-buttons button:hover {
+  background: var(--archon-green-hover-bg) !important;
+  border-color: var(--archon-orange) !important;
+  color: var(--archon-orange) !important;
+}
+
+.zen-library-filter-chip[active],
+.zen-library-routing-form-buttons .zen-library-routing-save {
+  background: var(--archon-orange-bg) !important;
+  border-color: var(--archon-orange) !important;
+  color: var(--archon-orange) !important;
+}
+
+.zen-library-search-box input::placeholder,
+.zen-library-routing-reference::placeholder {
+  color: var(--archon-cyan) !important;
+  opacity: 0.85 !important;
+}
+
+.zen-library-routing-reference[invalid] {
+  border-color: var(--archon-red) !important;
+  box-shadow: none !important;
+}
+
+.zen-library-search-results[scrolled] {
+  border-top-color: var(--archon-green) !important;
+}
+
+.zen-library-routing-footer {
+  border-top: 1px solid var(--archon-green) !important;
+}
+
+.zen-library-group h3,
+.zen-library-filter-group h3,
+.zen-library-routing-footer h3 {
+  color: var(--archon-cyan) !important;
+  opacity: 1 !important;
+}
+
+/* Library rows (Downloads, History, Routing, Boosts) */
+.zen-library-row,
+.zen-library-boost-row {
+  border-radius: 0px !important;
+  color: var(--archon-green) !important;
+}
+
+.zen-library-row:hover,
+.zen-library-boost-row:hover {
+  background: var(--archon-green-hover-bg) !important;
+}
+
+.zen-library-row:hover .zen-library-row-title {
+  color: var(--archon-orange) !important;
+}
+
+.zen-library-row-subtitle {
+  color: var(--archon-cyan) !important;
+  opacity: 0.9 !important;
+}
+
+.zen-library-download-url {
+  color: var(--archon-blue) !important;
+}
+
+.zen-library-row-icon,
+zen-library-downloads-section .zen-library-row-icon,
+zen-library-downloads-section .zen-library-row-icon[preview] {
+  border-radius: 0px !important;
+}
+
+.zen-library-row[missing] {
+  opacity: 0.85 !important;
+}
+
+.zen-library-row[missing] .zen-library-row-icon {
+  background: var(--archon-bg-elevated) !important;
+  border: 1px solid var(--archon-green-muted) !important;
+}
+
+#zen-library-panel .zen-library-row-actions .toolbarbutton-1 > .toolbarbutton-icon {
+  border-radius: 0px !important;
+}
+
+/* Library Media & Boosts cards */
+.zen-library-media-item {
+  border-radius: 0px !important;
+  background: var(--archon-bg-elevated) !important;
+  border: 1px solid var(--archon-green) !important;
+}
+
+.zen-library-media-item:hover {
+  background: var(--archon-green-hover-bg) !important;
+  border-color: var(--archon-orange) !important;
+}
+
+.zen-library-media-thumb,
+.zen-library-media-play {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+.zen-library-media-opt-in {
+  border-radius: 0px !important;
+  background: var(--archon-bg-elevated) !important;
+  border: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
+.zen-library-boost-icon::before {
+  border-radius: 0px !important;
+  border: 1px solid var(--archon-green) !important;
+  background: var(--archon-bg-elevated) !important;
+  box-shadow: none !important;
+}
+
+/* Library Spaces view */
+.zen-library-space,
+.zen-library-space > .zen-library-space-background {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+.zen-library-space > .zen-library-space-background {
+  background: var(--archon-bg-elevated) !important;
+  border: 1px solid var(--archon-green) !important;
+}
+
+.zen-library-space-header::before,
+.zen-library-space-icon {
+  border-radius: 0px !important;
+}
+
+.zen-library-space-body {
+  --zen-library-scroll-border: var(--archon-green) !important;
+}
+
