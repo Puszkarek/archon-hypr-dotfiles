@@ -1,35 +1,156 @@
-@import "thunar.css";
+/* ==========================================================================
+   Archon Grid — GTK 4 / libadwaita Theme Override
+   Palette sourced verbatim from vscode-theme/themes/color-theme.json.
+   ========================================================================== */
 
-@define-color accent_color #24BD5C;
-@define-color accent_fg_color #091f11;
-@define-color accent_bg_color #24BD5C;
-@define-color window_bg_color #23262D;
-@define-color window_fg_color #F5F5F6;
-@define-color headerbar_bg_color #1E1E24;
-@define-color headerbar_fg_color #F5F5F6;
-@define-color popover_bg_color #1E1E24;
-@define-color popover_fg_color #F5F5F6;
-@define-color view_bg_color #050505;
-@define-color view_fg_color #F5F5F6;
-@define-color card_bg_color #050505;
-@define-color card_fg_color #F5F5F6;
-@define-color sidebar_bg_color @window_bg_color;
-@define-color sidebar_fg_color @window_fg_color;
-@define-color sidebar_border_color @window_bg_color;
-@define-color sidebar_backdrop_color @window_bg_color;
-@define-color theme_selected_bg_color alpha(@accent_color, 0.15);
-@define-color theme_selected_fg_color @window_fg_color;
+@define-color archon_bg #23232d;
+@define-color archon_surface #1c1c24;
+@define-color archon_green #24bd5c;
+@define-color archon_green_bright #26be5e;
+@define-color archon_green_hover alpha(#24bd5c, 0.204);
+@define-color archon_green_slider alpha(#24bd5c, 0.22);
+@define-color archon_selection_bg alpha(#1b4e2a, 0.84);
+@define-color archon_orange #ffa96b;
+@define-color archon_orange_selection alpha(#ffa96b, 0.204);
+@define-color archon_cyan #36d6c3;
+@define-color archon_blue #5494fc;
+@define-color archon_yellow #f9c859;
+@define-color archon_red #ff6b6b;
 
-/* Standard GTK variables mapped to your custom colors for wider compatibility */
-@define-color theme_bg_color @window_bg_color;
-@define-color theme_fg_color @window_fg_color;
-@define-color theme_base_color @view_bg_color;
-@define-color theme_text_color @view_fg_color;
-@define-color insensitive_bg_color @window_bg_color;
-@define-color insensitive_fg_color alpha(@window_fg_color, 0.5);
-@define-color insensitive_base_color @view_bg_color;
-@define-color borders @headerbar_bg_color;
-@define-color unfocused_borders @headerbar_bg_color;
-@define-color warning_color #f2a900;
-@define-color error_color #cc0000;
-@define-color success_color #24BD5C;
+/* libadwaita & GTK 4 named colors */
+@define-color accent_color @archon_green;
+@define-color accent_bg_color @archon_green;
+@define-color accent_fg_color @archon_bg;
+@define-color destructive_color @archon_red;
+@define-color destructive_bg_color @archon_red;
+@define-color destructive_fg_color @archon_bg;
+@define-color success_color @archon_green_bright;
+@define-color success_bg_color @archon_green;
+@define-color success_fg_color @archon_bg;
+@define-color warning_color @archon_yellow;
+@define-color warning_bg_color @archon_yellow;
+@define-color warning_fg_color @archon_bg;
+@define-color error_color @archon_red;
+@define-color error_bg_color @archon_red;
+@define-color error_fg_color @archon_bg;
+
+@define-color window_bg_color @archon_bg;
+@define-color window_fg_color @archon_green;
+@define-color view_bg_color @archon_bg;
+@define-color view_fg_color @archon_green;
+@define-color headerbar_bg_color @archon_surface;
+@define-color headerbar_fg_color @archon_green;
+@define-color headerbar_border_color @archon_green;
+@define-color headerbar_backdrop_color @archon_surface;
+@define-color card_bg_color @archon_surface;
+@define-color card_fg_color @archon_green;
+@define-color dialog_bg_color @archon_surface;
+@define-color dialog_fg_color @archon_green;
+@define-color popover_bg_color @archon_surface;
+@define-color popover_fg_color @archon_green;
+@define-color sidebar_bg_color @archon_bg;
+@define-color sidebar_fg_color @archon_green;
+@define-color sidebar_backdrop_color @archon_bg;
+@define-color sidebar_border_color @archon_green;
+@define-color secondary_sidebar_bg_color @archon_bg;
+@define-color secondary_sidebar_fg_color @archon_green;
+
+@define-color theme_bg_color @archon_bg;
+@define-color theme_fg_color @archon_green;
+@define-color theme_base_color @archon_surface;
+@define-color theme_text_color @archon_green;
+@define-color theme_selected_bg_color @archon_orange_selection;
+@define-color theme_selected_fg_color @archon_orange;
+@define-color insensitive_bg_color @archon_bg;
+@define-color insensitive_fg_color @archon_cyan;
+@define-color borders @archon_green;
+
+* {
+  border-radius: 0px;
+}
+
+window,
+window.background {
+  background-color: @archon_bg;
+  color: @archon_green;
+}
+
+headerbar,
+menubar {
+  background-color: @archon_surface;
+  color: @archon_green;
+  border-bottom: 1px solid @archon_green;
+  box-shadow: none;
+}
+
+popover > contents,
+dialog,
+window.dialog,
+window.messagedialog {
+  background-color: @archon_surface;
+  color: @archon_green;
+  border: 1px solid @archon_green;
+  box-shadow: none;
+}
+
+button {
+  background-color: @archon_surface;
+  color: @archon_green;
+  border: 1px solid @archon_green;
+  box-shadow: none;
+}
+
+button:hover {
+  background-color: @archon_green_hover;
+  color: @archon_orange;
+  border-color: @archon_orange;
+}
+
+button.suggested-action {
+  background-color: @archon_green;
+  color: @archon_bg;
+  border-color: @archon_green;
+}
+
+button.suggested-action:hover {
+  background-color: @archon_orange;
+  color: @archon_bg;
+  border-color: @archon_orange;
+}
+
+button.destructive-action {
+  background-color: @archon_red;
+  color: @archon_bg;
+  border-color: @archon_red;
+}
+
+entry,
+text {
+  background-color: @archon_surface;
+  color: @archon_green;
+  border: 1px solid @archon_green;
+}
+
+entry:focus-within {
+  border-color: @archon_orange;
+}
+
+tooltip,
+tooltip.background {
+  background-color: @archon_surface;
+  color: @archon_orange;
+  border: 1px solid @archon_green;
+  box-shadow: none;
+}
+
+scrollbar > range > trough > slider {
+  background-color: @archon_green_slider;
+}
+
+scrollbar > range > trough > slider:hover {
+  background-color: @archon_green_hover;
+}
+
+scrollbar > range > trough > slider:active {
+  background-color: @archon_orange_selection;
+}

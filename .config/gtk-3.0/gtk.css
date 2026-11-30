@@ -1,33 +1,474 @@
-@define-color accent_color #24BD5C;
-@define-color accent_fg_color #091f11;
-@define-color accent_bg_color #24BD5C;
-@define-color window_bg_color #23262D;
-@define-color window_fg_color #F5F5F6;
-@define-color headerbar_bg_color #1E1E24;
-@define-color headerbar_fg_color #F5F5F6;
-@define-color popover_bg_color #1E1E24;
-@define-color popover_fg_color #F5F5F6;
-@define-color view_bg_color #050505;
-@define-color view_fg_color #F5F5F6;
-@define-color card_bg_color #050505;
-@define-color card_fg_color #F5F5F6;
-@define-color sidebar_bg_color @window_bg_color;
-@define-color sidebar_fg_color @window_fg_color;
-@define-color sidebar_border_color @window_bg_color;
-@define-color sidebar_backdrop_color @window_bg_color;
-@define-color theme_selected_bg_color alpha(@accent_color, 0.15);
-@define-color theme_selected_fg_color @window_fg_color;
+/* ==========================================================================
+   Archon Grid — GTK 3 Theme Override
+   Palette sourced verbatim from vscode-theme/themes/color-theme.json.
+   ========================================================================== */
 
-/* Standard GTK variables mapped to your custom colors for wider compatibility */
-@define-color theme_bg_color @window_bg_color;
-@define-color theme_fg_color @window_fg_color;
-@define-color theme_base_color @view_bg_color;
-@define-color theme_text_color @view_fg_color;
-@define-color insensitive_bg_color @window_bg_color;
-@define-color insensitive_fg_color alpha(@window_fg_color, 0.5);
-@define-color insensitive_base_color @view_bg_color;
-@define-color borders @headerbar_bg_color;
-@define-color unfocused_borders @headerbar_bg_color;
-@define-color warning_color #f2a900;
-@define-color error_color #cc0000;
-@define-color success_color #24BD5C;
+@define-color archon_bg #23232d;
+@define-color archon_surface #1c1c24;
+@define-color archon_focus_bg #21212b;
+@define-color archon_green #24bd5c;
+@define-color archon_green_bright #26be5e;
+@define-color archon_green_hover alpha(#24bd5c, 0.204);
+@define-color archon_green_slider alpha(#24bd5c, 0.22);
+@define-color archon_green_muted alpha(#24bd5c, 0.46);
+@define-color archon_selection_bg alpha(#1b4e2a, 0.84);
+@define-color archon_checkbox_bg alpha(#1b4e2a, 0.49);
+@define-color archon_orange #ffa96b;
+@define-color archon_orange_selection alpha(#ffa96b, 0.204);
+@define-color archon_cyan #36d6c3;
+@define-color archon_blue #5494fc;
+@define-color archon_yellow #f9c859;
+@define-color archon_red #ff6b6b;
+@define-color archon_red_tint alpha(#893034, 0.486);
+
+/* Standard GTK named colors */
+@define-color accent_color @archon_green;
+@define-color accent_bg_color @archon_green;
+@define-color accent_fg_color @archon_bg;
+@define-color window_bg_color @archon_bg;
+@define-color window_fg_color @archon_green;
+@define-color view_bg_color @archon_bg;
+@define-color view_fg_color @archon_green;
+@define-color headerbar_bg_color @archon_surface;
+@define-color headerbar_fg_color @archon_green;
+@define-color headerbar_border_color @archon_green;
+@define-color card_bg_color @archon_surface;
+@define-color card_fg_color @archon_green;
+@define-color dialog_bg_color @archon_surface;
+@define-color dialog_fg_color @archon_green;
+@define-color popover_bg_color @archon_surface;
+@define-color popover_fg_color @archon_green;
+@define-color sidebar_bg_color @archon_bg;
+@define-color sidebar_fg_color @archon_green;
+@define-color sidebar_backdrop_color @archon_bg;
+@define-color sidebar_border_color @archon_green;
+
+@define-color theme_bg_color @archon_bg;
+@define-color theme_fg_color @archon_green;
+@define-color theme_base_color @archon_surface;
+@define-color theme_text_color @archon_green;
+@define-color theme_selected_bg_color @archon_orange_selection;
+@define-color theme_selected_fg_color @archon_orange;
+@define-color theme_unfocused_bg_color @archon_bg;
+@define-color theme_unfocused_fg_color @archon_green;
+@define-color theme_unfocused_base_color @archon_surface;
+@define-color theme_unfocused_text_color @archon_green;
+@define-color theme_unfocused_selected_bg_color @archon_orange_selection;
+@define-color theme_unfocused_selected_fg_color @archon_orange;
+@define-color insensitive_bg_color @archon_bg;
+@define-color insensitive_fg_color @archon_cyan;
+@define-color insensitive_base_color @archon_surface;
+@define-color borders @archon_green;
+@define-color unfocused_borders @archon_green;
+@define-color warning_color @archon_yellow;
+@define-color error_color @archon_red;
+@define-color success_color @archon_green_bright;
+
+/* Square corners everywhere */
+* {
+  border-radius: 0px;
+  -gtk-icon-shadow: none;
+  text-shadow: none;
+}
+
+/* Base windows & dialogs */
+window,
+window.background,
+window.background:backdrop,
+dialog,
+dialog.background,
+messagedialog,
+messagedialog.background {
+  background-color: @archon_bg;
+  background-image: none;
+  color: @archon_green;
+}
+
+dialog.background,
+messagedialog.background {
+  background-color: @archon_surface;
+  border: 1px solid @archon_green;
+}
+
+messagedialog .titlebar,
+dialog .titlebar {
+  background-color: @archon_surface;
+  background-image: none;
+  color: @archon_green;
+  border-bottom: 1px solid @archon_green;
+  box-shadow: none;
+}
+
+messagedialog .dialog-action-area,
+dialog .dialog-action-area {
+  background-color: @archon_surface;
+  border-top: 1px solid @archon_green;
+}
+
+messagedialog .dialog-action-area button,
+dialog .dialog-action-area button {
+  background-color: @archon_bg;
+  background-image: none;
+  color: @archon_green;
+  border: 1px solid @archon_green;
+  box-shadow: none;
+}
+
+messagedialog .dialog-action-area button:hover,
+dialog .dialog-action-area button:hover {
+  background-color: @archon_green_hover;
+  color: @archon_orange;
+  border-color: @archon_orange;
+}
+
+/* Headerbars, titlebars, toolbars */
+headerbar,
+.titlebar,
+toolbar,
+.primary-toolbar {
+  background-color: @archon_surface;
+  background-image: none;
+  color: @archon_green;
+  border-color: @archon_green;
+  box-shadow: none;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop {
+  background-color: @archon_surface;
+  color: @archon_green;
+  border-color: @archon_green;
+}
+
+/* Menubar (Slack, Electron & GTK3 apps) */
+menubar,
+.menubar {
+  background-color: @archon_surface;
+  background-image: none;
+  color: @archon_green;
+  border-bottom: 1px solid @archon_green;
+  box-shadow: none;
+}
+
+menubar:backdrop,
+.menubar:backdrop {
+  background-color: @archon_surface;
+  color: @archon_green;
+}
+
+menubar > menuitem,
+.menubar > menuitem {
+  background-color: transparent;
+  color: @archon_green;
+  padding: 4px 8px;
+}
+
+menubar > menuitem:hover,
+.menubar > menuitem:hover,
+menubar > menuitem:selected,
+.menubar > menuitem:selected {
+  background-color: @archon_selection_bg;
+  color: @archon_orange;
+  box-shadow: none;
+}
+
+/* Dropdown menus, context menus & popovers */
+menu,
+.menu,
+.context-menu,
+popover,
+popover.background {
+  background-color: @archon_surface;
+  background-image: none;
+  color: @archon_green;
+  border: 1px solid @archon_green;
+  box-shadow: none;
+}
+
+menu menuitem,
+.menu menuitem,
+.context-menu menuitem {
+  background-color: transparent;
+  color: @archon_green;
+  padding: 5px 10px;
+}
+
+menu menuitem:hover,
+.menu menuitem:hover,
+.context-menu menuitem:hover,
+popover modelbutton:hover {
+  background-color: @archon_selection_bg;
+  color: @archon_orange;
+}
+
+menu menuitem:disabled,
+.menu menuitem:disabled,
+popover modelbutton:disabled {
+  color: @archon_cyan;
+}
+
+menu separator,
+.menu separator,
+popover separator,
+separator {
+  background-color: @archon_green;
+  color: @archon_green;
+  min-height: 1px;
+  min-width: 1px;
+}
+
+/* Buttons */
+button {
+  background-color: @archon_surface;
+  background-image: none;
+  color: @archon_green;
+  border: 1px solid @archon_green;
+  box-shadow: none;
+}
+
+button:hover {
+  background-color: @archon_green_hover;
+  color: @archon_orange;
+  border-color: @archon_orange;
+}
+
+button:active,
+button:checked {
+  background-color: @archon_orange_selection;
+  color: @archon_orange;
+  border-color: @archon_orange;
+}
+
+button:disabled {
+  background-color: @archon_bg;
+  color: @archon_cyan;
+  border-color: @archon_green_muted;
+}
+
+button.flat {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+button.flat:hover {
+  background-color: @archon_green_hover;
+  color: @archon_orange;
+  border-color: @archon_green;
+}
+
+button.suggested-action {
+  background-color: @archon_green;
+  color: @archon_bg;
+  border-color: @archon_green;
+}
+
+button.suggested-action:hover {
+  background-color: @archon_orange;
+  color: @archon_bg;
+  border-color: @archon_orange;
+}
+
+button.destructive-action {
+  background-color: @archon_red;
+  color: @archon_bg;
+  border-color: @archon_red;
+}
+
+button.destructive-action:hover {
+  background-color: @archon_red_tint;
+  color: @archon_red;
+  border-color: @archon_red;
+}
+
+/* Inputs, entries & text views */
+entry,
+spinbutton,
+combobox button.combo {
+  background-color: @archon_surface;
+  background-image: none;
+  color: @archon_green;
+  border: 1px solid @archon_green;
+  box-shadow: none;
+  caret-color: @archon_green_bright;
+}
+
+entry:focus,
+spinbutton:focus {
+  border-color: @archon_orange;
+  box-shadow: none;
+}
+
+entry selection,
+textview text selection,
+label selection {
+  background-color: @archon_selection_bg;
+  color: @archon_green;
+}
+
+textview,
+textview text,
+.view,
+iconview {
+  background-color: @archon_bg;
+  color: @archon_green;
+}
+
+/* Lists, sidebars & treeviews */
+list,
+placessidebar,
+placessidebar list,
+.sidebar,
+treeview.view {
+  background-color: @archon_bg;
+  color: @archon_green;
+  border-color: @archon_green;
+}
+
+list row:hover,
+treeview.view:hover {
+  background-color: @archon_green_hover;
+  color: @archon_orange;
+}
+
+list row:selected,
+treeview.view:selected,
+.view:selected {
+  background-color: @archon_orange_selection;
+  color: @archon_orange;
+}
+
+treeview.view header button {
+  background-color: @archon_surface;
+  background-image: none;
+  color: @archon_cyan;
+  border-color: @archon_green;
+  box-shadow: none;
+}
+
+/* Tabs / notebooks */
+notebook > header {
+  background-color: @archon_surface;
+  border-color: @archon_green;
+}
+
+notebook > header tab {
+  background-color: transparent;
+  color: @archon_cyan;
+  border-color: transparent;
+}
+
+notebook > header tab:hover {
+  background-color: @archon_green_hover;
+  color: @archon_orange;
+}
+
+notebook > header tab:checked {
+  background-color: @archon_orange_selection;
+  color: @archon_orange;
+  box-shadow: none;
+}
+
+/* Checkboxes, radios & switches */
+check,
+radio {
+  background-color: @archon_checkbox_bg;
+  background-image: none;
+  border: 1px solid @archon_green;
+  color: @archon_bg;
+  box-shadow: none;
+}
+
+check:checked,
+radio:checked {
+  background-color: @archon_green;
+  border-color: @archon_green;
+  color: @archon_bg;
+}
+
+switch {
+  background-color: @archon_surface;
+  border: 1px solid @archon_green;
+  color: @archon_green;
+}
+
+switch:checked {
+  background-color: @archon_green;
+  border-color: @archon_green;
+  color: @archon_bg;
+}
+
+switch slider {
+  background-color: @archon_bg;
+  background-image: none;
+  border: 1px solid @archon_green;
+  box-shadow: none;
+}
+
+/* Scrollbars */
+scrollbar,
+scrollbar trough {
+  background-color: @archon_bg;
+  border: none;
+}
+
+scrollbar slider {
+  background-color: @archon_green_slider;
+  border: none;
+}
+
+scrollbar slider:hover {
+  background-color: @archon_green_hover;
+}
+
+scrollbar slider:active {
+  background-color: @archon_orange_selection;
+}
+
+/* Progressbars & scales */
+progressbar trough,
+scale trough {
+  background-color: @archon_surface;
+  border: 1px solid @archon_green;
+}
+
+progressbar progress,
+scale highlight {
+  background-color: @archon_green;
+}
+
+scale slider {
+  background-color: @archon_green;
+  background-image: none;
+  border: 1px solid @archon_bg;
+  box-shadow: none;
+}
+
+/* Tooltips (system-wide GTK3 tooltips, including Zen/Electron native tooltips) */
+tooltip,
+tooltip.background {
+  background-color: @archon_surface;
+  background-image: none;
+  color: @archon_orange;
+  border: 1px solid @archon_green;
+  box-shadow: none;
+}
+
+tooltip label {
+  color: @archon_orange;
+}
+
+/* Links & paned splitters */
+*:link {
+  color: @archon_blue;
+}
+
+*:link:hover {
+  color: @archon_orange;
+}
+
+paned > separator {
+  background-color: @archon_green;
+  background-image: none;
+  min-width: 1px;
+  min-height: 1px;
+}
