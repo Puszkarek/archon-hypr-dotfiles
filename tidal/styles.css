@@ -1,105 +1,1451 @@
-*,
-*::placeholder {
-  font-family: 'Space Grotesk';
-  box-sizing: border-box !important;
-  border-radius: 0 !important;
-  color: #24bd5c !important;
-  border-color: #24bd5c !important;
-  outline-color: #24bd5c !important;
-  background-color: #23232d !important;
-  box-shadow: none !important;
-  box-shadow: none !important;
-  background-image: none !important;
+/* ==========================================================================
+   Archon Grid — Tidal Hi-Fi Theme
+   Palette sourced verbatim from vscode-theme/themes/color-theme.json.
+   Install into ~/.config/tidal-hifi/themes/archon-grid.css via ./apply-theme.sh
+   ========================================================================== */
+
+:root,
+html {
+  color-scheme: dark;
+
+  /* Exact Archon Grid palette (verbatim from vscode-theme/themes/color-theme.json) */
+  --archon-bg: #23232d;
+  --archon-surface: #1c1c24;
+  --archon-focus-bg: #21212b;
+  --archon-green: #24bd5c;
+  --archon-green-bright: #26be5e;
+  --archon-green-hover: #24bd5c34;
+  --archon-green-slider: #24bd5c38;
+  --archon-green-muted: #24bd5c75;
+  --archon-selection-bg: #1b4e2ad6;
+  --archon-checkbox-bg: #1b4e2a7d;
+  --archon-orange: #ffa96b;
+  --archon-orange-selection: #ffa96b34;
+  --archon-cyan: #36d6c3;
+  --archon-blue: #5494fc;
+  --archon-yellow: #f9c859;
+  --archon-red: #ff6b6b;
+  --archon-purple: #9d72ff;
+  --archon-sage: #b5ccba;
+  --archon-modal-overlay: #00000050;
+
+  /* Tidal Hi-Fi built-in theme variables */
+  --sidebar-background: var(--archon-surface);
+  --sidebar-hover-background: var(--archon-green-hover);
+  --sidebar-menu-top-text: var(--archon-cyan);
+  --sidebar-menu-playlist-text: var(--archon-cyan);
+  --search-background: var(--archon-surface);
+  --main-background: var(--archon-bg);
+  --main-navigation-control-background: var(--archon-surface);
+  --main-feed-button-background: var(--archon-surface);
+  --player-control-background: var(--archon-surface);
+  --player-control-active-button: var(--archon-orange);
+  --player-progress-bar: var(--archon-orange);
+  --indicator-hifi-background: var(--archon-yellow);
+  --indicator-hifi-span: var(--archon-surface);
+  --player-control-favorite: var(--archon-red);
+  --search-dialog-background: var(--archon-surface);
+  --right-queue-background: var(--archon-surface);
+
+  /* Tidal Market / divider tokens */
+  --market-divider-fill-color: var(--archon-green-muted);
+  --market-header-divider-color: var(--archon-green);
+  --market-core-divider-10-color: var(--archon-green-muted);
+  --market-core-divider-20-color: var(--archon-green);
+  --market-row-normal-state-separator-color: var(--archon-green-muted);
+  --market-row-hover-state-separator-color: var(--archon-green);
+  --market-row-hover-state-bg-color: var(--archon-green-hover);
+  --market-row-normal-state-bg-color: transparent;
+  --market-button-focus-ring-color: var(--archon-orange);
+  --market-core-focus-ring-color: var(--archon-orange);
+
+  /* Tidal Wave design-system tokens */
+  --wave-color-solid-base-fill: var(--archon-bg);
+  --wave-color-solid-base-bright: var(--archon-surface);
+  --wave-color-solid-base-brighter: var(--archon-focus-bg);
+  --wave-color-solid-base-brightest: var(--archon-green-hover);
+  --wave-color-solid-contrast-fill: var(--archon-green);
+  --wave-color-solid-contrast-dark: var(--archon-green);
+  --wave-color-solid-contrast-darker: var(--archon-cyan);
+  --wave-color-solid-contrast-darkest: var(--archon-sage);
+  --wave-color-solid-accent-fill: var(--archon-orange);
+  --wave-color-solid-rainbow-yellow-fill: var(--archon-yellow);
+  --wave-color-opacity-base-bright-low: var(--archon-surface);
+  --wave-color-opacity-contrast-fill-ultra-low: var(--archon-green-hover);
+  --wave-color-opacity-contrast-fill-low: var(--archon-green-hover);
+  --wave-color-opacity-contrast-fill-medium: var(--archon-green-muted);
+  --wave-color-opacity-contrast-fill-high: var(--archon-green);
+  --wave-border-radius-xs: 0px;
+  --wave-border-radius-sm: 0px;
+  --wave-border-radius-md: 0px;
+  --wave-border-radius-lg: 0px;
+  --wave-border-radius-full: 0px;
 }
 
-a,
-button {
-  padding: 2px;
+/* ==========================================================================
+   Base Document, Typography, Links & Selection
+   ========================================================================== */
+
+html,
+body {
+  background-color: var(--archon-bg);
+  color: var(--archon-green);
+  font-family: "Space Grotesk", "Space Mono", sans-serif;
 }
 
-i {
-  --wave-color-solid-contrast-fill: #24bd5c !important;
-}
-
-*:hover {
-  box-shadow: none !important;
-  color: #ffa96b !important;
-  border-color: #ffa96b !important;
-  outline-color: #ffa96b !important;
-  background-image: inherit !important;
-  background-color: #23232d !important;
-}
-
-[data-test='sidebar'] {
-  border-right: 1px solid #24bd5c;
-}
-
-[data-test='explicit-badge'] {
-  margin-right: 3px;
-  margin-left: 3px;
-}
-[data-test='explicit-badge'] {
-  position: relative;
-  box-sizing: border-box;
-}
-[data-test='explicit-badge']::before {
-  content: 'E';
-  position: absolute;
-  top: 0;
-  left: 0;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-
-  width: 16px;
-  height: 16px;
-
-  background: #23232d;
-  outline: 1px solid #24bd5c;
-  color: #24bd5c;
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
   border-radius: 0;
-  font-size: 10px;
-  font-weight: 600;
+  box-shadow: none;
 }
 
-::-webkit-input-placeholder,
-::-moz-placeholder,
-:-ms-input-placeholder,
-::placeholder,
-::-ms-input-placeholder,
-:-moz-placeholder {
-  /* Mozilla Firefox 4 to 18 */
-  color: #b5ccba;
+a {
+  color: var(--archon-blue);
+  transition: color 0.12s ease;
+}
+
+a:hover {
+  color: var(--archon-orange);
+}
+
+::selection {
+  background-color: var(--archon-selection-bg);
+  color: var(--archon-orange);
+}
+
+*:focus-visible {
+  outline: 1px solid var(--archon-orange);
+  outline-offset: -1px;
+}
+
+/* ==========================================================================
+   Tidal Hi-Fi Custom Titlebar
+   ========================================================================== */
+
+#tidal-hifi-titlebar {
+  background: var(--archon-surface) !important;
+  color: var(--archon-green) !important;
+  border-bottom: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   Left Sidebar Navigation
+   ========================================================================== */
+
+#sidebar,
+[data-test="sidebar"],
+[class*="_sidebarWrapper_"],
+[class*="sidebarWrapper"] {
+  background-color: var(--archon-surface);
+  border-right: 1px solid var(--archon-green);
+  box-shadow: none;
+}
+
+#sidebar [class*="_header_"],
+#sidebar [class*="header_"],
+#sidebar [class*="_sectionHeader_"],
+[class*="logoWrapper"] {
+  background-color: var(--archon-surface) !important;
+}
+
+[class*="logoButton"],
+[data-test="sidebar-logo"],
+[class*="_logo_"][href="/"],
+[class*="logo_"][class*="logoVisible"] {
+  color: var(--archon-green);
+}
+
+[class*="logoButton"]:hover,
+[data-test="sidebar-logo"]:hover {
+  color: var(--archon-orange);
+}
+
+[class*="versionBadge"] {
+  color: var(--archon-sage);
+  font-family: "Space Mono", monospace;
+}
+
+[class*="_navigationItem_"],
+[class*="_contentItem_"] {
+  color: var(--archon-cyan);
+  border-radius: 0;
+  border: 1px solid transparent;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+[class*="_navigationItem_"]:hover,
+[class*="_contentItem_"]:hover {
+  background-color: var(--archon-green-hover);
+  color: var(--archon-orange);
+  border-color: var(--archon-green);
+}
+
+[class*="_navigationItem_"][data-status="active"],
+[class*="_navigationItem_"][aria-current="page"],
+[class*="_contentItem_"][data-status="active"],
+[class*="_contentItem_"][aria-current="page"] {
+  background-color: var(--archon-orange-selection);
+  color: var(--archon-orange);
+  border-color: var(--archon-orange);
+}
+
+[class*="_collectionWrapper_"],
+[class*="_fixedNavigation_"] {
+  border-color: var(--archon-green);
+}
+
+[class*="_actionButton_"],
+[class*="collapseButton"],
+[data-test="sidebar-collapse"],
+[data-test="sidebar-expand"],
+[data-test="create-folder-or-playlist"] {
+  color: var(--archon-cyan);
+  border-radius: 0;
+  border: 1px solid transparent;
+}
+
+[class*="_actionButton_"]:hover,
+[class*="collapseButton"]:hover,
+[data-test="sidebar-collapse"]:hover,
+[data-test="sidebar-expand"]:hover,
+[data-test="create-folder-or-playlist"]:hover {
+  color: var(--archon-orange);
+  background-color: var(--archon-green-hover);
+  border-color: var(--archon-green);
+}
+
+[data-test="shortcut-list"] [class*="shortcutItem"] {
+  color: var(--archon-green);
+  border-radius: 0;
+}
+
+[data-test="shortcut-list"] [class*="shortcutItem"]:hover {
+  background-color: var(--archon-green-hover);
+  color: var(--archon-orange);
+}
+
+[data-test="shortcut-list"] [class*="textWrapper"] {
+  color: inherit;
+}
+
+[class*="submenu_"] {
+  background-color: var(--archon-surface);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[class*="submenuItem"] {
+  color: var(--archon-cyan);
+  border-radius: 0;
+}
+
+[class*="submenuItem"]:hover {
+  background-color: var(--archon-green-hover);
+  color: var(--archon-orange);
+}
+
+/* ==========================================================================
+   Top Header Bar, Navigation Arrows & Search
+   ========================================================================== */
+
+#mainHeader,
+[data-test="header"] {
+  background-color: var(--archon-surface);
+  border-bottom: 1px solid var(--archon-green);
+  box-shadow: none;
+}
+
+[class*="_header_"]::before {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: transparent !important;
+}
+
+[data-test="navigation-arrows"] button {
+  color: var(--archon-green);
+  background-color: var(--archon-bg);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+}
+
+[data-test="navigation-arrows"] button:hover:not(:disabled) {
+  background-color: var(--archon-green-hover);
+  color: var(--archon-orange);
+  border-color: var(--archon-orange);
+}
+
+[data-test="navigation-arrows"] button:disabled {
+  color: var(--archon-cyan);
+  border-color: var(--archon-green-muted);
+  opacity: 0.65;
+}
+
+[class*="_buttonContainer_"] button,
+[data-test="header-profile-menu-button"],
+[class*="profileMenuButton"] {
+  color: var(--archon-green);
+  border-radius: 0;
+}
+
+[class*="_buttonContainer_"] button:hover,
+[data-test="header-profile-menu-button"]:hover,
+[class*="profileMenuButton"]:hover {
+  color: var(--archon-orange);
+  background-color: var(--archon-green-hover);
+}
+
+[class*="profilePicture"] {
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+}
+
+[class*="_searchField_"][class*="_searchField_"],
+input[class*="_searchField_"],
+[class*="searchField"] {
+  background-color: var(--archon-bg);
+  color: var(--archon-green);
+  caret-color: var(--archon-green-bright);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[class*="_searchField_"][class*="_searchField_"]::placeholder,
+input[class*="_searchField_"]::placeholder,
+[class*="searchField"]::placeholder {
+  color: var(--archon-cyan);
   opacity: 1;
 }
 
-#nowPlaying {
-  background-image: none;
-  background: var(--wave-color-solid-base-fill) !important;
+[class*="_searchField_"][class*="_searchField_"]:focus,
+input[class*="_searchField_"]:focus,
+[class*="searchField"]:focus,
+[class*="searchField"]:focus-within {
+  background-color: var(--archon-focus-bg);
+  border-color: var(--archon-orange);
+  color: var(--archon-green);
 }
 
-._progressBarWrapper_f1fad6d {
-  color: #24bd5c !important;
-  background-color: #b5ccba !important;
+[class*="_searchFieldWithPopover_"] [class*="_container_"],
+[class*="searchFieldWithPopover"] [class*="container"] {
+  background-color: var(--archon-bg);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.enable-scrollbar-styles ::-webkit-scrollbar-thumb {
-  background: #24bd5c;
-  outline: 1px solid #23232d;
-  border-radius: 0px;
+[class*="_searchFieldWithPopover_"] [class*="_container_"]:focus-within,
+[class*="searchFieldWithPopover"] [class*="container"]:focus-within {
+  background-color: var(--archon-focus-bg);
+  border-color: var(--archon-orange);
 }
 
-.enable-scrollbar-styles ::-webkit-scrollbar-corner,
-.enable-scrollbar-styles ::-webkit-scrollbar-track {
-  background: #23232d;
+[class*="_searchFieldFilter_"] {
+  background-color: var(--archon-surface);
+  color: var(--archon-green);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
 }
 
-#footerPlayer {
-  border-top: 1px solid #24bd5c;
+[data-test="search-popover-container"] {
+  background-color: var(--archon-surface);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+  box-shadow: none;
 }
 
-img {
-  border: 1px solid #24bd5c !important;
+/* ==========================================================================
+   Main Content Canvas, Feed, Cards & Spotlight Banner
+   ========================================================================== */
+
+#main,
+.mainContent,
+[class*="_mainContainer_"],
+[class*="_containerRow_"],
+[class*="_containerRow_"]:hover,
+[class*="_headerContainer_"],
+[class*="headerContainer"],
+[class*="_dataContainer_"],
+[class*="_detailContainer_"],
+[class*="detailContainer"],
+[class*="pageHeader"],
+[class*="feed_"],
+[class*="feed_"][data-test="home-page-feed"],
+[class*="_feedModule_"],
+[class*="_feedModule_"]:hover,
+[class*="_container_"][class*="_header_"],
+#main [class*="_sectionHeader_"] {
+  background-color: var(--archon-bg) !important;
+  color: var(--archon-green);
+}
+
+#main [class*="_header_"] {
+  background-color: transparent;
+}
+
+[class*="_actionContainer_"] button {
+  border-radius: 0;
+}
+
+[class*="_actionContainer_"] button:hover {
+  background-color: var(--archon-green-hover);
+  color: var(--archon-orange);
+}
+
+[data-test="spotlight-banner"] [class*="slide_"] {
+  background-color: var(--archon-surface);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-test="spotlight-banner"] [class*="leftSection"],
+[data-test="spotlight-banner"] [class*="brandingTitle"] {
+  color: var(--archon-green);
+}
+
+[class*="_cardContainer_"],
+[class*="cardContainer"],
+[class*="card_"] {
+  background-color: var(--archon-bg);
+  border: 1px solid transparent;
+  border-radius: 0;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+[class*="_cardContainer_"]:hover,
+[class*="cardContainer"]:hover,
+[class*="card_"]:hover {
+  background-color: var(--archon-surface);
+  border-color: var(--archon-green);
+}
+
+[class*="_feedItem_"],
+[class*="_feedCard_"] {
+  background-color: var(--archon-surface);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[class*="_feedTitle_"],
+[class*="_header_"] [class*="_marketText_"],
+[class*="_textContainer_"],
+[class*="textContent"],
+[class*="headerTitleContainer"],
+[class*="headerText"] {
+  color: var(--archon-green);
+}
+
+[class*="marketText"] {
+  color: inherit;
+}
+
+[class*="_subtitle_"],
+[class*="subtitle"],
+[class*="_headerColumn_"],
+[class*="_overline_"],
+[class*="_filter_"],
+[class*="description"],
+[class*="album"] {
+  color: var(--archon-cyan);
+}
+
+[data-test="view-all-link"],
+[class*="viewAllButton"] {
+  color: var(--archon-blue);
+  border-radius: 0;
+}
+
+[data-test="view-all-link"]:hover,
+[class*="viewAllButton"]:hover {
+  color: var(--archon-orange);
+}
+
+/* Artwork borders & square framing (without overriding image backgrounds) */
+[class*="artworkContainer"],
+[data-test="player-details-toggle-now-playing"],
+[class*="cardContainer"] img,
+[class*="card_"] img,
+[class*="_cardContainer_"] img,
+[data-test="tracklist-row"] img,
+[class*="trackRow_"] img,
+[data-test="playqueue-item"] img {
+  border: 1px solid var(--archon-green);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Card hover play button overlay */
+[class*="overlay"] [class*="css-75d7zy"],
+[class*="playButtonContainer"] [class*="playButtonInner"] {
+  background-color: var(--archon-green);
+  color: var(--archon-surface);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[class*="overlay"] [class*="css-75d7zy"]:hover,
+[class*="playButtonContainer"] [class*="playButtonInner"]:hover {
+  background-color: var(--archon-orange);
+  color: var(--archon-surface);
+  border-color: var(--archon-orange);
+}
+
+/* ==========================================================================
+   Tracklists, Badges & Row Actions
+   ========================================================================== */
+
+[class*="_trackListWrapper_"],
+[class*="trackListWrapper"],
+[class*="_tracklistHeaderContainer_"] {
+  background-color: var(--archon-bg);
+}
+
+[class*="_tracklistHeaderContainer_"] {
+  border-bottom: 1px solid var(--archon-green);
+}
+
+[class*="sortButton"] {
+  color: var(--archon-cyan);
+  border-radius: 0;
+}
+
+[class*="sortButton"]:hover {
+  color: var(--archon-orange);
+}
+
+[data-test="tracklist-row"],
+[class*="_trackRow_"],
+[class*="trackRow_"] {
+  color: var(--archon-green);
+  border-bottom: 1px solid var(--archon-green-muted);
+  border-radius: 0;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+[data-test="tracklist-row"]:hover,
+[class*="_trackRow_"]:hover,
+[class*="trackRow_"]:hover {
+  background-color: var(--archon-green-hover);
+  color: var(--archon-orange);
+}
+
+[data-test="tracklist-row"][data-status="playing"],
+[data-test="tracklist-row"][data-test-is-playing="true"],
+[class*="_trackRow_"][data-status="playing"],
+[class*="_trackRow_"][data-test-is-playing="true"],
+[class*="trackRow_"][data-status="playing"],
+[class*="trackRow_"][data-test-is-playing="true"] {
+  background-color: var(--archon-orange-selection);
+  color: var(--archon-orange);
+}
+
+[class*="_mediaPlayerControls_"] button {
+  color: var(--archon-cyan);
+  border-radius: 0;
+}
+
+[class*="_mediaPlayerControls_"] button:hover {
+  color: var(--archon-orange);
+  background-color: var(--archon-green-hover);
+}
+
+[class*="_mediaPlayerControls_"] button[data-status="playing"] {
+  color: var(--archon-orange);
+}
+
+[class*="_favoriteButton_"],
+[class*="favoriteButton"] {
+  color: var(--archon-cyan);
+  border-radius: 0;
+}
+
+[class*="_favoriteButton_"]:hover,
+[class*="favoriteButton"]:hover,
+[class*="_favoriteButton_"][data-favorite="true"],
+[class*="favoriteButton"][aria-checked="true"],
+[data-test="footer-favorite-button"][aria-checked="true"] svg,
+[data-test="now-playing-favorite-button"][aria-checked="true"] svg {
+  color: var(--archon-red);
+}
+
+[data-test="explicit-badge"],
+[class*="explicitBadge"],
+[data-test="quality-badge-LOSSLESS"],
+[data-test^="quality-badge"],
+[class*="qualityBadgeContainer"] {
+  color: var(--archon-yellow);
+  border-color: var(--archon-yellow);
+  border-radius: 0;
+  font-family: "Space Mono", monospace;
+}
+
+/* ==========================================================================
+   Footer Player & Scrubber Bar
+   ========================================================================== */
+
+#footerPlayer,
+[id^="footerPlayer"],
+[data-test="footer-player"],
+[class*="_footerPlayerWrapper_"],
+#footerPlayer [class*="background_"],
+[class*="playerContent"] {
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-green);
+  box-shadow: none;
+}
+
+#footerPlayer,
+[data-test="footer-player"] {
+  border-top: 1px solid var(--archon-green);
+}
+
+[class*="_controlWrapper_"] {
+  background-color: var(--archon-surface);
+  border-radius: 0;
+}
+
+#footerPlayer [class*="_leftColumn_"],
+[data-test="track-info"],
+[class*="trackInfo"],
+[class*="trackContent"],
+[class*="titleArtistStack"] {
+  color: var(--archon-green);
+}
+
+#footerPlayer [class*="_leftColumn_"] a,
+[data-test="footer-track-title"] a,
+[class*="titleContainer"] a {
+  color: var(--archon-green);
+}
+
+#footerPlayer [class*="_leftColumn_"] a:hover,
+[data-test="footer-track-title"] a:hover,
+[class*="titleContainer"] a:hover {
+  color: var(--archon-orange);
+}
+
+#footerPlayer [class*="_descriptionText_"] a,
+[class*="artist_"] [class*="item_"],
+[class*="artist_"] [class*="link_"] {
+  color: var(--archon-cyan);
+}
+
+#footerPlayer [class*="_descriptionText_"] a:hover,
+[class*="artist_"] [class*="item_"]:hover,
+[class*="artist_"] [class*="link_"]:hover {
+  color: var(--archon-orange);
+}
+
+[class*="playingFromText"] a {
+  color: var(--archon-blue);
+}
+
+[class*="playingFromText"] a:hover {
+  color: var(--archon-orange);
+}
+
+#footerPlayer [class*="actions_"] button,
+[class*="blockButton"],
+[class*="contextMenuButton"],
+[class*="_mediaControlButtons_"] button,
+#playbackControlBar button,
+[data-test="play-controls"] button,
+[class*="skipButton"],
+[class*="rightSection"],
+[class*="utilityContainer"],
+[class*="utilityButtons"] button,
+[data-test="volume"],
+[class*="_volume_"],
+[data-test="mp-toggle-now-playing"],
+[class*="_toggleButton_"],
+[class*="_nowPlayingButton_"] {
+  color: var(--archon-green);
+  border-radius: 0;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+#footerPlayer [class*="actions_"] button:hover,
+[class*="blockButton"]:hover,
+[class*="contextMenuButton"]:hover,
+[class*="_mediaControlButtons_"] button:hover,
+#playbackControlBar button:hover,
+[data-test="play-controls"] button:hover,
+[class*="skipButton"]:hover,
+[class*="utilityButtons"] button:hover,
+[data-test="volume"]:hover,
+[class*="_volume_"]:hover,
+[data-test="mp-toggle-now-playing"]:hover,
+[class*="_toggleButton_"]:hover,
+[class*="_nowPlayingButton_"]:hover {
+  color: var(--archon-orange);
+  background-color: var(--archon-green-hover);
+}
+
+[class*="centerSection"],
+[class*="sliderContainer"] {
+  background-color: transparent;
+}
+
+[class*="_playbackButton_"] button,
+[class*="playbackButton"],
+[data-test="play-controls"] [class*="playButtonInner"] {
+  color: var(--archon-green);
+  background-color: var(--archon-bg);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+}
+
+[class*="_playbackButton_"] button:hover,
+[class*="playbackButton"]:hover,
+[data-test="play-controls"] [class*="playButtonInner"]:hover {
+  color: var(--archon-orange);
+  background-color: var(--archon-green-hover);
+  border-color: var(--archon-orange);
+}
+
+[class*="_mediaControlButtons_"] button[data-status="playing"],
+[class*="_mediaControlButtons_"] button[aria-pressed="true"],
+[class*="shuffleButton"][aria-checked="true"],
+[data-test="shuffle"][aria-checked="true"],
+[class*="repeatButton"][aria-checked="true"],
+[data-test="repeat"][aria-checked="true"] {
+  color: var(--archon-orange);
+}
+
+#playbackControlBar button.withBackground,
+#playbackControlBar button[class*="activeButton"],
+#playbackControlBar button.withBackground[aria-checked="true"],
+[data-test="play-controls"] button.withBackground,
+[data-test="play-controls"] button[class*="activeButton"],
+[data-test="play-controls"] button.withBackground[aria-checked="true"] {
+  background-color: var(--archon-orange-selection);
+  border: 1px solid var(--archon-orange);
+}
+
+#playbackControlBar button[aria-checked="true"] path,
+#playbackControlBar button.withBackground[aria-checked="true"] path,
+[data-test="play-controls"] button[aria-checked="true"] path,
+[data-test="play-controls"] button.withBackground[aria-checked="true"] path {
+  fill: var(--archon-orange);
+}
+
+[data-test="play-queue-button"] {
+  color: var(--archon-green);
+  background-color: transparent !important;
+  border: 1px solid transparent;
+  border-radius: 0;
+}
+
+[data-test="play-queue-button"]:hover {
+  color: var(--archon-orange);
+  background-color: var(--archon-green-hover) !important;
+}
+
+[data-test="play-queue-button"][aria-pressed="true"] {
+  color: var(--archon-orange);
+  background-color: var(--archon-orange-selection) !important;
+  border-color: var(--archon-orange);
+}
+
+/* Progress / scrubber bar */
+#progressBar,
+[data-test="progress-bar"],
+[class*="_progressBarWrapper_"] {
+  color: var(--archon-orange);
+}
+
+[class*="scrubberRow"],
+[class*="scrubberTime"],
+[class*="scrubberTimeText"] {
+  color: var(--archon-sage);
+  font-family: "Space Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+[class*="scrubberBar"],
+[class*="fillingBlock"][class*="range"] {
+  background-color: var(--archon-green-muted);
+  border-radius: 0;
+}
+
+[class*="_progressBar_"] [class*="_progressBarFill_"],
+[class*="_indicator_"][class*="_fillingBlock_"],
+[class*="fillingBlock"][class*="indicator"] {
+  background-color: var(--archon-orange);
+  border-radius: 0;
+}
+
+[class*="knob"] {
+  background-color: var(--archon-orange);
+  border: 1px solid var(--archon-surface);
+  border-radius: 0;
+}
+
+/* ==========================================================================
+   Now Playing Fullscreen / Expanded View
+   ========================================================================== */
+
+[data-test="now-playing"],
+#nowPlaying,
+[class*="_nowPlayingContainer_"],
+[class*="newNowPlaying"] {
+  background-color: var(--archon-bg) !important;
+  background-image: none !important;
+  color: var(--archon-green);
+  --market-button-focus-ring-color: var(--archon-orange);
+  --market-core-focus-ring-color: var(--archon-orange);
+}
+
+[class*="_innerContainer_"],
+#nowPlayingHeader,
+[data-test="header-container"],
+[class*="_infoWrapper_"],
+[class*="_tabPanelStyles_"],
+[class*="_playQueueTab_"],
+[class*="_playQueueItemsContainer_"],
+[data-test="nowplaying-playqueue"],
+[class*="_nowPlayingCell_"],
+[class*="_dropContainer_"],
+[class*="_suggestionsTab_"],
+[class*="_creditsTab_"] {
+  background-color: transparent;
+  color: var(--archon-green);
+}
+
+[class*="_playingFrom_"] {
+  color: var(--archon-cyan);
+}
+
+[class*="_playingFrom_"] a,
+[class*="_groupTitle_"] a {
+  color: var(--archon-blue);
+}
+
+[class*="_playingFrom_"] a:hover,
+[class*="_groupTitle_"] a:hover {
+  color: var(--archon-orange);
+}
+
+[class*="_baseButton_"][data-test="close-now-playing"],
+[class*="_baseButton_"][data-test="request-fullscreen"],
+[class*="_closeButton_"],
+[class*="_clearButton_"] {
+  color: var(--archon-green);
+  background-color: var(--archon-surface);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+}
+
+[class*="_baseButton_"][data-test="close-now-playing"]:hover,
+[class*="_baseButton_"][data-test="request-fullscreen"]:hover,
+[class*="_closeButton_"]:hover,
+[class*="_clearButton_"]:hover {
+  color: var(--archon-orange);
+  background-color: var(--archon-green-hover);
+  border-color: var(--archon-orange);
+}
+
+[class*="_baseButton_"][data-test="close-now-playing"] span,
+[class*="_baseButton_"][data-test="request-fullscreen"] span,
+[class*="_closeButton_"] span {
+  color: inherit;
+}
+
+[class*="_leftColumn_"][class*="_albumMediaQueries_"],
+[class*="_leftColumn_"],
+[data-test="now-playing-track-title"],
+[class*="_titleArtistGroup_"],
+[class*="_groupTitle_"] {
+  color: var(--archon-green);
+}
+
+.overlay[class*="_albumImageOverlay_"],
+[class*="_albumImageOverlay_"] {
+  color: var(--archon-green);
+  background-color: var(--archon-modal-overlay);
+}
+
+[class*="_artistNameColor_"],
+[class*="_subTitleText_"],
+[class*="_subTitleText_"] a,
+[class*="_artistText_"],
+[class*="_artistText_"] a {
+  color: var(--archon-cyan);
+}
+
+[class*="_artistNameColor_"]:hover,
+[class*="_subTitleText_"] a:hover,
+[class*="_artistText_"] a:hover {
+  color: var(--archon-orange);
+}
+
+[class*="_buttonsContainer_"] [data-test="now-playing-favorite-button"],
+[class*="_buttonsContainer_"] [data-test="now-playing-context-menu"] {
+  color: var(--archon-green);
+  border-radius: 0;
+}
+
+[class*="_buttonsContainer_"] [data-test="now-playing-favorite-button"]:hover,
+[class*="_buttonsContainer_"] [data-test="now-playing-context-menu"]:hover {
+  color: var(--archon-orange);
+  background-color: var(--archon-green-hover);
+}
+
+/* Now Playing Tabs */
+[class*="_tabs_"][class*="_tabItems_"] {
+  background-color: transparent;
+  border-bottom: 1px solid var(--archon-green);
+}
+
+[class*="_tabItem_"] {
+  color: var(--archon-cyan);
+  background-color: transparent;
+  border-radius: 0;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+[class*="_tabItem_"]:hover {
+  color: var(--archon-orange);
+  background-color: var(--archon-green-hover);
+}
+
+[class*="_tabItem_"] span,
+[class*="_tabItem_"] [data-wave-color],
+[class*="_tabItem_"] svg {
+  color: inherit !important;
+}
+
+[class*="_tabItem_"][class*="_activeTab_"] {
+  color: var(--archon-orange);
+  background-color: var(--archon-orange-selection);
+  border-bottom: 2px solid var(--archon-orange);
+}
+
+[class*="_stickyHeader_"] {
+  background-color: var(--archon-bg);
+  color: var(--archon-green);
+  border-bottom: 1px solid var(--archon-green-muted);
+}
+
+[class*="_textHigh_"],
+[class*="_nowPlayingIconContainer_"],
+[class*="_iconHigh_"] {
+  color: var(--archon-orange);
+}
+
+[class*="_titleLink_"] {
+  color: var(--archon-green);
+}
+
+[class*="_titleLink_"]:hover {
+  color: var(--archon-orange);
+}
+
+[class*="_containerPriorityHistory_"] {
+  opacity: 0.65;
+}
+
+[class*="_containerPriorityHistory_"]:hover {
+  opacity: 1;
+}
+
+[class*="_creditsTab_"] [class*="_divider_"] {
+  background-color: var(--archon-green-muted) !important;
+}
+
+[class*="_bottomGradient_"] {
+  background: linear-gradient(transparent, var(--archon-bg));
+}
+
+[class*="_nowPlayingVisible_"] {
+  background-color: inherit;
+}
+
+[class*="_toggleArrowIcon_"] {
+  color: inherit;
+}
+
+[data-test="now-playing-similar-tracks"] [class*="radioSection"] [class*="card_"],
+[data-test="now-playing-mixes-and-radio-header"],
+[data-test="now-playing-mixes-and-radio-scroll"],
+[data-test="now-playing-mixes-and-radio-scroll"] [class*="card"] {
+  background-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-test="now-playing-similar-tracks"] [class*="radioSection"] [class*="contentContainer"] {
+  color: var(--archon-green);
+}
+
+[data-test="now-playing-similar-tracks"] [class*="radioSection"] [class*="subtitle"] {
+  color: var(--archon-cyan);
+}
+
+/* ==========================================================================
+   Right Play Queue Sidebar
+   ========================================================================== */
+
+#playQueueSidebar {
+  background-color: var(--archon-surface) !important;
+  background: var(--archon-surface) !important;
+  border: none !important;
+  border-left: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+#playQueueSidebar > *,
+[class*="playQueueWrapper"],
+[class*="_queueWrapper_"],
+[data-test="playqueue-header"],
+#playQueueSidebar [class*="stickyHeader"] {
+  background-color: var(--archon-surface) !important;
+  color: var(--archon-green);
+  box-shadow: none !important;
+}
+
+[data-test="playqueue-header"] {
+  border-bottom: 1px solid var(--archon-green);
+}
+
+[data-test="playqueue-title"] {
+  color: var(--archon-green);
+}
+
+[data-test="playqueue-header"] [class*="headerButton"],
+[data-test="playqueue-save-button"],
+[data-test="playqueue-close-button"],
+[class*="dragHandle"],
+[data-test="playqueue-item"] [class*="more"],
+[data-test="playqueue-item"] [class*="menu"],
+[class*="_actions_"] button,
+#playQueueSidebar [class*="actions_"] button {
+  color: var(--archon-cyan);
+  border-radius: 0;
+}
+
+[data-test="playqueue-header"] [class*="headerButton"]:hover,
+[data-test="playqueue-save-button"]:hover,
+[data-test="playqueue-close-button"]:hover,
+[class*="dragHandle"]:hover,
+[data-test="playqueue-item"] [class*="more"]:hover,
+[data-test="playqueue-item"] [class*="menu"]:hover,
+[class*="_actions_"] button:hover,
+#playQueueSidebar [class*="actions_"] button:hover {
+  color: var(--archon-orange);
+  background-color: var(--archon-green-hover);
+}
+
+[class*="playQueueItemsContainer"],
+[data-test="playqueue"],
+[class*="playQueueItems"] {
+  background-color: transparent;
+}
+
+[data-test="playqueue-item"] {
+  color: var(--archon-green);
+  background-color: transparent;
+  border-bottom: 1px solid var(--archon-green-muted);
+  border-radius: 0;
+}
+
+[data-test="playqueue-item"]:hover {
+  background-color: var(--archon-green-hover);
+  color: var(--archon-orange);
+}
+
+[data-test="playqueue-item"] [class*="artist"] {
+  color: var(--archon-cyan);
+}
+
+[data-test="playqueue-item"] [class*="duration"] {
+  color: var(--archon-sage);
+  font-family: "Space Mono", monospace;
+}
+
+[class*="_removeButton_"],
+[class*="removeButton"],
+[data-test="remove-button"] {
+  color: var(--archon-cyan);
+  border-radius: 0;
+}
+
+[class*="_removeButton_"]:hover,
+[class*="removeButton"]:hover,
+[data-test="remove-button"]:hover {
+  color: var(--archon-red);
+  background-color: var(--archon-green-hover);
+}
+
+#playQueueSidebar [class*="bottomGradient"] {
+  background: linear-gradient(transparent, var(--archon-surface));
+}
+
+/* ==========================================================================
+   Modals, Context Menus, Tooltips, Notifications & Market Buttons
+   ========================================================================== */
+
+[class*="_modal_"],
+[class*="_dialog_"] {
+  background-color: var(--archon-surface);
+  color: var(--archon-green);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[class*="_contextMenuWrapper_"] {
+  background-color: var(--archon-surface);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[class*="_contextMenuItem_"] {
+  color: var(--archon-green);
+  border-radius: 0;
+}
+
+[class*="_contextMenuItem_"]:hover {
+  background-color: var(--archon-selection-bg);
+  color: var(--archon-orange);
+}
+
+[class*="toolTip"] {
+  background-color: var(--archon-surface);
+  color: var(--archon-orange);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[class*="notificationWrapper"] {
+  color: var(--archon-green);
+}
+
+[class*="marketButton"][class*="primary"] {
+  background-color: var(--archon-green);
+  color: var(--archon-surface);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+}
+
+[class*="marketButton"][class*="primary"]:hover {
+  background-color: var(--archon-orange);
+  color: var(--archon-surface);
+  border-color: var(--archon-orange);
+}
+
+[class*="marketButton"][class*="secondary"] {
+  background-color: var(--archon-surface);
+  color: var(--archon-green);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+}
+
+[class*="marketButton"][class*="secondary"]:hover {
+  background-color: var(--archon-green-hover);
+  color: var(--archon-orange);
+  border-color: var(--archon-orange);
+}
+
+[class*="marketButton"][class*="tertiary"] {
+  color: var(--archon-cyan);
+  border-radius: 0;
+}
+
+[class*="marketButton"][class*="tertiary"]:hover {
+  color: var(--archon-orange);
+  background-color: var(--archon-green-hover);
+}
+
+/* ==========================================================================
+   Scrollbars (WebKit + OverlayScrollbars)
+   ========================================================================== */
+
+::-webkit-scrollbar,
+#sidebar ::-webkit-scrollbar,
+[data-test="playqueue-scroll"]::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track,
+#sidebar ::-webkit-scrollbar-track,
+[data-test="playqueue-scroll"]::-webkit-scrollbar-track,
+.os-theme-tidal .os-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb,
+#sidebar ::-webkit-scrollbar-thumb,
+[data-test="playqueue-scroll"]::-webkit-scrollbar-thumb,
+.os-theme-tidal .os-scrollbar-handle {
+  background-color: var(--archon-green-slider);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover,
+#sidebar ::-webkit-scrollbar-thumb:hover,
+[data-test="playqueue-scroll"]::-webkit-scrollbar-thumb:hover,
+.os-theme-tidal .os-scrollbar-handle:hover {
+  background-color: var(--archon-green-hover);
+}
+
+::-webkit-scrollbar-thumb:active,
+#sidebar ::-webkit-scrollbar-thumb:active,
+[data-test="playqueue-scroll"]::-webkit-scrollbar-thumb:active,
+.os-theme-tidal .os-scrollbar-handle:active {
+  background-color: var(--archon-orange-selection);
+}
+
+/* ==========================================================================
+   Tidal Hi-Fi Settings Window
+   ========================================================================== */
+
+.settings-window {
+  --black: var(--archon-bg);
+  --black-lighter: var(--archon-surface);
+  --black-lightest: var(--archon-surface);
+  --grey-darkest: var(--archon-green-muted);
+  --grey-darker: var(--archon-green-hover);
+  --grey: var(--archon-cyan);
+  --white: var(--archon-green);
+  --tidal-blue: var(--archon-blue);
+  --tidal-red: var(--archon-red);
+  color: var(--archon-green);
+  background: var(--archon-bg);
+  overflow: hidden;
+}
+
+.settings-window__wrapper {
+  background: var(--archon-bg);
+  border: 1px solid var(--archon-green);
+  box-shadow: none;
+}
+
+.settings-window__close-button {
+  color: var(--archon-green);
+  border-radius: 0;
+}
+
+.settings-window__close-button:hover {
+  background: var(--archon-green-hover);
+  color: var(--archon-orange);
+}
+
+.tabs__trigger + label {
+  color: var(--archon-cyan);
+}
+
+.tabs__trigger + label:hover {
+  color: var(--archon-orange);
+}
+
+.tabs__trigger:checked + label,
+.settings input:checked + label {
+  border-bottom: 2px solid var(--archon-orange);
+  color: var(--archon-orange);
+}
+
+.tabs__separator {
+  border-color: var(--archon-green);
+}
+
+.tabs__content::-webkit-scrollbar-thumb {
+  background-color: var(--archon-green-slider);
+  border-radius: 0;
+}
+
+.group {
+  border-bottom: none;
+}
+
+.group__title,
+.group__content h4 {
+  color: var(--archon-green);
+}
+
+.group__option,
+.group__options-group {
+  background: var(--archon-surface);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+}
+
+.group__options-group .group__option {
+  border: none;
+  border-bottom: 1px solid var(--archon-green-muted);
+}
+
+.group__content p,
+.group__description p {
+  color: var(--archon-cyan);
+}
+
+.group__description .text-input {
+  border-bottom: 1px solid var(--archon-green);
+  color: var(--archon-green);
+}
+
+.group__description .text-input:focus {
+  border-color: var(--archon-orange);
+  color: var(--archon-green);
+}
+
+.text-input,
+.select-input,
+.textarea {
+  background-color: var(--archon-bg);
+  color: var(--archon-green);
+  caret-color: var(--archon-green-bright);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+}
+
+.text-input:focus,
+.select-input:focus,
+.textarea:focus {
+  border-color: var(--archon-orange);
+  background-color: var(--archon-focus-bg);
+}
+
+.text-input::placeholder,
+.textarea::placeholder {
+  color: var(--archon-cyan);
+  opacity: 1;
+}
+
+.select-input option {
+  background-color: var(--archon-surface);
+  color: var(--archon-green);
+}
+
+.select-input option:disabled {
+  color: var(--archon-cyan);
+}
+
+.tags__tag {
+  background: var(--archon-green);
+  color: var(--archon-surface);
+  border-radius: 0;
+}
+
+.tags__tag:hover,
+.tags__tag:focus-within {
+  background: var(--archon-orange);
+  color: var(--archon-surface);
+}
+
+.tags__tag__text,
+.tags__tag__remove {
+  color: inherit;
+}
+
+.tags__tag__remove {
+  opacity: 0.85;
+}
+
+.tags__tag__remove:hover {
+  opacity: 1;
+}
+
+.button {
+  background: var(--archon-surface);
+  color: var(--archon-green);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+}
+
+.button:hover {
+  background: var(--archon-green-hover);
+  color: var(--archon-orange);
+  border-color: var(--archon-orange);
+}
+
+.button.primary {
+  background: var(--archon-green);
+  color: var(--archon-surface);
+  border-color: var(--archon-green);
+}
+
+.button.primary:hover {
+  background: var(--archon-orange);
+  color: var(--archon-surface);
+  border-color: var(--archon-orange);
+}
+
+.hotkey-binding kbd {
+  background: var(--archon-surface);
+  color: var(--archon-orange);
+  border: 1px solid var(--archon-orange);
+  border-radius: 0;
+  font-family: "Space Mono", monospace;
+}
+
+.hotkey-binding.editing {
+  background: var(--archon-orange-selection);
+  border: 1px solid var(--archon-orange);
+}
+
+.switch {
+  border: none;
+  background-color: transparent;
+}
+
+.switch__slider {
+  background-color: var(--archon-bg);
+  border: 1px solid var(--archon-green);
+  border-radius: 0;
+}
+
+.switch__slider::before {
+  background-color: var(--archon-cyan);
+  border-radius: 0;
+}
+
+.switch input:checked + .switch__slider {
+  background-color: var(--archon-orange-selection);
+  border-color: var(--archon-orange);
+}
+
+.switch input:checked + .switch__slider::before {
+  background-color: var(--archon-orange);
+}
+
+.switch input:focus + .switch__slider {
+  box-shadow: none;
+}
+
+.switch:has(:focus-visible) {
+  outline: 1px solid var(--archon-orange);
+  outline-offset: 2px;
+  border-radius: 0;
+}
+
+.footer__note {
+  color: var(--archon-sage);
+}
+
+.footer__button,
+.external-link {
+  color: var(--archon-blue);
+}
+
+.footer__button:hover,
+.external-link:hover {
+  color: var(--archon-orange);
+}
+
+.file-msg {
+  color: var(--archon-cyan) !important;
 }
