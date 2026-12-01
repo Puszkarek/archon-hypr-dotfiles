@@ -1179,39 +1179,6 @@ button[aria-label*="Next"]:disabled,
   filter: brightness(0.55) sepia(100%) saturate(1150%) hue-rotate(316deg) !important;
 }
 
-/* Audio quality badge ("16-bit 44.1kHz" / HiFi / Max) — strip radial/linear gradient */
-[data-test="quality-badge-LOSSLESS"],
-[data-test^="quality-badge"],
-[data-test="media-quality-badge"],
-[class*="qualityBadge"],
-[class*="qualityBadge"] *,
-[class*="qualityBadgeContainer"],
-[class*="qualityBadgeContainer"] * {
-  background: var(--archon-surface) !important;
-  background-color: var(--archon-surface) !important;
-  background-image: none !important;
-  color: var(--archon-yellow) !important;
-  border-color: var(--archon-yellow) !important;
-  font-family: "Space Mono", monospace !important;
-}
-
-[data-test="quality-badge-LOSSLESS"]:hover,
-[data-test^="quality-badge"]:hover,
-[data-test="media-quality-badge"]:hover,
-[class*="qualityBadge"]:hover {
-  background: var(--archon-green-hover) !important;
-  color: var(--archon-orange) !important;
-  border-color: var(--archon-orange) !important;
-}
-
-[data-test="quality-badge-LOSSLESS"]:hover *,
-[data-test^="quality-badge"]:hover *,
-[data-test="media-quality-badge"]:hover *,
-[class*="qualityBadge"]:hover * {
-  background: transparent !important;
-  color: var(--archon-orange) !important;
-}
-
 /* ==========================================================================
    Footer Player & Scrubber Bar (Solid #1c1c24, Zero Album-Tint Bleed)
    ========================================================================== */
@@ -1222,12 +1189,13 @@ button[aria-label*="Next"]:disabled,
 [class*="_footerPlayerWrapper_"],
 [class*="footerPlayer"],
 [class*="playerContent"],
-#footerPlayer [class*="background"],
-#footerPlayer [class*="Background"],
-#footerPlayer [class*="backdrop"],
-#footerPlayer [class*="Backdrop"],
-#footerPlayer [class*="gradient"],
-#footerPlayer [class*="Gradient"] {
+#footerPlayer > [class*="background"],
+#footerPlayer > [class*="Background"],
+#footerPlayer > [class*="backdrop"],
+#footerPlayer > [class*="Backdrop"],
+#footerPlayer > [class*="gradient"],
+#footerPlayer > [class*="Gradient"],
+#footerPlayer [class*="_background_"] {
   background: var(--archon-surface) !important;
   background-color: var(--archon-surface) !important;
   background-image: none !important;
@@ -1322,7 +1290,7 @@ button[aria-label*="Next"]:disabled,
   stroke: var(--archon-orange) !important;
 }
 
-#footerPlayer button,
+#footerPlayer button:not([data-test^="quality-badge"]):not([data-test="media-quality-badge"]):not([class*="qualityBadge"]):not([data-test^="quality-badge"] button):not([class*="qualityBadgeContainer"] button),
 #footerPlayer [class*="actions_"] button,
 [class*="blockButton"],
 [class*="contextMenuButton"],
@@ -1332,7 +1300,7 @@ button[aria-label*="Next"]:disabled,
 [class*="skipButton"],
 [class*="rightSection"],
 [class*="utilityContainer"],
-[class*="utilityButtons"] button,
+[class*="utilityButtons"] button:not([data-test^="quality-badge"]):not([data-test="media-quality-badge"]):not([class*="qualityBadge"]):not([data-test^="quality-badge"] button):not([class*="qualityBadgeContainer"] button),
 [data-test="volume"],
 [class*="_volume_"],
 [data-test="mp-toggle-now-playing"],
@@ -1342,7 +1310,7 @@ button[aria-label*="Next"]:disabled,
   transition: color 0.12s ease, background-color 0.12s ease;
 }
 
-#footerPlayer button:hover,
+#footerPlayer button:not([data-test^="quality-badge"]):not([data-test="media-quality-badge"]):not([class*="qualityBadge"]):not([data-test^="quality-badge"] button):not([class*="qualityBadgeContainer"] button):hover,
 #footerPlayer [class*="actions_"] button:hover,
 [class*="blockButton"]:hover,
 [class*="contextMenuButton"]:hover,
@@ -1350,7 +1318,7 @@ button[aria-label*="Next"]:disabled,
 #playbackControlBar button:hover,
 [data-test="play-controls"] button:hover,
 [class*="skipButton"]:hover,
-[class*="utilityButtons"] button:hover,
+[class*="utilityButtons"] button:not([data-test^="quality-badge"]):not([data-test="media-quality-badge"]):not([class*="qualityBadge"]):not([data-test^="quality-badge"] button):not([class*="qualityBadgeContainer"] button):hover,
 [data-test="volume"]:hover,
 [class*="_volume_"]:hover,
 [data-test="mp-toggle-now-playing"]:hover,
@@ -1474,18 +1442,307 @@ button[aria-label*="Next"]:disabled,
 }
 
 /* ==========================================================================
-   Now Playing Fullscreen / Expanded View
+   Audio Quality Badges (Placed AFTER #footerPlayer so nothing overrides them)
+   ========================================================================== */
+
+[class*="qualityBadgeContainer"],
+#footerPlayer [class*="qualityBadgeContainer"] {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+/* Kill Tidal's glowing pseudo-element gradients on quality badges */
+[data-test^="quality-badge"]::before,
+[data-test^="quality-badge"]::after,
+[data-test^="quality-badge"] *::before,
+[data-test^="quality-badge"] *::after,
+[data-test="media-quality-badge"]::before,
+[data-test="media-quality-badge"]::after,
+[class*="qualityBadge"]::before,
+[class*="qualityBadge"]::after,
+[class*="qualityBadge"] *::before,
+[class*="qualityBadge"] *::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+  background-image: none !important;
+}
+
+/* Base solid badge (default LOSSLESS = Archon Green, crisp dark #1c1c24 text) */
+[data-test^="quality-badge"]:not(:has(button)),
+[data-test^="quality-badge"] button,
+[data-test="media-quality-badge"],
+button[class*="qualityBadge"],
+[class*="qualityBadge"]:not([class*="Container"]):not(:has(button)),
+#footerPlayer [data-test^="quality-badge"]:not(:has(button)),
+#footerPlayer [data-test^="quality-badge"] button,
+#footerPlayer [data-test="media-quality-badge"],
+#footerPlayer button[class*="qualityBadge"],
+#footerPlayer [class*="qualityBadge"]:not([class*="Container"]):not(:has(button)) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: max-content !important;
+  padding: 4px 10px !important;
+  background: var(--archon-green) !important;
+  background-color: var(--archon-green) !important;
+  background-image: none !important;
+  color: var(--archon-surface) !important;
+  border: 1px solid var(--archon-green) !important;
+  font-family: "Space Grotesk", sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* Inner wrapper divs & text spans stay transparent so the solid badge color shows through */
+[data-test^="quality-badge"] div,
+[data-test^="quality-badge"] span,
+[data-test="media-quality-badge"] div,
+[data-test="media-quality-badge"] span,
+[class*="qualityBadge"]:not([class*="Container"]) div,
+[class*="qualityBadge"]:not([class*="Container"]) span,
+#footerPlayer [data-test^="quality-badge"] div,
+#footerPlayer [data-test^="quality-badge"] span,
+#footerPlayer [data-test="media-quality-badge"] div,
+#footerPlayer [data-test="media-quality-badge"] span,
+#footerPlayer [class*="qualityBadge"]:not([class*="Container"]) div,
+#footerPlayer [class*="qualityBadge"]:not([class*="Container"]) span {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  color: var(--archon-surface) !important;
+  white-space: nowrap !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* LOW / NORMAL / HIGH (AAC) — Archon Cyan */
+[data-test="quality-badge-LOW"]:not(:has(button)),
+[data-test="quality-badge-LOW"] button,
+[data-test="quality-badge-NORMAL"]:not(:has(button)),
+[data-test="quality-badge-NORMAL"] button,
+[data-test="quality-badge-HIGH"]:not(:has(button)),
+[data-test="quality-badge-HIGH"] button,
+[class*="qualityBadge"][class*="low"],
+[class*="qualityBadge"][class*="high"],
+#footerPlayer [data-test="quality-badge-LOW"]:not(:has(button)),
+#footerPlayer [data-test="quality-badge-LOW"] button,
+#footerPlayer [data-test="quality-badge-NORMAL"]:not(:has(button)),
+#footerPlayer [data-test="quality-badge-NORMAL"] button,
+#footerPlayer [data-test="quality-badge-HIGH"]:not(:has(button)),
+#footerPlayer [data-test="quality-badge-HIGH"] button {
+  background: var(--archon-cyan) !important;
+  background-color: var(--archon-cyan) !important;
+  border-color: var(--archon-cyan) !important;
+  color: var(--archon-surface) !important;
+}
+
+/* LOSSLESS / HIFI (16-bit 44.1kHz) — Archon Green */
+[data-test="quality-badge-LOSSLESS"]:not(:has(button)),
+[data-test="quality-badge-LOSSLESS"] button,
+[data-test="quality-badge-HIFI"]:not(:has(button)),
+[data-test="quality-badge-HIFI"] button,
+[class*="qualityBadge"][class*="lossless"],
+[class*="qualityBadge"][class*="hifi"],
+#footerPlayer [data-test="quality-badge-LOSSLESS"]:not(:has(button)),
+#footerPlayer [data-test="quality-badge-LOSSLESS"] button,
+#footerPlayer [data-test="quality-badge-HIFI"]:not(:has(button)),
+#footerPlayer [data-test="quality-badge-HIFI"] button {
+  background: var(--archon-green) !important;
+  background-color: var(--archon-green) !important;
+  border-color: var(--archon-green) !important;
+  color: var(--archon-surface) !important;
+}
+
+/* HI_RES_LOSSLESS / MAX / MASTER (24-bit) — Archon Yellow */
+[data-test="quality-badge-HI_RES_LOSSLESS"]:not(:has(button)),
+[data-test="quality-badge-HI_RES_LOSSLESS"] button,
+[data-test="quality-badge-HI_RES"]:not(:has(button)),
+[data-test="quality-badge-HI_RES"] button,
+[data-test="quality-badge-MAX"]:not(:has(button)),
+[data-test="quality-badge-MAX"] button,
+[data-test="quality-badge-MASTER"]:not(:has(button)),
+[data-test="quality-badge-MASTER"] button,
+[class*="qualityBadge"][class*="hires"],
+[class*="qualityBadge"][class*="hiRes"],
+[class*="qualityBadge"][class*="max"],
+[class*="qualityBadge"][class*="master"],
+#footerPlayer [data-test="quality-badge-HI_RES_LOSSLESS"]:not(:has(button)),
+#footerPlayer [data-test="quality-badge-HI_RES_LOSSLESS"] button,
+#footerPlayer [data-test="quality-badge-HI_RES"]:not(:has(button)),
+#footerPlayer [data-test="quality-badge-HI_RES"] button,
+#footerPlayer [data-test="quality-badge-MAX"]:not(:has(button)),
+#footerPlayer [data-test="quality-badge-MAX"] button,
+#footerPlayer [data-test="quality-badge-MASTER"]:not(:has(button)),
+#footerPlayer [data-test="quality-badge-MASTER"] button {
+  background: var(--archon-yellow) !important;
+  background-color: var(--archon-yellow) !important;
+  border-color: var(--archon-yellow) !important;
+  color: var(--archon-surface) !important;
+}
+
+/* DOLBY ATMOS / 360 Reality Audio — Archon Purple */
+[data-test="quality-badge-DOLBY_ATMOS"]:not(:has(button)),
+[data-test="quality-badge-DOLBY_ATMOS"] button,
+[data-test*="ATMOS"]:not(:has(button)),
+[data-test*="ATMOS"] button,
+[data-test*="360"]:not(:has(button)),
+[data-test*="360"] button,
+[class*="qualityBadge"][class*="atmos"],
+[class*="qualityBadge"][class*="dolby"],
+#footerPlayer [data-test="quality-badge-DOLBY_ATMOS"]:not(:has(button)),
+#footerPlayer [data-test="quality-badge-DOLBY_ATMOS"] button,
+#footerPlayer [data-test*="ATMOS"]:not(:has(button)),
+#footerPlayer [data-test*="ATMOS"] button,
+#footerPlayer [data-test*="360"]:not(:has(button)),
+#footerPlayer [data-test*="360"] button {
+  background: var(--archon-purple) !important;
+  background-color: var(--archon-purple) !important;
+  border-color: var(--archon-purple) !important;
+  color: var(--archon-surface) !important;
+}
+
+/* Hover state for any quality badge — Archon Orange */
+[data-test^="quality-badge"]:not(:has(button)):hover,
+[data-test^="quality-badge"] button:hover,
+[data-test="media-quality-badge"]:hover,
+button[class*="qualityBadge"]:hover,
+[class*="qualityBadge"]:not([class*="Container"]):not(:has(button)):hover,
+#footerPlayer [data-test^="quality-badge"]:not(:has(button)):hover,
+#footerPlayer [data-test^="quality-badge"] button:hover,
+#footerPlayer [data-test="media-quality-badge"]:hover,
+#footerPlayer button[class*="qualityBadge"]:hover,
+#footerPlayer [class*="qualityBadge"]:not([class*="Container"]):not(:has(button)):hover {
+  background: var(--archon-orange) !important;
+  background-color: var(--archon-orange) !important;
+  border-color: var(--archon-orange) !important;
+  color: var(--archon-surface) !important;
+}
+
+/* ==========================================================================
+   Now Playing & Fullscreen Lyrics View (Archon Grid #23232d, No Album-Color Bleed)
    ========================================================================== */
 
 [data-test="now-playing"],
 #nowPlaying,
 [class*="_nowPlayingContainer_"],
-[class*="newNowPlaying"] {
+[class*="newNowPlaying"],
+[class*="fullscreen"],
+[class*="Fullscreen"],
+[class*="fullScreen"],
+[class*="FullScreen"],
+[class*="lyricsView"],
+[class*="lyricsContainer"],
+[class*="lyricsWrapper"],
+[data-test*="lyrics"] {
+  background: var(--archon-bg) !important;
   background-color: var(--archon-bg) !important;
   background-image: none !important;
   color: var(--archon-green) !important;
   --market-button-focus-ring-color: var(--archon-orange) !important;
   --market-core-focus-ring-color: var(--archon-orange) !important;
+}
+
+/* Strip dynamic album-color / blurred backdrop layers inside Now Playing & Fullscreen Lyrics */
+#nowPlaying [class*="background"],
+#nowPlaying [class*="Background"],
+#nowPlaying [class*="gradient"],
+#nowPlaying [class*="Gradient"],
+#nowPlaying [class*="backdrop"],
+#nowPlaying [class*="Backdrop"],
+#nowPlaying [class*="blur"],
+#nowPlaying [class*="Blur"],
+#nowPlaying [style*="background"]:not([class*="artwork"]):not([class*="image"]):not(img),
+[class*="fullscreen"] [class*="background"],
+[class*="fullscreen"] [class*="Background"],
+[class*="fullscreen"] [class*="gradient"],
+[class*="fullscreen"] [class*="Gradient"],
+[class*="fullscreen"] [class*="backdrop"],
+[class*="fullscreen"] [class*="blur"],
+[class*="fullscreen"] [style*="background"]:not([class*="artwork"]):not([class*="image"]):not(img),
+[class*="fullScreen"] [class*="background"],
+[class*="fullScreen"] [class*="Background"],
+[class*="fullScreen"] [class*="gradient"],
+[class*="fullScreen"] [class*="Gradient"],
+[class*="fullScreen"] [style*="background"]:not([class*="artwork"]):not([class*="image"]):not(img),
+[class*="Fullscreen"] [style*="background"]:not([class*="artwork"]):not([class*="image"]):not(img),
+[class*="lyrics"] [class*="background"],
+[class*="lyrics"] [class*="Background"],
+[class*="lyrics"] [class*="gradient"],
+[class*="lyrics"] [class*="Gradient"] {
+  background: var(--archon-bg) !important;
+  background-color: var(--archon-bg) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#nowPlaying::before,
+#nowPlaying::after,
+[class*="fullscreen"]::before,
+[class*="fullscreen"]::after,
+[class*="fullScreen"]::before,
+[class*="fullScreen"]::after,
+#nowPlaying canvas,
+[class*="fullscreen"] canvas,
+[class*="fullScreen"] canvas {
+  background: none !important;
+  background-image: none !important;
+  opacity: 0 !important;
+}
+
+/* Fullscreen artwork border (exclude blurred backdrop imgs) */
+#nowPlaying img:not([class*="background"]):not([class*="blur"]),
+[class*="fullscreen"] img:not([class*="background"]):not([class*="blur"]),
+[class*="fullScreen"] img:not([class*="background"]):not([class*="blur"]) {
+  border: 1px solid var(--archon-green) !important;
+}
+
+/* Lyrics lines: soft minty white-green (#aee29e), active line Archon Orange (#ffa96b) */
+[class*="lyrics"] span,
+[class*="lyrics"] p,
+[class*="Lyrics"] span,
+[class*="Lyrics"] p,
+[data-test*="lyrics"] span,
+[data-test*="lyrics"] p,
+[class*="lyricLine"],
+[class*="lyricsLine"] {
+  color: var(--archon-text) !important;
+}
+
+[class*="lyrics"] [class*="active"],
+[class*="lyrics"] [class*="Active"],
+[class*="lyrics"] [data-active="true"],
+[class*="lyrics"] [aria-current="true"],
+[class*="Lyrics"] [class*="active"],
+[class*="Lyrics"] [class*="Active"],
+[class*="activeLine"],
+[class*="currentLine"],
+[class*="lyricLine"][class*="active"],
+[class*="lyricsLine"][class*="active"] {
+  color: var(--archon-orange) !important;
+}
+
+[class*="lyricLine"]:hover,
+[class*="lyricsLine"]:hover,
+[class*="lyrics"] button:hover {
+  color: var(--archon-green) !important;
+}
+
+/* Instrumental pause dots in fullscreen lyrics */
+[class*="instrumental"] span,
+[class*="instrumental"] div,
+[class*="lyrics"] [class*="dot"] {
+  background-color: var(--archon-green) !important;
 }
 
 [class*="_innerContainer_"],
