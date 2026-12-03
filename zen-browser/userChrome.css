@@ -1540,3 +1540,396 @@ zen-library-downloads-section .zen-library-row-icon[preview] {
   --zen-library-scroll-border: var(--archon-green) !important;
 }
 
+/* ==========================================================================
+   17. Responsive Design Mode (responsive-browser.css, responsive/index.css,
+       devtools/skin/tooltips.css)
+   ========================================================================== */
+
+.browserContainer.responsive-mode {
+  --rdm-background-color: var(--archon-bg) !important;
+  --rdm-shadow-color: transparent !important;
+  --theme-tab-toolbar-background: var(--archon-bg-elevated) !important;
+  --devtools-splitter-color: var(--archon-green) !important;
+  background: var(--archon-bg) !important;
+  color-scheme: dark !important;
+}
+
+.browserContainer.responsive-mode > .rdm-toolbar {
+  background-color: var(--archon-bg-elevated) !important;
+}
+
+.rdm-screen-box {
+  outline: 1px solid var(--archon-green) !important;
+  box-shadow: none !important;
+}
+
+.rdm-browser-bottom-cover {
+  background: var(--archon-bg) !important;
+}
+
+.rdm-screen-box > .viewport-resize-handle {
+  background-image: none !important;
+  background-color: var(--archon-green) !important;
+  mask: url("chrome://devtools/content/responsive/images/grippers.svg") no-repeat center / contain !important;
+}
+
+.rdm-screen-box > .viewport-resize-handle:hover {
+  background-color: var(--archon-orange) !important;
+}
+
+.rdm-dynamic-toolbar-inner {
+  background: var(--archon-bg-elevated) !important;
+  border-color: var(--archon-green) !important;
+}
+
+.rdm-dynamic-toolbar-inner::before {
+  border-radius: 0px !important;
+  background: var(--archon-bg) !important;
+  border: 1px solid var(--archon-green-muted) !important;
+}
+
+.rdm-dynamic-toolbar-inner::after {
+  color: var(--archon-green) !important;
+  border-radius: 0px !important;
+}
+
+/* DevTools / RDM XUL Tooltip & Doorhanger Dropdown Menus */
+panel.tooltip-xul-wrapper {
+  --panel-background-color: transparent !important;
+  --panel-border-color: transparent !important;
+  --panel-border-radius: 0px !important;
+  --panel-box-shadow: none !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+panel.tooltip-xul-wrapper::part(content) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.tooltip-xul-wrapper,
+.tooltip-container {
+  --theme-tooltip-background: var(--archon-bg-elevated) !important;
+  --theme-tooltip-color: var(--archon-green) !important;
+  --theme-tooltip-shadow-color: transparent !important;
+  --theme-popup-background: var(--archon-bg-elevated) !important;
+  --theme-popup-color: var(--archon-green) !important;
+  --theme-popup-border-color: var(--archon-green) !important;
+  --theme-popup-dimmed: var(--archon-green-hover-bg) !important;
+  --theme-popup-hover-background: var(--archon-green-hover-bg) !important;
+  --theme-popup-hover-color: var(--archon-orange) !important;
+  --theme-arrowpanel-background: var(--archon-bg-elevated) !important;
+  --theme-arrowpanel-color: var(--archon-green) !important;
+  --theme-arrowpanel-border-color: var(--archon-green) !important;
+  --theme-arrowpanel-border-radius: 0px !important;
+  --theme-arrowpanel-separator: var(--archon-green) !important;
+  --theme-arrowpanel-active-background: var(--archon-orange-bg) !important;
+  --theme-arrowpanel-active-color: var(--archon-orange) !important;
+  --theme-arrowpanel-active-outline-color: transparent !important;
+  --theme-arrowpanel-disabled-color: var(--archon-green-muted) !important;
+  --theme-toolbar-separator: var(--archon-green) !important;
+  --theme-splitter-color: var(--archon-green) !important;
+  --theme-text-color-alt: var(--archon-cyan) !important;
+  --theme-text-color-inactive: var(--archon-green-muted) !important;
+  --theme-icon-color: var(--archon-green) !important;
+  --theme-icon-dimmed-color: var(--archon-cyan) !important;
+  --theme-icon-checked-color: var(--archon-orange) !important;
+  filter: none !important;
+}
+
+.tooltip-container[type="doorhanger"] > .tooltip-panel,
+.tooltip-container[type="doorhanger"] > .tooltip-arrow::before {
+  background: var(--archon-bg-elevated) !important;
+  border: 1px solid var(--archon-green) !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+.tooltip-container[type="doorhanger"] .menuitem > .command {
+  color: var(--archon-green) !important;
+  border-radius: 0px !important;
+}
+
+.tooltip-container[type="doorhanger"] .menuitem > .command:not([disabled]):hover {
+  background-color: var(--archon-green-hover-bg) !important;
+  color: var(--archon-orange) !important;
+}
+
+.tooltip-container[type="doorhanger"] .menuitem > .command[aria-checked="true"] {
+  color: var(--archon-orange) !important;
+}
+
+.tooltip-container[type="doorhanger"] .menuitem > .command.iconic.device-selector-item > .label::before,
+.tooltip-container[type="doorhanger"] .user-agent-selector-item .label::before {
+  fill: var(--archon-cyan) !important;
+  color: var(--archon-cyan) !important;
+}
+
+.tooltip-container[type="doorhanger"] .menuitem > .command:hover > .label::before {
+  fill: var(--archon-orange) !important;
+  color: var(--archon-orange) !important;
+}
+
+.tooltip-container[type="doorhanger"] [role="menuseparator"] {
+  border-bottom-color: var(--archon-green) !important;
+}
+
+/* RDM Toolbar & Device Modal Document (chrome://devtools/content/responsive/) */
+@-moz-document url-prefix("chrome://devtools/content/responsive/") {
+  :root,
+  :root.theme-dark,
+  :root.theme-light {
+    color-scheme: dark !important;
+
+    --theme-body-background: var(--archon-bg) !important;
+    --theme-body-color: var(--archon-green) !important;
+    --theme-body-color-alt: var(--archon-cyan) !important;
+    --theme-tab-toolbar-background: var(--archon-bg-elevated) !important;
+    --theme-toolbar-background: var(--archon-bg-elevated) !important;
+    --theme-toolbar-color: var(--archon-green) !important;
+    --theme-toolbar-selected-color: var(--archon-orange) !important;
+    --theme-toolbar-selected-background: var(--archon-orange-bg) !important;
+    --theme-toolbar-hover: var(--archon-green-hover-bg) !important;
+    --theme-toolbar-hover-color: var(--archon-orange) !important;
+    --theme-toolbar-separator: var(--archon-green) !important;
+    --theme-splitter-color: var(--archon-green) !important;
+    --theme-text-color-strong: var(--archon-green) !important;
+    --theme-text-color-alt: var(--archon-cyan) !important;
+    --theme-text-color-inactive: var(--archon-green-muted) !important;
+    --theme-icon-color: var(--archon-green) !important;
+    --theme-icon-hover-color: var(--archon-orange) !important;
+    --theme-icon-dimmed-color: var(--archon-cyan) !important;
+    --theme-icon-disabled-color: var(--archon-green-muted) !important;
+    --theme-icon-checked-color: var(--archon-orange) !important;
+    --toolbarbutton-background: transparent !important;
+    --toolbarbutton-hover-background: var(--archon-green-hover-bg) !important;
+    --toolbarbutton-hover-color: var(--archon-orange) !important;
+    --toolbarbutton-checked-background: var(--archon-orange-bg) !important;
+    --toolbarbutton-checked-color: var(--archon-orange) !important;
+    --theme-toolbarbutton-active-background: var(--archon-orange-bg) !important;
+    --theme-selection-background: var(--archon-orange-bg) !important;
+    --theme-selection-background-hover: var(--archon-green-hover-bg) !important;
+    --theme-selection-color: var(--archon-orange) !important;
+    --theme-focus-outline-color: var(--archon-green) !important;
+    --theme-focus-textinput-outline-color: var(--archon-orange) !important;
+    --theme-popup-background: var(--archon-bg-elevated) !important;
+    --theme-popup-color: var(--archon-green) !important;
+    --theme-popup-border-color: var(--archon-green) !important;
+    --theme-popup-dimmed: var(--archon-green-hover-bg) !important;
+    --theme-popup-hover-background: var(--archon-green-hover-bg) !important;
+    --theme-popup-hover-color: var(--archon-orange) !important;
+    --theme-arrowpanel-background: var(--archon-bg-elevated) !important;
+    --theme-arrowpanel-color: var(--archon-green) !important;
+    --theme-arrowpanel-border-color: var(--archon-green) !important;
+    --theme-arrowpanel-border-radius: 0px !important;
+    --theme-arrowpanel-separator: var(--archon-green) !important;
+    --theme-arrowpanel-active-background: var(--archon-orange-bg) !important;
+    --theme-arrowpanel-active-color: var(--archon-orange) !important;
+    --theme-arrowpanel-disabled-color: var(--archon-green-muted) !important;
+
+    --rdm-box-shadow: none !important;
+    --viewport-active-color: var(--archon-orange) !important;
+    --input-invalid-border-color: var(--archon-red) !important;
+    --custom-device-button-hover: var(--archon-green-hover-bg) !important;
+
+    scrollbar-color: var(--archon-green-scrollbar) transparent;
+    scrollbar-width: thin;
+  }
+
+  /* Keep the RDM overlay document transparent outside #toolbar so the viewport remains visible behind the device modal */
+  html,
+  body {
+    background-color: transparent !important;
+  }
+
+  #toolbar {
+    background-color: var(--archon-bg-elevated) !important;
+    border-bottom: 1px solid var(--archon-green) !important;
+  }
+
+  .devtools-separator {
+    border-inline-start-color: var(--archon-green) !important;
+  }
+
+  .devtools-button,
+  .devtools-dropdown-button {
+    border-radius: 0px !important;
+    color: var(--archon-green) !important;
+  }
+
+  .devtools-dropdown-button {
+    fill: var(--archon-cyan) !important;
+  }
+
+  .devtools-dropdown-button:hover,
+  .devtools-dropdown-button[aria-expanded="true"],
+  .devtools-button:not(.checked, [aria-pressed="true"]):hover {
+    background-color: var(--archon-green-hover-bg) !important;
+    color: var(--archon-orange) !important;
+    fill: var(--archon-orange) !important;
+  }
+
+  .devtools-button:not(.checked, [aria-pressed="true"]):hover::before {
+    color: var(--archon-orange) !important;
+    fill: var(--archon-orange) !important;
+  }
+
+  .devtools-button:is(.checked, [aria-pressed="true"]) {
+    background-color: var(--archon-orange-bg) !important;
+    color: var(--archon-orange) !important;
+  }
+
+  .devtools-button:is(.checked, [aria-pressed="true"])::before {
+    color: var(--archon-orange) !important;
+    fill: var(--archon-orange) !important;
+  }
+
+  #exit-button:hover {
+    background-color: var(--archon-red-bg) !important;
+  }
+
+  #exit-button:hover::before {
+    color: var(--archon-red) !important;
+    fill: var(--archon-red) !important;
+  }
+
+  .text-input {
+    background-color: var(--archon-bg) !important;
+    color: var(--archon-green) !important;
+    border: 1px solid var(--archon-green) !important;
+    border-radius: 0px !important;
+  }
+
+  .text-input:focus {
+    border-color: var(--archon-orange) !important;
+    color: var(--archon-orange) !important;
+    outline: none !important;
+  }
+
+  .text-input.invalid {
+    border-color: var(--archon-red) !important;
+    outline-color: var(--archon-red) !important;
+  }
+
+  .viewport-dimension-separator,
+  #user-agent-label {
+    color: var(--archon-cyan) !important;
+  }
+
+  /* Device Modal & Custom Device Form */
+  .device-modal {
+    background-color: var(--archon-bg-elevated) !important;
+    border: 1px solid var(--archon-green) !important;
+    border-radius: 0px !important;
+    box-shadow: none !important;
+    color: var(--archon-green) !important;
+  }
+
+  #device-modal-wrapper.opened .modal-overlay {
+    background-color: var(--archon-bg) !important;
+    opacity: 0.75 !important;
+  }
+
+  .device-modal-title,
+  .device-header {
+    color: var(--archon-cyan) !important;
+  }
+
+  .device-label {
+    color: var(--archon-green) !important;
+  }
+
+  .device-label:hover,
+  .device-label:focus-within {
+    background-color: var(--archon-green-hover-bg) !important;
+    color: var(--archon-orange) !important;
+  }
+
+  #device-form {
+    background-color: var(--archon-bg-elevated) !important;
+    border-bottom: 1px solid var(--archon-green) !important;
+  }
+
+  #device-form .device-form-label {
+    color: var(--archon-cyan) !important;
+  }
+
+  #device-form input:not([type="checkbox"]) {
+    background-color: var(--archon-bg) !important;
+    color: var(--archon-green) !important;
+    border: 1px solid var(--archon-green) !important;
+    border-radius: 0px !important;
+  }
+
+  #device-form input:not([type="checkbox"]):focus {
+    border-color: var(--archon-orange) !important;
+    color: var(--archon-orange) !important;
+    outline: none !important;
+  }
+
+  #device-add-button,
+  #device-form button {
+    background-color: var(--archon-bg) !important;
+    color: var(--archon-green) !important;
+    border: 1px solid var(--archon-green) !important;
+    border-radius: 0px !important;
+  }
+
+  #device-add-button:hover,
+  #device-form button:hover {
+    background-color: var(--archon-green-hover-bg) !important;
+    border-color: var(--archon-orange) !important;
+    color: var(--archon-orange) !important;
+  }
+
+  #device-form #device-form-save {
+    background-color: var(--archon-green) !important;
+    color: var(--archon-bg) !important;
+    border: 1px solid var(--archon-green) !important;
+  }
+
+  #device-form #device-form-save:hover {
+    background-color: var(--archon-orange) !important;
+    border-color: var(--archon-orange) !important;
+    color: var(--archon-bg) !important;
+  }
+
+  .device-input-checkbox,
+  #device-form input[type="checkbox"] {
+    appearance: none !important;
+    width: 14px !important;
+    height: 14px !important;
+    border: 1px solid var(--archon-green) !important;
+    border-radius: 0px !important;
+    background-color: var(--archon-green-checkbox-bg) !important;
+    vertical-align: middle;
+    position: relative;
+  }
+
+  .device-input-checkbox:hover,
+  #device-form input[type="checkbox"]:hover {
+    border-color: var(--archon-orange) !important;
+  }
+
+  .device-input-checkbox:checked,
+  #device-form input[type="checkbox"]:checked {
+    background-color: var(--archon-green) !important;
+    border-color: var(--archon-green) !important;
+  }
+
+  .device-input-checkbox:checked::after,
+  #device-form input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--archon-bg);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+}
+

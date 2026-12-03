@@ -22,10 +22,8 @@
   --archon-orange-rgb: 255, 169, 107;
   --archon-orange-selection: #ffa96b34;
   --archon-orange-match: #ffa96b55;
-  --archon-orange-muted: #ffa96b99;
   --archon-cyan: #36d6c3;
   --archon-cyan-rgb: 54, 214, 195;
-  --archon-cyan-muted: #36d6c385;
   --archon-teal: #299a82;
   --archon-teal-rgb: 41, 154, 130;
   --archon-teal-tint: #299a827c;
@@ -1388,112 +1386,9 @@ body {
   border-bottom: 1px solid var(--archon-green) !important;
 }
 
-/* Presence indicators: bright green for active/online, subtle green (#24bd5c75) for away/offline */
-.c-presence--active,
-.c-icon--presence-online,
-[data-qa="presence_indicator"][data-qa-presence-active="true"],
-[data-qa-presence-active="true"] {
-  color: var(--archon-green-cursor) !important;
-}
-
-.c-presence--away,
-.c-presence--inactive,
-.c-icon--presence-offline,
-[data-qa="presence_indicator"][data-qa-presence-active="false"],
-[data-qa-presence-active="false"] {
-  color: var(--archon-green-muted) !important;
-}
-
-/* Autocomplete & @mention option list hierarchy (zero white; 100% verbatim Archon VS Code palette) */
-.c-select_options_list__option,
-.c-texty_autocomplete__result,
-[role="listbox"] [role="option"] {
-  border-left: 2px solid transparent !important;
-}
-
-.c-select_options_list__option:hover,
-.c-texty_autocomplete__result:hover,
-[role="listbox"] [role="option"]:hover {
-  background-color: var(--archon-green-hover) !important;
-}
-
-.c-select_options_list__option--active,
-.c-texty_autocomplete__result--selected,
-.c-entity_autocomplete__option--selected,
-[role="listbox"] [role="option"][aria-selected="true"] {
+.c-select_options_list__option--active {
   background-color: var(--archon-orange-selection) !important;
-  border-left-color: var(--archon-orange) !important;
   color: var(--archon-orange) !important;
-}
-
-.c-select_options_list__option--active .c-base_inline_entity__primary-content,
-.c-select_options_list__option--active .c-base_list_entity__primary-content,
-.c-select_options_list__option--active .c-member__display-name,
-.c-select_options_list__option--active .c-member_name,
-.c-texty_autocomplete__result--selected .c-base_inline_entity__primary-content,
-.c-texty_autocomplete__result--selected .c-member__display-name,
-[role="listbox"] [role="option"][aria-selected="true"] .c-base_inline_entity__primary-content,
-[role="listbox"] [role="option"][aria-selected="true"] .c-base_list_entity__primary-content,
-[role="listbox"] [role="option"][aria-selected="true"] .c-member__display-name,
-[role="listbox"] [role="option"][aria-selected="true"] .c-member_name {
-  color: var(--archon-orange) !important;
-}
-
-/* Offline / away teammates in autocomplete lists use subtle green (#24bd5c75) so active users stand out */
-[role="listbox"] [role="option"]:not([aria-selected="true"]):has(.c-presence--away, .c-presence--inactive, .c-icon--presence-offline, [data-qa-presence-active="false"]) .c-base_inline_entity__primary-content,
-[role="listbox"] [role="option"]:not([aria-selected="true"]):has(.c-presence--away, .c-presence--inactive, .c-icon--presence-offline, [data-qa-presence-active="false"]) .c-base_list_entity__primary-content,
-[role="listbox"] [role="option"]:not([aria-selected="true"]):has(.c-presence--away, .c-presence--inactive, .c-icon--presence-offline, [data-qa-presence-active="false"]) .c-member__display-name,
-[role="listbox"] [role="option"]:not([aria-selected="true"]):has(.c-presence--away, .c-presence--inactive, .c-icon--presence-offline, [data-qa-presence-active="false"]) .c-member_name,
-.c-select_options_list__option:not(.c-select_options_list__option--active):has(.c-presence--away, .c-presence--inactive, .c-icon--presence-offline, [data-qa-presence-active="false"]) .c-base_inline_entity__primary-content,
-.c-select_options_list__option:not(.c-select_options_list__option--active):has(.c-presence--away, .c-presence--inactive, .c-icon--presence-offline, [data-qa-presence-active="false"]) .c-member__display-name {
-  color: var(--archon-green-muted) !important;
-}
-
-/* Secondary username / handle in autocomplete & entity lists -> muted Archon Teal (#299a82) */
-.c-member__secondary-name,
-.c-base_inline_entity__secondary-content,
-.c-base_entity__secondary-content,
-.c-base_list_entity__secondary-content,
-[role="listbox"] [role="option"] .c-member__secondary-name,
-[role="listbox"] [role="option"] .c-base_inline_entity__secondary-content {
-  color: var(--archon-teal) !important;
-}
-
-/* Custom status text in autocomplete & entity lists -> Archon Cyan (#36d6c3) */
-.c-member__status,
-.c-custom_status,
-.c-base_inline_entity__tertiary-content,
-.c-base_entity__metadata,
-[data-qa="custom_status_text"],
-[role="listbox"] [role="option"] .c-search_autocomplete__suggestion_item_metadata,
-[role="listbox"] [role="option"] .c-base_inline_entity__tertiary-content {
-  color: var(--archon-cyan) !important;
-}
-
-/* "Not in channel" right-side indicator -> subtle muted orange (#ffa96b99) */
-.c-texty_autocomplete__result_not_in_channel,
-.c-entity_autocomplete__not_in_channel,
-.c-base_list_entity__secondary-content--not-in-channel,
-[data-qa*="not_in_channel"],
-[class*="not_in_channel"],
-[class*="notInChannel"],
-[role="listbox"] [role="option"] .c-base_inline_entity__trailing-content,
-[role="listbox"] [role="option"] [class*="trailing"],
-[role="listbox"] [role="option"] [class*="suffix"],
-[role="listbox"] [role="option"] [class*="not_in"],
-[role="listbox"] [role="option"] .c-texty_autocomplete__result_subtext,
-.c-select_options_list__option > div:last-child:not(:first-child):not(:has(kbd)):not(:has(.c-keyboard_key)) {
-  color: var(--archon-orange-muted) !important;
-}
-
-/* [Enter] keyboard hint pill in autocomplete list */
-[role="listbox"] [role="option"] kbd,
-[role="listbox"] [role="option"] .c-keyboard_key,
-.c-texty_autocomplete__result_enter,
-.c-select_options_list__option--active .c-keyboard_key {
-  background-color: var(--archon-surface) !important;
-  color: var(--archon-orange) !important;
-  border: 1px solid var(--archon-orange) !important;
 }
 
 .c-search_autocomplete__suggestion_item--selected,
@@ -1509,9 +1404,7 @@ body {
 .c-search_autocomplete__suggestion_item--selected .c-base_entity__avatar-container,
 .c-search_autocomplete__quick_message_item--selected .c-base_entity__avatar-container,
 .c-select_options_list__option--active .c-base_list_entity--highlight-dark,
-.c-select_options_list__option--active .c-base_inline_entity--highlight-dark,
-[role="listbox"] [role="option"][aria-selected="true"] .c-base_list_entity--highlight-dark,
-[role="listbox"] [role="option"][aria-selected="true"] .c-base_inline_entity--highlight-dark {
+.c-select_options_list__option--active .c-base_inline_entity--highlight-dark {
   background-color: transparent !important;
 }
 
