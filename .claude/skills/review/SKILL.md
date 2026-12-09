@@ -52,7 +52,7 @@ Put them in local files at the repo root (never the scratchpad), numbered unique
 
 Each entry: number, `file:line`, then the comment exactly as it would be posted.
 
-Comment rules (see [examples.md](examples.md) for real ones the user posted):
+Comment rules (read `~/grimoire/desires/archon-hypr-dotfiles/.claude/examples/github/review-comments.md` first, real ones the user wrote by hand, and match their tone):
 
 - Starts with `M:`, `C:`, `Q:` or `S:` (letter plus colon). Never "Nit". Ask if unsure.
   - `M:` certain it can really break (like a test that passes vacuously), or backed by `css-patterns.md` or a test-patterns rule.
@@ -60,8 +60,7 @@ Comment rules (see [examples.md](examples.md) for real ones the user posted):
   - `C:` concern or remark, even low priority (start with "low priority" if unsure it can happen in a real flow).
   - `Q:` only a real question the author must answer ("intentional?").
 - Every comment opens with what we can or should do, then the details on the next lines, even without a style guide.
-- After the prefix, every line starts in lowercase: `M: tests shouldn't …`, never `M: Tests shouldn't …`.
-- When a style guide backs it, write what we can or should do, then ``(see `<file>.md:<line>`)`` with the filename only (no `docs/style-guides/` path), then any details: ``M: we can move this test to a `foo.test.ts` (see `test-patterns.md:8`), it checks `foo` and not the handler``. Never explain the rule itself, the file reference is there so the author can read it. Never open with "See".
+- When a style guide backs it, cite it with the filename only (no `docs/style-guides/` path), like ``(see `angular-patterns.md:149`)`` at the end or ``see `css-patterns.md:123`, …`` at the start. Never explain the rule itself, the file reference is there so the author can read it.
 - Never use the word "drop". Say "remove" or name the change.
 - Code changes go in a ` ```suggestion ` block covering the exact lines. Then add a line for anything else it needs, like "It needs `import assert from 'node:assert/strict'` at the top".
 - Short. One thought per line, blank line between lines. Never a paragraph.
