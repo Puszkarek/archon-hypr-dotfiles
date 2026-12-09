@@ -35,8 +35,9 @@ Only review. Don't run tests, don't fix code, don't post, comment, or push anyth
 - **CSS**: points backed by `css-patterns.md` are `M:`. Others are `C:`.
 - **PR hygiene**:
   - The title is `type(#issue): …` with the issue number, never a PR number. PRs are mentioned in the description.
+  - Check the title against the validator CI runs (under `.github/scripts/`) and its tests, not the PR template's wording. Only flag what the validator rejects. It allows a leading tag copied from the issue title, like `[BUG]:`.
   - The description is accurate and has a `Closes` line.
-  - Name problems that break CI rules in `.github/`.
+  - Name problems that break CI rules in `.github/`. Read the script or workflow that enforces a rule before citing it.
 - **Failed CI**, if asked: `gh run view`. Say whether failures touch the PR's changes, whether they're core, and compare with the latest `alpha` run.
 
 For each possible bug, give simple repro steps the user can follow by hand. Say if network throttling is needed.
@@ -56,9 +57,12 @@ Comment rules (see [examples.md](examples.md) for real ones the user posted):
 - Starts with `M:`, `C:`, `Q:` or `S:` (letter plus colon). Never "Nit". Ask if unsure.
   - `M:` certain it can really break (like a test that passes vacuously), or backed by `css-patterns.md` or a test-patterns rule.
   - `S:` suggested code change, when the author might have a reason.
-  - `C:` concern or remark, even low priority (start with "Low priority" if unsure it can happen in a real flow).
-  - `Q:` only a real question the author must answer ("Intentional?").
-- When a style guide backs it, open with ``See `docs/style-guides/<file>.md:<line>`, …``.
+  - `C:` concern or remark, even low priority (start with "low priority" if unsure it can happen in a real flow).
+  - `Q:` only a real question the author must answer ("intentional?").
+- Every comment opens with what we can or should do, then the details on the next lines, even without a style guide.
+- After the prefix, every line starts in lowercase: `M: tests shouldn't …`, never `M: Tests shouldn't …`.
+- When a style guide backs it, write what we can or should do, then ``(see `<file>.md:<line>`)`` with the filename only (no `docs/style-guides/` path), then any details: ``M: we can move this test to a `foo.test.ts` (see `test-patterns.md:8`), it checks `foo` and not the handler``. Never explain the rule itself, the file reference is there so the author can read it. Never open with "See".
+- Never use the word "drop". Say "remove" or name the change.
 - Code changes go in a ` ```suggestion ` block covering the exact lines. Then add a line for anything else it needs, like "It needs `import assert from 'node:assert/strict'` at the top".
 - Short. One thought per line, blank line between lines. Never a paragraph.
 - Casual, neutral, friendly, plain everyday words (no "drifted", "in sync", "bit tangled", "sort out"). No periods anywhere. No thanks.
@@ -72,6 +76,7 @@ Lead with a short summary: counts per file and the top risks. If asked whether i
 
 Then wait. When the user picks comments by number:
 
+- Re-read the local files first. The user may have deleted or edited comments, so post only the entries that are still there, with their current text. "All" means every entry left in the files, not the original list, minus any the user leaves out.
 - Add them to a pending GitHub review (`gh api` with the file and line) and remove them from the local file.
 - Standalone PR comments, PR description or title edits only when asked, and only on the exact target named (PR, not issue).
 - Show any message here for review before posting. Link PRs and issues instead of "both" or "whoever merges".

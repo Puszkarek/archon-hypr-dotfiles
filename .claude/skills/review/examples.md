@@ -1,8 +1,42 @@
 # Comments the user posted
 
-Real review comments, for tone and format. Newer ones (multi-line, with `suggestion` blocks) are the target.
+Real review comments, for tone and format. The first one is the current format and the target: lowercase after the prefix, what we can or should do, then ``(see `<file>.md:<line>`)`` with the filename only, then any details. Don't explain the rule, the reference is for that. The older ones below open with "See `docs/style-guides/…`" and a capital: keep their tone and line split, not that opening.
 
-## Test patterns, with a suggestion
+## Current format: rule, then see, then the fix
+
+````md
+M: we can pass the overrides as an object instead of the ternary (see `test-patterns.md:213`)
+
+```suggestion
+const insertEntry = async (
+  context: Context,
+  overrides: { readonly ownerId?: Context['creatorId'] } = {},
+): Promise<TimeEntryId> => {
+  const id = generateTimeEntryId();
+  await context.triggerWith({
+    id,
+    parentId: deriveInboxSpaceId(context.workspaceId),
+    title: 'Entry',
+    startedAt: MOCK_TIMESTAMP,
+    endedAt: (MOCK_TIMESTAMP + 3_600_000) as Timestamp, // 1 hour
+    ...overrides,
+  });
+  return id;
+};
+```
+````
+
+## Current format: moving tests, with a list
+
+```md
+M: we can move each test here to the test file of the function it checks (see `test-patterns.md:8`):
+
+- history => `use-time-entries-history-query.test.ts`
+- unpublished => `use-reports-time-entries-query.test.ts`
+- overlaps => `build-is-overlapping-sql.test.ts`
+```
+
+## Test patterns, with a suggestion (older format)
 
 ````md
 M: See `docs/style-guides/test-patterns.md:191`, an `assert` does the same check in one line without the `if`

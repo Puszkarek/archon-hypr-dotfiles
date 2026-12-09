@@ -23,6 +23,18 @@ return function(programs)
     hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
     hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
+    -- Move active window with mainMod + SHIFT + arrow keys
+    hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.move({ direction = "left" }))
+    hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
+    hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up" }))
+    hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down" }))
+
+    -- Resize active window with mainMod + CONTROL + arrow keys
+    hl.bind(mainMod .. " + CONTROL + left",  hl.dsp.window.resize({ x = -40, y = 0, relative = true }), { repeating = true })
+    hl.bind(mainMod .. " + CONTROL + right", hl.dsp.window.resize({ x = 40,  y = 0, relative = true }), { repeating = true })
+    hl.bind(mainMod .. " + CONTROL + up",    hl.dsp.window.resize({ x = 0,   y = -40, relative = true }), { repeating = true })
+    hl.bind(mainMod .. " + CONTROL + down",  hl.dsp.window.resize({ x = 0,   y = 40, relative = true }), { repeating = true })
+
     -- Switch workspaces (mainMod + [0-9]) & move active window (mainMod + SHIFT + [0-9])
     for i = 1, 10 do
         local key = i % 10 -- 10 maps to key 0
