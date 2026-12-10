@@ -1,6 +1,6 @@
 ---
-name: review
-description: Review a PR (number, branch, or the current branch) against docs/style-guides/ and its linked issue, and write review comments to local .md files for the user to pick from. Use when the user types /review or asks to review a PR or branch.
+name: rite-review
+description: Review a PR (number, branch, or the current branch) against docs/style-guides/ and its linked issue, and write review comments to local .md files for the user to pick from. Use when the user types /rite-review or asks to review a PR or branch.
 argument-hint: "[PR number | branch] [extra focus]"
 ---
 

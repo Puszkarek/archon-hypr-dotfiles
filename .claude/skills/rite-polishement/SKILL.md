@@ -1,12 +1,12 @@
 ---
-name: polishement
-description: Run the review flow on a ready PR we own (to review, QA and merge), but apply the fixes instead of writing comments. Always starts with the style guides; bugs and improvements beyond them come only when the user asks. Use when the user types /polishement or asks to polish, apply style-guide fixes, or fix a PR they own before merging.
+name: rite-polishement
+description: Run the review flow on a ready PR we own (to review, QA and merge), but apply the fixes instead of writing comments. Always starts with the style guides; bugs and improvements beyond them come only when the user asks. Use when the user types /rite-polishement or asks to polish, apply style-guide fixes, or fix a PR they own before merging.
 argument-hint: "[PR number | branch] [extra focus]"
 ---
 
 # Polishement
 
-Read [review](../review/SKILL.md) completely and follow it, with only these differences. This is for ready PRs we own and will review, QA and merge.
+Read [rite-review](../rite-review/SKILL.md) completely and follow it, with only these differences. This is for ready PRs we own and will review, QA and merge.
 
 ## What changes
 

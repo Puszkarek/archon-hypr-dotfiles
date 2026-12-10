@@ -1,6 +1,6 @@
 ---
-name: requested-changes
-description: Handle the review comments left on a PR we own. Apply the simple fixes locally as one request(x) commit per comment, reply to the comments after the user pushes, then handle the rest one by one when the user asks. Use when the user types /requested-changes or asks to apply, address or answer the review comments on their PR.
+name: rite-requested-changes
+description: Handle the review comments left on a PR we own. Apply the simple fixes locally as one request(x) commit per comment, reply to the comments after the user pushes, then handle the rest one by one when the user asks. Use when the user types /rite-requested-changes or asks to apply, address or answer the review comments on their PR.
 argument-hint: "[PR number | branch] [comment numbers]"
 ---
 
