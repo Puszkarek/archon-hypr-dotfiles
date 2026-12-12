@@ -1,0 +1,854 @@
+#!/usr/bin/env python3
+"""Generate Plymouth themes (frames + .plymouth + .script) and preview GIFs.
+
+Usage: python3 generate.py <out_dir> [theme ...] [matrix]
+
+Themes: glitch, qi, sun, sunglitch, datamosh, neon, rain, terminal, rainterm.
+Add "matrix" to render the sunburst variants in the green palette.
+Add "crt-tiles", "crt-warmup", "fade" or "short" to change the sunburst intro
+(default: crt-bands, a faulty CRT powering on in flickering bands).
+"""
+import math
+import random
+import subprocess
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "out")
+SIZE = 560          # final frame size (px)
+SS = 2              # supersampling factor
+BG = (0x23, 0x23, 0x2D)
+RED = (0xFF, 0x6B, 0x6B)
+DEEP_RED = (0x89, 0x30, 0x34)
+GREEN = (0x24, 0xBD, 0x5C)
+CYAN = (0x36, 0xD6, 0xC3)
+YELLOW = (0xF9, 0xC8, 0x59)
+CJK_FONT = "/usr/share/fonts/noto-cjk/NotoSansCJK-Black.ttc"
+
+# colour roles used by the sunburst / rain / terminal themes
+PALETTES = {
+    "red": dict(
+        RAY=RED, RAY_DEEP=DEEP_RED, STAR=YELLOW, SPLIT_A=RED, SPLIT_B=CYAN,
+        RAIN_HEAD=(0xE8, 0xFF, 0xFB), RAIN_NEAR=CYAN, RAIN_TAIL=RED,
+        TERM_TEXT=GREEN, TERM_LINE=RED, TERM_ACTIVE=YELLOW,
+    ),
+    "matrix": dict(
+        RAY=(0x24, 0xBD, 0x5C), RAY_DEEP=(0x1B, 0x4E, 0x2A), STAR=(0xB8, 0xF2, 0x38),
+        SPLIT_A=(0xFF, 0x6B, 0xCD), SPLIT_B=CYAN,
+        RAIN_HEAD=(0xEC, 0xFF, 0xE4), RAIN_NEAR=(0xAE, 0xE2, 0x9E), RAIN_TAIL=(0x24, 0xBD, 0x5C),
+        TERM_TEXT=(0xAE, 0xE2, 0x9E), TERM_LINE=(0x24, 0xBD, 0x5C), TERM_ACTIVE=(0xB8, 0xF2, 0x38),
+    ),
+}
+PALETTE_NAME = "red"
+globals().update(PALETTES["red"])
+
+
+def use_palette(name):
+    global PALETTE_NAME
+    PALETTE_NAME = name
+    globals().update(PALETTES[name])
+
+
+# ---------- helpers ----------
+
+def star_points(cx, cy, r_out, rot=-90.0):
+    r_in = r_out * 0.382
+    pts = []
+    for i in range(10):
+        r = r_out if i % 2 == 0 else r_in
+        a = math.radians(rot + i * 36)
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return pts
+
+
+def down(img):
+    return img.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+
+
+def solid(color, mask):
+    """RGBA image of `color` using `mask` (L) as alpha."""
+    img = Image.new("RGBA", mask.size, color + (0,))
+    img.putalpha(mask)
+    return img
+
+
+def scale_alpha(img, k):
+    if k >= 1:
+        return img
+    a = img.getchannel("A").point(lambda v: int(v * max(k, 0)))
+    out = img.copy()
+    out.putalpha(a)
+    return out
+
+
+def glow(img, radii=((8, 1.0), (26, 0.8))):
+    """Content with soft glow layers behind it."""
+    base = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    for r, k in radii:
+        g = img.filter(ImageFilter.GaussianBlur(r))
+        base = Image.alpha_composite(base, scale_alpha(g, k))
+    return Image.alpha_composite(base, img)
+
+
+def scanlines(img, offset=0, period=4, strength=0.45):
+    w, h = img.size
+    m = Image.new("L", (w, h), 255)
+    d = ImageDraw.Draw(m)
+    dark = int(255 * (1 - strength))
+    for y in range(offset % period, h, period):
+        d.line([(0, y), (w, y)], fill=dark)
+    out = img.copy()
+    out.putalpha(ImageChops.multiply(img.getchannel("A"), m))
+    return out
+
+
+def tint(mask, color, dx=0, dy=0):
+    layer = solid(color, mask)
+    shifted = Image.new("RGBA", mask.size, (0, 0, 0, 0))
+    shifted.paste(layer, (dx, dy), layer)
+    return shifted
+
+
+def glitch_frame(img, rng, amount):
+    """Glitch for a whole frame: shift the R and B channels apart and displace
+    slices. Unlike glitch() it adds no tinted copies, so soft see-through areas
+    (rays, glow, fades) keep their brightness. amount 0..1"""
+    if amount <= 0:
+        return img
+    r, g, b, a = img.split()
+    split = int(2 + 10 * amount)
+    out = Image.merge("RGBA", (ImageChops.offset(r, split, 0), g,
+                               ImageChops.offset(b, -split, 0), a))
+    return slices(out, rng, amount)
+
+
+def glitch(img, rng, amount):
+    """RGB split + displaced horizontal slices, for a single shape. amount 0..1"""
+    if amount <= 0:
+        return img
+    a = img.getchannel("A")
+    split = int(4 + 14 * amount)
+    red = tint(a, SPLIT_A, split, 0)
+    cyan = tint(a, SPLIT_B, -split, 0)
+    out = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    out = Image.alpha_composite(out, scale_alpha(cyan, 0.75))
+    out = Image.alpha_composite(out, scale_alpha(red, 0.75))
+    out = Image.alpha_composite(out, img)
+    return slices(out, rng, amount)
+
+
+def slices(out, rng, amount):
+    w, h = out.size
+    for _ in range(int(2 + 7 * amount)):
+        y0 = rng.randint(0, h - 10)
+        bh = rng.randint(4, int(10 + 40 * amount))
+        dx = rng.randint(-int(10 + 60 * amount), int(10 + 60 * amount))
+        band = out.crop((0, y0, w, min(h, y0 + bh)))
+        clear = Image.new("RGBA", band.size, (0, 0, 0, 0))
+        out.paste(clear, (0, y0))
+        out.paste(band, (dx, y0))
+    return out
+
+
+def compact(im, bg):
+    """Flatten onto the background colour and dither to 256 colours.
+
+    The background is a solid colour, so frames don't need alpha. Dithering
+    keeps the soft glows smooth and makes each frame ~6x smaller.
+    """
+    flat = Image.new("RGBA", im.size, bg + (255,))
+    flat.alpha_composite(im)
+    return flat.convert("RGB").quantize(256, method=Image.Quantize.MEDIANCUT,
+                                        dither=Image.Dither.FLOYDSTEINBERG)
+
+
+def save_theme(name, title, desc, intro, loop, bg=BG):
+    d = OUT / name
+    d.mkdir(parents=True, exist_ok=True)
+    for f in d.glob("*.png"):
+        f.unlink()
+    for prefix, frames in (("intro", intro), ("loop", loop)):
+        for i, im in enumerate(frames):
+            compact(im, bg).save(d / f"{prefix}-{i}.png", optimize=True)
+    r, g, b = (c / 255 for c in bg)
+    (d / f"{name}.plymouth").write_text(
+        f"""[Plymouth Theme]
+Name={title}
+Description={desc}
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/{name}
+ScriptFile=/usr/share/plymouth/themes/{name}/{name}.script
+"""
+    )
+    (d / f"{name}.script").write_text(
+        f"""# {title} - generated by generate.py
+Window.SetBackgroundTopColor({r:.4f}, {g:.4f}, {b:.4f});
+Window.SetBackgroundBottomColor({r:.4f}, {g:.4f}, {b:.4f});
+
+INTRO = {len(intro)};
+LOOP = {len(loop)};
+
+for (i = 0; i < INTRO; i++)
+  intro[i] = Image("intro-" + i + ".png");
+for (i = 0; i < LOOP; i++)
+  loop[i] = Image("loop-" + i + ".png");
+
+sprite = Sprite(intro[0]);
+sprite.SetX(Window.GetX() + Window.GetWidth() / 2 - intro[0].GetWidth() / 2);
+sprite.SetY(Window.GetY() + Window.GetHeight() / 2 - intro[0].GetHeight() / 2);
+
+tick = 0;
+
+# refresh runs at 50 Hz, frames advance every 2 ticks (25 fps)
+fun refresh_callback ()
+{{
+  f = Math.Int(tick / 2);
+  if (f < INTRO)
+    sprite.SetImage(intro[f]);
+  else
+  {{
+    n = f - INTRO;
+    sprite.SetImage(loop[n - Math.Int(n / LOOP) * LOOP]);
+  }}
+  tick++;
+}}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+"""
+    )
+    preview(name, intro, loop, bg)
+
+
+def preview(name, intro, loop, bg):
+    """Preview GIF: intro once, loop three times, on the background color."""
+    tmp = OUT / "_preview" / name
+    tmp.mkdir(parents=True, exist_ok=True)
+    for f in tmp.glob("*.png"):
+        f.unlink()
+    seq = intro + loop * 3
+    pad = 60
+    for i, im in enumerate(seq):
+        canvas = Image.new("RGBA", (SIZE + pad * 2, SIZE + pad * 2), bg + (255,))
+        canvas.alpha_composite(im, (pad, pad))
+        canvas.convert("RGB").save(tmp / f"{i:04d}.png")
+    gif = OUT / f"preview-{name}.gif"
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-framerate", "25", "-i", str(tmp / "%04d.png"),
+         "-vf", "split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a",
+         "-loop", "0", str(gif)],
+        check=True,
+    )
+
+
+# ---------- theme 1: red star + glitch ----------
+
+def star_layer(scale=1.0, color=RED):
+    S = SIZE * SS
+    m = Image.new("L", (S, S), 0)
+    ImageDraw.Draw(m).polygon(star_points(S / 2, S / 2 + S * 0.02, S * 0.30 * scale), fill=255)
+    return down(solid(color, m))
+
+
+def theme_glitch_star():
+    star = star_layer()
+    intro, loop = [], []
+    n_intro = 36
+    for i in range(n_intro):
+        rng = random.Random(1000 + i)
+        t = i / (n_intro - 1)
+        # flicker on: random visibility early, steady at end
+        vis = t > 0.75 or rng.random() < 0.25 + 0.7 * t
+        frame = star if vis else Image.new("RGBA", star.size, (0, 0, 0, 0))
+        frame = scale_alpha(frame, 0.35 + 0.65 * t)
+        frame = glitch(frame, rng, (1 - t) ** 1.3)
+        frame = glow(frame, ((10, 0.9 * t), (34, 0.7 * t)))
+        intro.append(scanlines(frame, offset=i))
+    n_loop = 50
+    for i in range(n_loop):
+        rng = random.Random(5000 + i)
+        pulse = 0.5 + 0.5 * math.sin(2 * math.pi * i / n_loop)
+        frame = star
+        burst = 0.55 if i in (31, 32) else (0.25 if i in (30, 33) else 0)
+        frame = glitch(frame, rng, burst)
+        frame = glow(frame, ((10, 0.6 + 0.4 * pulse), (34, 0.45 + 0.45 * pulse)))
+        loop.append(scanlines(frame, offset=i))
+    save_theme("red-star-glitch", "Red Star Glitch",
+               "Red star that glitches in, with scanlines and a pulsing glow", intro, loop)
+
+
+# ---------- theme 2: neon 启 drawn stroke by stroke ----------
+
+def glyph_components(ch, font_size):
+    S = SIZE * SS
+    font = ImageFont.truetype(CJK_FONT, font_size * SS, index=2)  # index 2 = SC
+    m = Image.new("L", (S, S), 0)
+    d = ImageDraw.Draw(m)
+    l, t, r, b = d.textbbox((0, 0), ch, font=font)
+    d.text(((S - (r - l)) / 2 - l, (S - (b - t)) / 2 - t), ch, font=font, fill=255)
+    m = m.point(lambda v: 255 if v > 110 else 0)
+    # label connected components with floodfill
+    lab = m.copy()
+    px = lab.load()
+    comps = []
+    k = 1
+    for y in range(0, S, 2):
+        for x in range(0, S, 2):
+            if px[x, y] == 255:
+                ImageDraw.floodfill(lab, (x, y), k)
+                cm = lab.point(lambda v, k=k: 255 if v == k else 0)
+                comps.append(cm)
+                k += 1
+                if k >= 255:
+                    raise RuntimeError("too many components")
+    comps = [c for c in comps if c.getbbox() and
+             (c.getbbox()[2] - c.getbbox()[0]) * (c.getbbox()[3] - c.getbbox()[1]) > 200]
+    comps.sort(key=lambda c: (c.getbbox()[1] // 40, c.getbbox()[0]))
+    return m, comps
+
+
+def wipe_mask(comp, t):
+    """Reveal part of a component along its long axis. Returns (revealed, edge)."""
+    S = comp.size[0]
+    x0, y0, x1, y1 = comp.getbbox()
+    w, h = x1 - x0, y1 - y0
+    grad = Image.linear_gradient("L")  # black top -> white bottom
+    if w > h * 1.3:
+        grad = grad.rotate(90, expand=True).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    grad = grad.resize((w, h))
+    full = Image.new("L", (S, S), 255)
+    full.paste(grad, (x0, y0))
+    cut = int(t * 255)
+    revealed = ImageChops.multiply(comp, full.point(lambda v: 255 if v <= cut else 0))
+    edge = ImageChops.multiply(comp, full.point(lambda v: 255 if cut - 18 < v <= cut else 0))
+    return revealed, edge
+
+
+def neon(mask_ss, core=(0xFF, 0xB4, 0xB4), color=RED, k=1.0):
+    m = mask_ss.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+    body = solid(color, m)
+    inner = solid(core, m.filter(ImageFilter.MinFilter(11)).filter(ImageFilter.GaussianBlur(2)))
+    img = Image.alpha_composite(body, scale_alpha(inner, 0.7))
+    return glow(img, ((6, 1.0 * k), (18, 0.9 * k), (44, 0.6 * k)))
+
+
+def theme_neon_qi():
+    full, comps = glyph_components("启", 300)
+    S = SIZE * SS
+    per = 12
+    intro = []
+    done = Image.new("L", (S, S), 0)
+    for ci, comp in enumerate(comps):
+        for j in range(per):
+            t = (j + 1) / per
+            rev, edge = wipe_mask(comp, t)
+            mask = ImageChops.lighter(done, rev)
+            frame = neon(mask, k=0.55)
+            tip = solid((0xFF, 0xFF, 0xFF), edge.resize((SIZE, SIZE), Image.Resampling.LANCZOS))
+            frame = Image.alpha_composite(frame, glow(tip, ((5, 1.0),)))
+            intro.append(frame)
+        done = ImageChops.lighter(done, comp)
+    # power-on flash
+    for k in (1.6, 1.3, 0.4, 1.4, 1.1):
+        intro.append(neon(full, k=k))
+    n_loop = 50
+    loop = []
+    for i in range(n_loop):
+        pulse = 0.5 + 0.5 * math.sin(2 * math.pi * i / n_loop)
+        k = 0.85 + 0.35 * pulse
+        if i in (37, 39):   # neon buzz flicker
+            k = 0.35
+        loop.append(neon(full, k=k))
+    save_theme("neon-qi", "Neon Qi",
+               "Neon red 启 (start) drawn stroke by stroke, then a humming glow", intro, loop)
+
+
+# ---------- theme 3: propaganda sunburst ----------
+
+def sunburst(angle, reach):
+    S = SIZE * SS
+    c = S / 2
+    rays = Image.new("L", (S, S), 0)
+    d = ImageDraw.Draw(rays)
+    n = 16
+    R = S * 0.75 * reach
+    for i in range(n):
+        a0 = math.radians(angle + i * 360 / n)
+        a1 = math.radians(angle + i * 360 / n + 360 / n / 2)
+        d.polygon([(c, c), (c + R * math.cos(a0), c + R * math.sin(a0)),
+                   (c + R * math.cos(a1), c + R * math.sin(a1))], fill=255)
+    # radial fade so rays melt into the background
+    fade = Image.new("L", (S, S), 0)  # 255 centre -> 0 at 48% of the size
+    fd = ImageDraw.Draw(fade)
+    steps = 120
+    for k in range(steps, 0, -1):
+        rr = S * 0.48 * k / steps
+        v = int(255 * (1 - (k / steps) ** 2))
+        fd.ellipse([c - rr, c - rr, c + rr, c + rr], fill=v)
+    rays = ImageChops.multiply(rays, fade)
+    rays = rays.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+    base = solid(RAY_DEEP, fade.resize((SIZE, SIZE)).point(lambda v: int(v * 0.55)))
+    return Image.alpha_composite(base, scale_alpha(solid(RAY, rays), 0.55))
+
+
+def theme_sunburst():
+    n_intro = 24
+    period = 360 / 16
+    n_loop = 60
+    intro = []
+    for i in range(n_intro):
+        t = (i + 1) / n_intro
+        e = 1 - (1 - t) ** 3
+        frame = sunburst(-period * (n_intro - i) / n_loop, 0.2 + 0.8 * e)
+        star = star_layer(scale=0.55 * e + 0.05, color=YELLOW)
+        frame = Image.alpha_composite(frame, glow(star, ((8, 0.8), (24, 0.5))))
+        intro.append(frame)
+    loop = []
+    star = glow(star_layer(scale=0.6, color=YELLOW), ((8, 0.8), (24, 0.5)))
+    for i in range(n_loop):
+        frame = sunburst(period * i / n_loop, 1.0)
+        loop.append(Image.alpha_composite(frame, star))
+    save_theme("red-sunburst", "Red Sunburst",
+               "Poster-style red sunburst rotating behind a gold star", intro, loop)
+
+
+# ---------- theme 4: sunburst + glitch / cyberpunk ----------
+
+def hud_ring(angle, alpha=1.0):
+    """Thin cyan ring: dashed outer ring, ticks, and a solid inner ring."""
+    S = SIZE * SS
+    c = S / 2
+    m = Image.new("L", (S, S), 0)
+    d = ImageDraw.Draw(m)
+    r1 = S * 0.36
+    n = 24
+    for i in range(n):
+        a0 = angle + i * 360 / n
+        d.arc([c - r1, c - r1, c + r1, c + r1], a0, a0 + 360 / n * 0.55, fill=255, width=4 * SS)
+    r2 = S * 0.33
+    d.ellipse([c - r2, c - r2, c + r2, c + r2], outline=150, width=1 * SS)
+    for i in range(4):  # four bright brackets
+        a0 = -angle * 0.5 + i * 90 - 8
+        r3 = S * 0.395
+        d.arc([c - r3, c - r3, c + r3, c + r3], a0, a0 + 16, fill=255, width=3 * SS)
+    m = m.resize((SIZE, SIZE), Image.Resampling.LANCZOS).point(lambda v: int(v * alpha))
+    return glow(solid(CYAN, m), ((4, 0.9),))
+
+
+def theme_sunburst_glitch():
+    period = 360 / 16
+    n_intro, n_loop = 32, 60
+    gold = star_layer(scale=0.6, color=YELLOW)
+    intro = []
+    for i in range(n_intro):
+        rng = random.Random(9000 + i)
+        t = (i + 1) / n_intro
+        e = 1 - (1 - t) ** 3
+        frame = sunburst(-period * (n_intro - i) / n_loop, 0.2 + 0.8 * e)
+        frame = Image.alpha_composite(frame, hud_ring(15 * (n_intro - i) / n_loop, alpha=e))
+        vis = t > 0.7 or rng.random() < 0.3 + 0.7 * t
+        star = gold if vis else Image.new("RGBA", gold.size, (0, 0, 0, 0))
+        star = glitch(scale_alpha(star, 0.4 + 0.6 * t), rng, (1 - t) ** 1.2)
+        frame = Image.alpha_composite(frame, glow(star, ((8, 0.8 * t), (24, 0.5 * t))))
+        frame = glitch_frame(frame, rng, 0.35 * (1 - t))
+        intro.append(scanlines(frame, offset=i, strength=0.3))
+    loop = []
+    bursts = {18: 0.3, 19: 0.6, 20: 0.25, 44: 0.5, 45: 0.2}
+    for i in range(n_loop):
+        rng = random.Random(12000 + i)
+        pulse = 0.5 + 0.5 * math.sin(2 * math.pi * i / n_loop)
+        frame = sunburst(period * i / n_loop, 1.0)
+        # ring turns against the rays, one dash period per loop (seamless)
+        frame = Image.alpha_composite(frame, hud_ring(-15 * i / n_loop))
+        b = bursts.get(i, 0)
+        star = glitch(gold, rng, b)
+        frame = Image.alpha_composite(frame, glow(star, ((8, 0.6 + 0.4 * pulse), (24, 0.35 + 0.35 * pulse))))
+        if b:
+            frame = glitch_frame(frame, rng, b * 0.6)
+        loop.append(scanlines(frame, offset=i, strength=0.3))
+    save_theme("red-sunburst-glitch", "Red Sunburst Glitch",
+               "Red sunburst with a cyan HUD ring, scanlines and a glitching gold star", intro, loop)
+
+
+# ---------- sunburst variants without the HUD ring ----------
+
+MAGENTA = (0xFF, 0x6B, 0xCD)
+CJK_BOLD = "/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc"
+
+
+def cjk_font(size, family="Noto Sans Mono CJK SC"):
+    for idx in range(12):
+        try:
+            f = ImageFont.truetype(CJK_BOLD, size, index=idx)
+        except OSError:
+            break
+        if f.getname()[0] == family:
+            return f
+    raise RuntimeError(f"{family} not found")
+
+
+def circle_fade(radius_frac=0.48):
+    S = SIZE
+    c = S / 2
+    fade = Image.new("L", (S, S), 0)
+    fd = ImageDraw.Draw(fade)
+    steps = 80
+    for k in range(steps, 0, -1):
+        rr = S * radius_frac * k / steps
+        fd.ellipse([c - rr, c - rr, c + rr, c + rr], fill=int(255 * (1 - (k / steps) ** 2)))
+    return fade
+
+
+def vhs_band(img, y, h=34, shift=14):
+    out = img.copy()
+    y0, y1 = max(0, int(y)), min(SIZE, int(y + h))
+    if y1 <= y0:
+        return out
+    for yy in range(y0, y1, 2):
+        k = math.sin(math.pi * (yy - y) / h)
+        row = img.crop((0, yy, SIZE, yy + 2))
+        out.paste(Image.new("RGBA", row.size, (0, 0, 0, 0)), (0, yy))
+        out.paste(row, (int(shift * k), yy))
+    light = Image.new("RGBA", (SIZE, y1 - y0), (255, 255, 255, 22))
+    out.alpha_composite(light, (0, y0))
+    return out
+
+
+def corrupt_blocks(img, rng, n):
+    out = img.copy()
+    for _ in range(n):
+        w, h = rng.randint(30, 140), rng.randint(6, 26)
+        x, y = rng.randint(60, SIZE - 200), rng.randint(60, SIZE - 100)
+        block = img.crop((x, y, x + w, y + h))
+        if rng.random() < 0.5:
+            block = Image.merge("RGBA", (block.getchannel("B"), block.getchannel("R"),
+                                         block.getchannel("G"), block.getchannel("A")))
+        out.paste(block, (x + rng.randint(-60, 60), y + rng.randint(-10, 10)))
+    return out
+
+
+def neon_rays(angle, reach, n=32):
+    S = SIZE * SS
+    c = S / 2
+    m1 = Image.new("L", (S, S), 0)
+    m2 = Image.new("L", (S, S), 0)
+    R = S * 0.5 * reach
+    r0 = S * 0.20
+    for i in range(n):
+        a = math.radians(angle + i * 360 / n)
+        m = m1 if i % 2 == 0 else m2
+        ImageDraw.Draw(m).line([(c + r0 * math.cos(a), c + r0 * math.sin(a)),
+                                (c + R * math.cos(a), c + R * math.sin(a))], fill=255, width=3 * SS)
+    fade = circle_fade()
+    out = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    for m, col in ((m1, RED), (m2, MAGENTA)):
+        m = ImageChops.multiply(m.resize((SIZE, SIZE), Image.Resampling.LANCZOS), fade)
+        out = Image.alpha_composite(out, solid(col, m))
+    return glow(out, ((5, 1.0), (14, 0.6)))
+
+
+def neon_star(scale=0.6):
+    S = SIZE * SS
+    pts = star_points(S / 2, S / 2 + S * 0.02, S * 0.30 * scale)
+    out = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    for col, dx in ((CYAN, -3), (MAGENTA, 3), ((0xFF, 0xE8, 0xF4), 0)):
+        m = Image.new("L", (S, S), 0)
+        ImageDraw.Draw(m).line(pts + [pts[0]], fill=255, width=5 * SS, joint="curve")
+        m = m.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+        layer = solid(col, m)
+        shifted = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+        shifted.paste(layer, (dx, 0), layer)
+        out = Image.alpha_composite(out, scale_alpha(shifted, 0.9))
+    fill = Image.new("L", (S, S), 0)
+    ImageDraw.Draw(fill).polygon(pts, fill=255)
+    fill = solid(BG, fill.resize((SIZE, SIZE), Image.Resampling.LANCZOS))
+    return Image.alpha_composite(fill, glow(out, ((6, 1.0), (20, 0.7))))
+
+
+RAIN_CHARS = "启动系统人民革命红星龙电网数据核心芯片零壹终端协议"
+
+
+def glyph_rain(i, n_loop, rng_seed=77):
+    font = cjk_font(18)
+    rng = random.Random(rng_seed)
+    img = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    step = 22
+    cols = SIZE // step
+    for col in range(cols):
+        speed = rng.choice((1, 2))       # whole cycles per loop -> seamless
+        phase = rng.random()
+        trail = rng.randint(6, 14)
+        chars = [rng.choice(RAIN_CHARS) for _ in range(40)]
+        head = ((phase + speed * i / n_loop) % 1.0) * (SIZE + trail * step) - step
+        for k in range(trail):
+            y = head - k * step
+            if y < -step or y > SIZE:
+                continue
+            slot = int((y // step)) % len(chars)
+            if k == 0:
+                fill = RAIN_HEAD + (255,)
+            else:
+                a = int(220 * (1 - k / trail))
+                fill = RAIN_NEAR + (a,) if k < 3 else RAIN_TAIL + (a,)
+            d.text((col * step + 2, y), chars[slot], font=font, fill=fill)
+    a = ImageChops.multiply(img.getchannel("A"), circle_fade(0.5))
+    img.putalpha(a)
+    return glow(img, ((3, 0.6),))
+
+
+def terminal_overlay(i, n_loop, intro_t=None):
+    font = cjk_font(17)
+    img = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    x0, y0 = 120, 470
+    d.rectangle([x0 - 12, y0 - 10, SIZE - x0 + 12, y0 + 62], fill=BG + (215,),
+                outline=TERM_LINE + (120,), width=1)
+    label = "SYS::BOOT // 启动中"
+    if intro_t is not None:
+        label = label[:int(len(label) * min(1, intro_t * 1.4))]
+    cursor = "█" if (i // 6) % 2 == 0 else " "
+    d.text((x0, y0), label + cursor, font=font, fill=TERM_TEXT + (255,))
+    nblocks = 20
+    filled = nblocks if intro_t is None else int(round(nblocks * intro_t))
+    head = (i * nblocks * 2 // n_loop) % nblocks if intro_t is None else -1
+    bw = (SIZE - 2 * x0) / nblocks
+    for b in range(nblocks):
+        bx = x0 + b * bw
+        on = b < filled
+        col = TERM_LINE + (90,) if on else TERM_LINE + (40,)
+        if head >= 0 and (b == head or b == (head - 1) % nblocks):
+            col = TERM_ACTIVE + (255,)
+        d.rectangle([bx + 1, y0 + 32, bx + bw - 2, y0 + 48], fill=col)
+    return glow(img, ((4, 0.5),))
+
+
+INTRO_STYLE = "crt-bands"   # crt-bands | crt-tiles | crt-warmup | fade | short
+
+OFF = ("off", 0, 0, 0)
+
+# faulty CRT power-on plans: (mode, amount, vertical roll, glitch) per frame.
+# The picture is always at full colour; the plan only decides which parts show.
+CRT_PLANS = {
+    # random horizontal bands flicker in while the picture rolls
+    "crt-bands": (
+        [OFF] * 3
+        + [("beam", 0, 0, 0), ("strip", 0, 0, 0)]
+        + [OFF] * 3
+        + [("bands", 0.25, r, 0.6) for r in (140, 110, 80, 50)]
+        + [OFF] * 2
+        + [("bands", 0.15, -60, 0.8), ("bands", 0.15, -30, 0.8)]
+        + [("bands", 0.55, r, 0.5) for r in (70, 50, 30, 18, 8, 0)]
+        + [OFF]
+        + [("bands", 0.85, r, 0.4) for r in (12, -6, 4, 0, 0, 0)]
+        + [("full", 1, 0, 0.7), ("full", 1, 0, 0.45), ("full", 1, 0, 0.2)]
+        + [("full", 1, 0, 0)] * 8
+    ),
+    # the picture lights up in rectangular pieces, a few at a time
+    "crt-tiles": (
+        [OFF] * 3
+        + [("tiles", 0.08, 0, 0.3), ("tiles", 0.12, 0, 0.3), OFF, OFF]
+        + [("tiles", 0.25, 0, 0.4), ("tiles", 0.3, 0, 0.4), ("tiles", 0.18, 0, 0.6), OFF]
+        + [("tiles", 0.4, 0, 0.4), ("tiles", 0.5, 0, 0.4), ("tiles", 0.55, 0, 0.3)]
+        + [("tiles", 0.2, 0, 0.8), OFF]
+        + [("tiles", c, 0, 0.3) for c in (0.6, 0.68, 0.75, 0.8, 0.86)]
+        + [("tiles", 0.5, 0, 0.6)]
+        + [("tiles", c, 0, 0.2) for c in (0.9, 0.94, 0.97)]
+        + [("full", 1, 0, 0.7), ("full", 1, 0, 0.4), ("full", 1, 0, 0.15)]
+        + [("full", 1, 0, 0)] * 8
+    ),
+    # dot -> line -> picture stretches open, collapses once, opens again rolling
+    "crt-warmup": (
+        [OFF] * 3
+        + [("dot", 0, 0, 0)] * 2
+        + [("beam", 0, 0, 0)] * 2
+        + [("squash", h, 0, 0.3) for h in (0.04, 0.12, 0.3, 0.45)]
+        + [("squash", 0.2, 0, 0.5), ("beam", 0, 0, 0), OFF, OFF]
+        + [("beam", 0, 0, 0)]
+        + [("squash", h, r, 0.4) for h, r in ((0.25, 0), (0.55, 160), (0.8, 120), (0.95, 90))]
+        + [("full", 1, r, 0.3) for r in (70, 50, 34, 22, 12, 6, 2)]
+        + [OFF]
+        + [("full", 1, 0, 0.7), ("full", 1, 0, 0.4), ("full", 1, 0, 0.15)]
+        + [("full", 1, 0, 0)] * 8
+    ),
+}
+
+
+def beam(height):
+    """Bright horizontal CRT beam line through the middle."""
+    m = Image.new("L", (SIZE, SIZE), 0)
+    c = SIZE // 2
+    d = ImageDraw.Draw(m)
+    for x in range(40, SIZE - 40):
+        k = math.sin(math.pi * (x - 40) / (SIZE - 80))
+        d.line([(x, c - height), (x, c + height)], fill=int(255 * k))
+    return glow(solid((0xFF, 0xFF, 0xFF), m), ((3, 1.0), (12, 0.8)))
+
+
+def dot():
+    m = Image.new("L", (SIZE, SIZE), 0)
+    c = SIZE // 2
+    ImageDraw.Draw(m).ellipse([c - 4, c - 4, c + 4, c + 4], fill=255)
+    return glow(solid((0xFF, 0xFF, 0xFF), m), ((4, 1.0), (14, 0.9)))
+
+
+def masked(frame, m):
+    """Keep only the parts of `frame` where mask `m` is white.
+
+    Uses `m` alone as the paste mask: multiplying it with the frame's alpha
+    would apply the alpha twice and fade every see-through part.
+    """
+    out = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+    out.paste(frame, (0, 0), m)
+    return out
+
+
+TILE_SEED = random.Random(4242)
+TILES = []   # (box, threshold): a tile shows once coverage passes its threshold
+_y = 0
+while _y < SIZE:
+    _h = TILE_SEED.randint(28, 90)
+    _x = 0
+    while _x < SIZE:
+        _w = TILE_SEED.randint(40, 150)
+        TILES.append(((_x, _y, _x + _w - 1, _y + _h - 1), TILE_SEED.random()))
+        _x += _w
+    _y += _h
+
+
+def crt_frame(full, i, rng, plan):
+    mode, amount, roll, g = plan[i]
+    empty = Image.new("RGBA", full.size, (0, 0, 0, 0))
+    if mode == "off":
+        return empty
+    if mode == "dot":
+        return dot()
+    if mode == "beam":
+        return beam(1)
+    frame = ImageChops.offset(full, 0, roll) if roll else full
+    if mode == "strip":   # beam opens into a thin slice of the picture
+        m = Image.new("L", full.size, 0)
+        ImageDraw.Draw(m).rectangle([0, SIZE // 2 - 26, SIZE, SIZE // 2 + 26], fill=255)
+        frame = Image.alpha_composite(masked(frame, m), scale_alpha(beam(2), 0.6))
+    elif mode == "bands":
+        m = Image.new("L", full.size, 0)
+        d = ImageDraw.Draw(m)
+        y = 0
+        while y < SIZE:
+            h = rng.randint(8, 44)
+            if rng.random() < amount:
+                d.rectangle([0, y, SIZE, y + h - 1], fill=255)
+            y += h
+        frame = masked(frame, m)
+    elif mode == "tiles":
+        m = Image.new("L", full.size, 0)
+        d = ImageDraw.Draw(m)
+        for box, th in TILES:
+            # tiles past the threshold show, with a few dropping out each frame
+            if th < amount and rng.random() > 0.12:
+                d.rectangle(box, fill=255)
+        frame = masked(frame, m)
+    elif mode == "squash":   # picture squeezed into a strip that opens up
+        h = max(2, int(SIZE * amount))
+        strip = frame.resize((SIZE, h), Image.Resampling.BILINEAR)
+        frame = empty.copy()
+        frame.alpha_composite(strip, (0, (SIZE - h) // 2))
+    if g:
+        frame = glitch_frame(frame, rng, g)
+        frame = corrupt_blocks(frame, rng, int(2 + 6 * g))
+    return frame
+
+
+def theme_sunburst_variant(style):
+    period = 360 / 16
+    n_loop = 60
+    plan = CRT_PLANS.get(INTRO_STYLE)
+    n_intro = len(plan) if plan else {"fade": 32, "short": 10}[INTRO_STYLE]
+    gold = neon_star() if style == "neon" else star_layer(scale=0.6, color=STAR)
+    bursts = {18: 0.3, 19: 0.6, 20: 0.25, 44: 0.5, 45: 0.2}
+
+    def rays(angle, reach):
+        return neon_rays(angle, reach) if style == "neon" else sunburst(angle, reach)
+
+    def build(i, t, intro):
+        rng = random.Random((7000 if intro else 15000) + i + sum(map(ord, style)))
+        if intro and plan:
+            return build_crt(i, t, rng)
+        e = 1 - (1 - t) ** 3 if intro else 1.0
+        angle = -period * (n_intro - i) / n_loop if intro else period * i / n_loop
+        frame = rays(angle, 0.2 + 0.8 * e)
+        if style in ("rain", "rainterm"):
+            rain = glyph_rain(i if not intro else i - n_intro, n_loop)
+            frame = Image.alpha_composite(frame, scale_alpha(rain, 0.75 * e))
+        b = 0 if intro else bursts.get(i, 0)
+        if intro:
+            vis = t > 0.7 or rng.random() < 0.3 + 0.7 * t
+            star = gold if vis else Image.new("RGBA", gold.size, (0, 0, 0, 0))
+            star = glitch(scale_alpha(star, 0.4 + 0.6 * t), rng, (1 - t) ** 1.2)
+        else:
+            star = glitch(gold, rng, b)
+        if style != "neon":
+            pulse = 0.5 + 0.5 * math.sin(2 * math.pi * i / n_loop)
+            k = t if intro else 1.0
+            star = glow(star, ((8, (0.6 + 0.4 * pulse) * k), (24, (0.35 + 0.35 * pulse) * k)))
+        frame = Image.alpha_composite(frame, star)
+        if style in ("terminal", "rainterm"):
+            frame = Image.alpha_composite(frame, terminal_overlay(i, n_loop, t if intro else None))
+        if style == "datamosh":
+            g = 0.5 * (1 - t) if intro else b
+            if g:
+                frame = glitch_frame(frame, rng, g)
+                frame = corrupt_blocks(frame, rng, int(3 + 10 * g))
+            band_y = (i / (n_intro if intro else n_loop)) * (SIZE + 80) - 40
+            frame = vhs_band(frame, band_y)
+        elif intro:
+            frame = glitch_frame(frame, rng, 0.35 * (1 - t))
+        elif b:
+            frame = glitch_frame(frame, rng, b * 0.6)
+        return scanlines(frame, offset=i, strength=0.3)
+
+    def build_crt(i, t, rng):
+        """Picture is always at full colour; the CRT decides which parts show."""
+        angle = -period * (n_intro - i) / n_loop
+        frame = rays(angle, 1.0)
+        if style in ("rain", "rainterm"):
+            frame = Image.alpha_composite(frame, scale_alpha(glyph_rain(i - n_intro, n_loop), 0.75))
+        pulse = 0.5 + 0.5 * math.sin(2 * math.pi * i / n_loop)
+        frame = Image.alpha_composite(frame, glow(gold, ((8, 0.6 + 0.4 * pulse), (24, 0.35 + 0.35 * pulse))))
+        if style in ("terminal", "rainterm"):
+            frame = Image.alpha_composite(frame, terminal_overlay(i, n_loop, t))
+        return scanlines(crt_frame(frame, i, rng, plan), offset=i, strength=0.3)
+
+    intro = [build(i, (i + 1) / n_intro, True) for i in range(n_intro)]
+    loop = [build(i, 1.0, False) for i in range(n_loop)]
+    titles = {"datamosh": "VHS datamosh", "neon": "neon outline",
+              "rain": "glyph rain", "terminal": "terminal readout", "rainterm": "glyph rain and terminal readout"}
+    suffix = "" if PALETTE_NAME == "red" else f"-{PALETTE_NAME}"
+    if INTRO_STYLE != "crt-bands":
+        suffix += f"-{INTRO_STYLE}"
+    save_theme(f"sunburst-{style}{suffix}", f"Sunburst {titles[style].title()}{suffix.replace('-', ' ').title()}",
+               f"Red sunburst with a glitching star, {titles[style]} style", intro, loop)
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    which = sys.argv[2:] or ["glitch", "qi", "sun"]
+    if "glitch" in which:
+        theme_glitch_star()
+    if "qi" in which:
+        theme_neon_qi()
+    if "matrix" in which:
+        use_palette("matrix")
+    for intro_style in ("fade", "short", "crt-bands", "crt-tiles", "crt-warmup"):
+        if intro_style in which:
+            INTRO_STYLE = intro_style
+    if "sun" in which:
+        theme_sunburst()
+    if "sunglitch" in which:
+        theme_sunburst_glitch()
+    for style in ("datamosh", "neon", "rain", "terminal", "rainterm"):
+        if style in which:
+            theme_sunburst_variant(style)

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Sunburst Glyph Rain And Terminal Readout Matrix
+Description=Red sunburst with a glitching star, glyph rain and terminal readout style
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/sunburst-rainterm-matrix
+ScriptFile=/usr/share/plymouth/themes/sunburst-rainterm-matrix/sunburst-rainterm-matrix.script
