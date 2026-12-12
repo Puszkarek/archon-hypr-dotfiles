@@ -31,7 +31,10 @@ Only review. Don't run tests, don't fix code, don't post, comment, or push anyth
   - Real flows that could break, like an API that never replies, or a modal that never closes.
   - Say whether it's a proper fix or a workaround, compared with how it worked before.
   - Flag options or behavior the PR removed silently (like a custom query that was accepted before).
-- **Design**: the code is the source of truth, not Figma. Never suggest something that changes the current design. If it's a design call, write "might be worth checking with design if …".
+- **Design**: the code is the source of truth, not Figma. Never suggest something that changes the current design. Never suggest checking with design: when a change looks like a design call, write a `C:` that states the change and ask the author at the end of the last line, like "…, is this intended?".
+- **Don't flag**:
+  - The AGENTS.md "Constants" rule (precomputed literals). `12 * millisecondsInHour` is fine, and so are date-fns converters.
+  - Public Angular `viewChild`, `viewChildren`, `contentChild`, `contentChildren`, `input`, `output` and `model` fields. A Biome rule requires them public (`packages/frontend/tools/biome/angular-public-api-fields.grit`). Check the rules under `packages/frontend/tools/biome/` before any visibility comment.
 - **CSS**: points backed by `css-patterns.md` are `M:`. Others are `C:`.
 - **PR hygiene**:
   - The title is `type(#issue): …` with the issue number, never a PR number. PRs are mentioned in the description.
@@ -52,19 +55,23 @@ Put them in local files at the repo root (never the scratchpad), numbered unique
 
 Each entry: number, `file:line`, then the comment exactly as it would be posted.
 
-Comment rules (read `~/grimoire/desires/archon-hypr-dotfiles/.claude/examples/github/review-comments.md` first, real ones the user wrote by hand, and match their tone):
+Comment rules. Read `~/grimoire/desires/archon-hypr-dotfiles/.claude/examples/github/review-comments.md` and these rules again before drafting any comment, even a follow-up late in the session or after a context summary. The examples are real ones the user wrote by hand: match their tone and line split. Where their wording differs from these rules, the rules win.
 
-- Starts with `M:`, `C:`, `Q:` or `S:` (letter plus colon). Never "Nit". Ask if unsure.
-  - `M:` certain it can really break (like a test that passes vacuously), or backed by `css-patterns.md` or a test-patterns rule.
+- Starts with `M:`, `C:`, `Q:` or `S:` (letter plus colon). Never "Nit". Ask if unsure, don't invent a label.
+  - `M:` certain it can really break (like a test that passes vacuously), or backed by any style guide.
   - `S:` suggested code change, when the author might have a reason.
-  - `C:` concern or remark, even low priority (start with "low priority" if unsure it can happen in a real flow).
-  - `Q:` only a real question the author must answer ("intentional?").
+  - `C:` concern or remark, even a low-priority one. Never write "low priority".
+  - `Q:` only a real question the author must answer. To ask whether a change is intended, use a `C:` instead, see Design above.
+- After the prefix, start in lowercase.
 - Every comment opens with what we can or should do, then the details on the next lines, even without a style guide.
-- When a style guide backs it, cite it with the filename only (no `docs/style-guides/` path), like ``(see `angular-patterns.md:149`)`` at the end or ``see `css-patterns.md:123`, …`` at the start. Never explain the rule itself, the file reference is there so the author can read it.
-- Never use the word "drop". Say "remove" or name the change.
-- Code changes go in a ` ```suggestion ` block covering the exact lines. Then add a line for anything else it needs, like "It needs `import assert from 'node:assert/strict'` at the top".
+- Write direct recommendations: "we can …" or "we should …". Never "might be worth …", "worth …", "could we …?" or any other question.
+- When a style guide backs it, cite it at the end of the first line with the filename and line only (no `docs/style-guides/` path), like ``(see `angular-patterns.md:149`)``. Never open with "See …". Never explain the rule itself, the file reference is there so the author can read it.
+- Test determinism (`if`, ternary, `?.`, `??`, real waits, `setTimeout`, `vi.waitFor`, casts, `Date.now()`): say the test should stay deterministic, like "we should avoid … in tests, so they stay deterministic". One comment per construct.
+- Never use the words "drop" or "can go". Say "we can remove X" or name the change.
+- Code changes go in a ` ```suggestion ` block covering the exact lines. Never add a line about the imports it needs. Other changes that aren't obvious, like a rename that also touches the template, are fine to mention.
 - Short. One thought per line, blank line between lines. Never a paragraph.
 - Casual, neutral, friendly, plain everyday words (no "drifted", "in sync", "bit tangled", "sort out"). No periods anywhere. No thanks.
+- No usage counts like "used in 25 files", unless the user asks or the count is the whole point.
 - Stands on its own: name the code, never "same as above" without a link. One topic per comment, unless the user asks to group them.
 - Rephrase the user's idea; don't paste their exact words back.
 - Only state facts you checked. Never mention recordings, screenshots or toasts that don't exist. When the user attaches recordings, rename them, put the reference in the comment, and add a short description.

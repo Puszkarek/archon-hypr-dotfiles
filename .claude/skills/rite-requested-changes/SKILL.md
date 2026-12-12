@@ -30,6 +30,7 @@ The user decides every step after the first one. Do only what they ask. Don't of
 
    - A comment's number `x` is its thread's position in that list, counting from 1. Resolved threads and bot comments count too, so the numbers stay the same between review rounds.
    - Handle only open threads whose last comment isn't the user's. If `$ARGUMENTS` names numbers, handle only those.
+   - Bot threads (like `github-actions` or `unvoid-reviewer`) get fixes only, never a reply or a `COMMENTS.md` entry. The one exception is a fix that isn't a commit, like a PR description edit: the bot can't resolve that thread on its own, so it gets a short reply.
 3. Read each thread and the code it points at, enough to tell whether it's simple. Read a style guide it cites and check that the cited line really says that.
 4. Use `gh` (it has a built-in `--jq`). If a CLI tool is missing, ask the user to install it. Don't write scripts as a workaround.
 
