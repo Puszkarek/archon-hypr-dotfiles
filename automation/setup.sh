@@ -25,6 +25,9 @@ echo "=== Configuring SDDM ==="
 sudo mkdir -p /etc/sddm.conf.d
 printf "[Theme]\nCurrent=nyxtralis\n" | sudo tee /etc/sddm.conf.d/nyxtralis.conf
 
+echo "=== Setting up Plymouth ==="
+"$REPO_ROOT"/automation/plymouth.sh
+
 echo "=== Copying zen-browser files ==="
 ZEN_PROFILE=$(ls ~/.zen/ 2>/dev/null | grep -v -E '^(default|released|beta)$' | head -1)
 if [ -n "$ZEN_PROFILE" ]; then

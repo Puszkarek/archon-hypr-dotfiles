@@ -45,6 +45,33 @@
    sudo systemctl enable sddm
    ```
 
+## Plymouth Boot Animation
+
+Run the script to install Plymouth with the red theme and turn off the Arch splash:
+
+```bash
+./automation/plymouth.sh
+```
+
+- For the green theme, pass its name:
+
+```bash
+./automation/plymouth.sh sunburst-rainterm-matrix
+```
+
+The script will:
+
+- Install `plymouth` and copy the themes from `plymouth/` to `/usr/share/plymouth/themes/`
+- Add the `plymouth` hook after `udev` in `/etc/mkinitcpio.conf`
+- Remove `--splash` from `/etc/mkinitcpio.d/*.preset`
+- Add `quiet splash` to `/etc/kernel/cmdline`
+- Copy the current boot image to `arch-linux-pre-plymouth.efi`, which shows up in the boot menu as a fallback
+- Rebuild the boot image with `mkinitcpio -P`
+
+The files it changes are backed up with a `.bak` suffix.
+
+To change the animation, edit `plymouth/generate.py` and run it again, see the notes at the top of the file.
+
 ## Utility Folders
 
 Create the workspace directory structure:

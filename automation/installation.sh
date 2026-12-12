@@ -28,7 +28,8 @@ sudo pacman -S --noconfirm \
     kitty rofi waybar dunst qbittorrent \
     ranger cava bluetui \
     noto-fonts-cjk ttf-nerd-fonts-symbols \
-    cowsay fortune-mod fastfetch
+    cowsay fortune-mod fastfetch \
+    plymouth
 
 # Step 3: Install all yay (AUR) dependencies - Applications
 echo "=== Installing yay dependencies ==="
