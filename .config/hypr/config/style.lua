@@ -46,8 +46,9 @@ hl.config({
     },
 
     misc = {
-        -- Solid background color matching theme primary background (#23232d)
-        background_color        = "rgb(23232d)",
+        -- Solid background color matching the animated wallpaper, the theme
+        -- secondary background (#1c1c24), so nothing lighter shows around it
+        background_color        = "rgb(1c1c24)",
         force_default_wallpaper = 0,
         disable_hyprland_logo   = true,
     },

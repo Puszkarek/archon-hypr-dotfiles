@@ -80,12 +80,13 @@ The loop of the green theme is also the Hyprland wallpaper, on the `--secondary-
 - `SUPER + F2`: Laika's heart monitor from Sputnik 2, with Soviet slogans in the glyph rain
 - `SUPER + F3`: glyph rain and a scrolling log
 
-After changing the animation or the monitor, build the video again:
+After changing the animation, build the videos again:
 
 ```bash
-./plymouth/wallpaper.sh            # size of the current monitor
-./plymouth/wallpaper.sh 1920x1080  # or a given size
+./plymouth/wallpaper.sh
 ```
+
+Each video holds one loop. `switch-bg.sh` has mpv keep it in memory and repeat it, so there's no pause when it starts over, and scales it to the screen, so the videos work on any monitor.
 
 It saves `1.mp4` to `3.mp4` in `.config/hypr/backgrounds/`, copy them to `~/.config/hypr/backgrounds/` or run `./automation/setup.sh` again.
 
