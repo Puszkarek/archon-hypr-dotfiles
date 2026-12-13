@@ -1,0 +1,7 @@
+#:schema https://yazi-rs.github.io/schemas/yazi.json
+
+# vi isn't installed, so fall back to vim when $EDITOR is empty
+[opener]
+edit = [
+	{ run = "${EDITOR:-vim} %s", desc = "$EDITOR", for = "unix", block = true },
+]

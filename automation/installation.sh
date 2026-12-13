@@ -26,7 +26,7 @@ echo "=== Installing pacman dependencies ==="
 sudo pacman -S --noconfirm \
     fish lsd unzip rsync wl-clipboard cliphist grim slurp gpu-screen-recorder nodejs-lts-krypton cmake \
     kitty rofi waybar dunst qbittorrent \
-    ranger cava bluetui brightnessctl \
+    yazi ffmpeg 7zip jq poppler fd ripgrep fzf zoxide imagemagick resvg cava bluetui brightnessctl \
     noto-fonts-cjk ttf-nerd-fonts-symbols \
     cowsay fortune-mod fastfetch \
     plymouth
