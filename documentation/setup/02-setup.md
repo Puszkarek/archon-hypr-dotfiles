@@ -74,10 +74,10 @@ To change the animation, edit `plymouth/generate.py` and run it again, see the n
 
 ### Animated Wallpaper
 
-The loop of the green theme is also the Hyprland wallpaper, on the `--secondary-background` color of the design system instead of black. It plays with `mpvpaper` at login, and there are three versions:
+The loop of the green theme is also the Hyprland wallpaper, on the `--secondary-background` color of the design system instead of black. It plays with `mpvpaper` at login, starting with the last one picked, and there are three versions:
 
-- `SUPER + F1`: glyph rain, no box (the one at login)
-- `SUPER + F2`: glyph rain and a heartbeat line
+- `SUPER + F1`: glyph rain, no box
+- `SUPER + F2`: Laika's heart monitor from Sputnik 2, with Soviet slogans in the glyph rain
 - `SUPER + F3`: glyph rain and a scrolling log
 
 After changing the animation or the monitor, build the video again:

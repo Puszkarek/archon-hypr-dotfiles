@@ -4,7 +4,8 @@
 Usage: python3 generate.py <out_dir> [theme ...] [matrix]
 
 Themes: glitch, qi, sun, sunglitch, datamosh, neon, rain, terminal, rainterm,
-rainpulse (rain + heartbeat line), rainlog (rain + scrolling log).
+rainlog (rain + scrolling log), rainlaika (Laika heart monitor, Soviet rain,
+14.4s loop).
 Add "matrix" to render the sunburst variants in the green palette.
 Add "wallpaper" to render them on the design system's secondary background
 instead of black, for the animated Hyprland wallpaper (see wallpaper.sh).
@@ -626,10 +627,60 @@ RAIN_PHRASES = (
     "东方红 太阳升 中国出了个 毛泽东",
 )
 RAIN_PIECES = [piece for phrase in RAIN_PHRASES for piece in phrase.split()]
+
+# Soviet slogans and space program lines, for the Laika wallpaper. A piece is
+# what falls in one pass, split on " / " so a word that shows up twice stays
+# inside a longer piece
+SOVIET_PHRASES = (
+    # workers of the world, unite (the Soviet state motto)
+    "Пролетарии / всех стран, / соединяйтесь!",
+    # let's go (Gagarin at liftoff, 1961)
+    "Поехали!",
+    # I see Earth (Gagarin, from orbit)
+    "Вижу Землю!",
+    # I am Seagull (Tereshkova's call sign, 1963)
+    "Я — Чайка",
+    # the world's first artificial Earth satellite (TASS on Sputnik, 1957)
+    "Первый / искусственный / спутник Земли",
+    # glory to the conquerors of space
+    "Слава покорителям / космоса!",
+    # Earth in the porthole (Трава у дома, the cosmonauts' song)
+    "Земля / в иллюминаторе",
+    # all power to the Soviets
+    "Вся власть / Советам!",
+    # peace! labour! May!
+    "Мир! / Труд! / Май!",
+    # long live the first of May
+    "Да здравствует / Первое мая!",
+    # study, study and study again (Lenin)
+    "Учиться, учиться / и ещё раз учиться",
+    # communism is Soviet power plus the electrification of the whole country (Lenin)
+    "Коммунизм / есть / советская власть / плюс / электрификация / всей страны",
+    # glory to the Soviet people
+    "Слава / советскому / народу!",
+    # Lenin lived, Lenin lives, Lenin will live (Mayakovsky)
+    "Ленин жил, / Ленин жив, / Ленин будет жить",
+    # forward to the victory of communism
+    "Вперёд / к победе / коммунизма!",
+    # the Party is our helmsman
+    "Партия — / наш рулевой",
+    # our cause is just, the enemy will be beaten, victory will be ours (Molotov, 1941)
+    "Наше дело / правое, / враг / будет разбит, / победа / будет за нами",
+    # he who does not work, neither shall he eat (1936 constitution)
+    "Кто не работает, / тот не ест",
+    # knowledge is power (popular science magazine, since 1926)
+    "Знание — / сила",
+    # peace to the world
+    "Миру — мир!",
+    "СССР",
+    "Ура!",
+)
+SOVIET_PIECES = [piece for phrase in SOVIET_PHRASES for piece in phrase.split(" / ")]
+assert len(set(SOVIET_PIECES)) == len(SOVIET_PIECES), "a rain piece appears twice"
 assert len(set(RAIN_PIECES)) == len(RAIN_PIECES), "a rain piece appears twice"
 
 
-def glyph_rain(i, n_loop, rng_seed=77):
+def glyph_rain(i, n_loop, rng_seed=77, pieces=RAIN_PIECES):
     """Each pass of a column drops the next piece of text, falling with it.
 
     Each column falls 1 to 2 times per 60 frames, a whole number of times
@@ -644,14 +695,14 @@ def glyph_rain(i, n_loop, rng_seed=77):
     step = 22
     cols = SIZE // step
     lo, hi = n_loop // 60, 2 * n_loop // 60
-    assert cols * lo <= len(RAIN_PIECES) <= cols * hi, "pieces don't fit the passes"
+    assert cols * lo <= len(pieces) <= cols * hi, "pieces don't fit the passes"
     speeds = [lo] * cols
-    for _ in range(len(RAIN_PIECES) - cols * lo):
+    for _ in range(len(pieces) - cols * lo):
         speeds[rng.choice([c for c in range(cols) if speeds[c] < hi])] += 1
     columns = [(col, speeds[col], rng.random()) for col in range(cols)]
     # a column's passes take the next pieces in order, so it reads on
     passes = [(col, p) for col, speed, _ in columns for p in range(speed)]
-    piece_of = {key: RAIN_PIECES[n] for n, key in enumerate(passes)}
+    piece_of = {key: pieces[n] for n, key in enumerate(passes)}
     for col, speed, phase in columns:
         t = phase + speed * i / n_loop
         piece = piece_of[(col, math.floor(t) % speed)]
@@ -707,43 +758,6 @@ def terminal_overlay(i, n_loop, intro_t=None):
     return glow(img, ((4, 0.5),))
 
 
-def ecg(u):
-    """One heartbeat, u in 0..1: small P bump, QRS spike, T bump. Returns -1..1."""
-    def bump(c, w, h):
-        return h * math.exp(-((u - c) / w) ** 2)
-    return (bump(0.30, 0.025, 0.12) + bump(0.42, 0.008, -0.18) + bump(0.45, 0.010, 1.0)
-            + bump(0.48, 0.008, -0.35) + bump(0.66, 0.040, 0.22))
-
-
-def pulse_overlay(i, n_loop, intro_t=None):
-    """Heartbeat monitor: the head sweeps left to right twice per loop and
-    leaves a trace that fades behind it, two beats across the box."""
-    img = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    term_box(d)
-    x_a, x_b = TERM_X0 - 4, SIZE - TERM_X0 + 4
-    width = x_b - x_a
-    mid, amp = TERM_Y0 + 30, 30
-    head = (i * 2 / n_loop) % 1 * width
-    reach = width * (1 if intro_t is None else min(1, intro_t * 1.2))
-    trail = width * 0.85
-
-    def point(x):
-        return x_a + x, mid - amp * ecg((x / (width / 2)) % 1)
-
-    for x in range(int(width)):
-        behind = (head - x) % width
-        if behind > trail or x > reach:
-            continue
-        a = int(230 * (1 - behind / trail) ** 1.5)
-        col = TERM_ACTIVE if behind < 6 else TERM_LINE
-        d.line([point(x), point(x + 1)], fill=col + (a,), width=2)
-    hx, hy = point(head)
-    if head <= reach:
-        d.ellipse([hx - 3, hy - 3, hx + 3, hy + 3], fill=TERM_ACTIVE + (255,))
-    return glow(img, ((4, 0.6),))
-
-
 # hex address, then what was done: connect, sync, verify, load, decode,
 # signal, uplink, node
 LOG_WORDS = ("连接", "同步", "校验", "加载", "解码", "信号", "上行", "节点")
@@ -760,12 +774,12 @@ def log_overlay(i, n_loop, intro_t=None):
     n = len(LOG_WORDS)
     step = n_loop / n
     base, frac = int(i // step), (i % step) / step
-    line_h = 22  # three lines fill the box
+    line_h = 19  # three lines, centred in the box
     rng = random.Random(31)
     addrs = [rng.randrange(0x1000, 0xFFFF) for _ in range(n)]
     times = [rng.randrange(2, 90) for _ in range(n)]
     for k in range(3):
-        y = TERM_Y0 - 4 + k * line_h
+        y = TERM_Y0 - 5 + k * line_h
         idx = (base + k) % n
         newest = k == 2
         x = TERM_X0
@@ -773,8 +787,6 @@ def log_overlay(i, n_loop, intro_t=None):
                           ("OK" if not newest or frac > 0.5 else "..", TERM_ACTIVE)):
             d.text((x, y), part, font=font, fill=col + (235,))
             x += d.textlength(part, font=font) + 18
-        if newest and (i // 6) % 2 == 0:
-            d.text((x, y), "█", font=font, fill=TERM_TEXT + (235,))
         if not newest or frac > 0.5:
             ms = f"{times[idx]}ms"
             d.text((SIZE - TERM_X0 - d.textlength(ms, font=font), y), ms, font=font,
@@ -784,9 +796,206 @@ def log_overlay(i, n_loop, intro_t=None):
     return glow(Image.alpha_composite(img, text), ((4, 0.5),))
 
 
+# Laika's telemetry from Sputnik 2 (1957), as intercepted by the US: the top
+# trace ("waveform A from Fig. 112") of Fig. 119 in a declassified NSA
+# publication, shown by the Smithsonian as "Laika's Heartbeat":
+# https://airandspace.si.edu/multimedia-gallery/image/web11844-2011hjpg
+# The figure is titled "Sputnik-2 Telemetry Associated with Respiration" and
+# notes about 2.5 sec between events, so it is the breathing channel of the
+# monitor: played once per 14.4s loop it gives an event about every 2.4s.
+# Heights 0..99 every few pixels along the trace, traced from that image.
+# None is the gap the label sits in, held at the last height.
+LAIKA_TRACE = (
+    75, 66, 56, 45, 37, 27, 15, 11, 11, 9, 8, 7, 6, 3, 2, 0, 1, 0, 1, 1, 1, 3, 4, 4, 6, 6,
+    7, 7, 7, 8, 8, 9, 10, 12, 15, 16, 16, 18, 20, 24, 29, 45, 50, 48, 54, 63, 73, 70, 56,
+    55, None, None, None, None, None, None, None, None, None, None, None, 15, 16, 17, 17,
+    17, 21, 30, 40, 42, 37, 37, 46, 52, 48, 40, 30, 32, 38, 44, 51, 57, 62, 69, 71, 68, 60,
+    53, 46, 39, 33, 26, 21, 16, 14, 8, 7, 6, 4, 3, 3, 6, 6, 7, 12, 20, 32, 35, 33, 34, 37,
+    43, 45, 53, 60, 65, 69, 75, 82, 91, 99, 93, 91, 97, 96, 87, 74, 66, 61, 55, 53, 52, 51,
+    48, 46, 46, 46, 45, 43, 30, 25, 26, 29, 40, 53, 57, 53, 48, 43, 42, 42, 44, 50, 54, 56,
+    61, 65, 70, 75, 80, 83, 76, 72, 79, 80, 75, 71, 68, 64, 61, 58, 54, 50, 45, 43, 37, 33,
+)
+
+
+def laika_resp(u):
+    """LAIKA_TRACE as a signal, 0..1, at u (0..1) along the trace."""
+    vals, last = [], 0
+    for v in LAIKA_TRACE:
+        last = last if v is None else v
+        vals.append(last)
+    x = (u % 1) * (len(vals) - 1)
+    k = int(x)
+    a, b = vals[k], vals[min(k + 1, len(vals) - 1)]
+    return (a + (b - a) * (x - k)) / 99
+
+
+def ecg_at(tau, period):
+    """ECG height (R peak = 1) at `tau` seconds after an R peak, for beats
+    `period` seconds apart. The waves keep their real widths and only crowd
+    together when the beats get closer than 0.45s."""
+    k = min(1, period / 0.45)
+
+    def bump(c, w, h):
+        d = min(abs(tau - c), period - abs(tau - c))  # beats wrap round
+        return h * math.exp(-(d / w) ** 2)
+    return (bump(0, 0.012, 1.0) + bump(0.025, 0.010, -0.35) + bump(0.17 * k, 0.045, 0.25)
+            + bump(period - 0.10 * k, 0.030, 0.12) + bump(period - 0.025, 0.008, -0.18))
+
+
+def laika_bpm(n_loop):
+    """Heart rate at each frame: 103 bpm before launch, 240 at the peak of the
+    acceleration, back to 102 in orbit (Wikipedia, Laika), eased in between."""
+    def ease(t):
+        return 0.5 - 0.5 * math.cos(math.pi * min(1, max(0, t)))
+    out = []
+    for i in range(n_loop):
+        u = i / n_loop
+        if u < 0.17:
+            v = 103
+        elif u < 0.31:
+            v = 103 + (240 - 103) * ease((u - 0.17) / 0.14)
+        elif u < 0.74:
+            v = 240 + (102 - 240) * ease((u - 0.31) / 0.43)
+        else:
+            v = 102
+        out.append(round(v))
+    return out
+
+
+def running(rates, total):
+    """Running sum of `rates`, scaled to end on the whole number `total`, so
+    something moving at that rate is back where it started when the loop ends."""
+    acc, out = 0.0, []
+    for r in rates:
+        out.append(acc)
+        acc += r
+    return [a / acc * total for a in out]
+
+
+# pixel heart for the beat light, 7 x 6
+HEART = ("XX.XX..", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X...")
+
+
+def laika_monitor(i, n_loop, intro_t=None):
+    """Heart monitor for Laika's flight on Sputnik 2, written live like a real
+    one: each 2.4s sweep writes the new signal left to right and wipes just
+    ahead of itself. Top channel ЭКГ (ECG), beats at the heart rate on the
+    right, shaken by the rocket during the acceleration; bottom channel ДЫХ
+    (breathing), her real telemetry (LAIKA_TRACE). On the right the heart rate
+    (ЧСС), its trend over the flight with a cursor, the phase (launch,
+    acceleration, orbit) and a heart that lights on each R peak."""
+    x0, y0, x1, y1 = TERM_BOX
+    wave = (x0 + 10, y0 + 12, x0 + 222, y1 - 12)
+    div = x0 + 232
+    px0, py0, px1, py1 = div + 8, y0 + 6, x1 - 8, y1 - 6
+    bpm = laika_bpm(n_loop)
+    # beats counted at each frame, a whole number per loop at 25 fps; the
+    # extra last entry is the loop end, for reading between frames
+    total = round(sum(b / 60 / 25 for b in bpm))
+    beat = running(bpm, total) + [total]
+    fade = 1 if intro_t is None else min(1, intro_t * 1.2)
+
+    img = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    term_box(ImageDraw.Draw(img))
+    big = Image.new("RGBA", (SIZE * SS, SIZE * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+    rng = random.Random(i)  # static, the same each time the loop comes round
+    for _ in range(260):
+        sx, sy = rng.randrange(x0 + 2, x1 - 1) * SS, rng.randrange(y0 + 2, y1 - 1) * SS
+        d.rectangle([sx, sy, sx + SS - 1, sy + SS - 1], fill=TERM_LINE + (rng.randrange(25, 70),))
+    for gx in range(wave[0], wave[2] + 1, 12):
+        for gy in range(y0 + 6, y1 - 3, 10):
+            d.rectangle([gx * SS, gy * SS, gx * SS + 1, gy * SS + 1], fill=TERM_LINE + (130,))
+    d.line([(div * SS, (y0 + 6) * SS), (div * SS, (y1 - 6) * SS)], fill=TERM_LINE + (110,), width=SS)
+
+    # two channels swept live, as a light cycle trail
+    secs = n_loop / 25
+    sweep_s = 2.4  # a whole number of sweeps per loop
+    now = i / 25
+
+    def beats_at(t):
+        f = (t % secs) * 25
+        k = min(int(f), n_loop - 1)  # float rounding can land right on the end
+        return beat[k] + (beat[k + 1] - beat[k]) * (f - k)
+
+    def ecg_signal(t):
+        f = int((t % secs) * 25) % n_loop
+        period = 60 / bpm[f]
+        tau = (beats_at(t) % 1) * period
+        shake = 0.1 * max(0, (bpm[f] - 110) / 130)
+        noise = random.Random(int((t % secs) * 300)).uniform(-1, 1) * shake
+        return ecg_at(tau, period) + noise
+
+    def resp_signal(t):
+        return laika_resp((t % secs) / secs)
+
+    wx0, wx1 = wave[0], wave[2]
+    width = wx1 - wx0
+    head_x = (now % sweep_s) / sweep_s * width
+    channels = ((ecg_signal, y0 + 36, 22), (resp_signal, y1 - 10, 15))  # signal, baseline, height
+    for signal, base, amp in channels:
+        prev, head_pt = None, None
+        for px in range(0, int(width) + 1):
+            behind = (head_x - px) % width
+            if behind > width * 0.93:
+                prev = None
+                continue  # wiped, just ahead of the head
+            y = base - amp * signal(now - behind / width * sweep_s)
+            pt = ((wx0 + px) * SS, y * SS)
+            a = 1 - behind / width
+            col = TERM_TEXT if a > 0.9 else RAY
+            if prev:
+                d.line([prev, pt], fill=col + (int((60 + 195 * a ** 1.5) * fade),), width=2 * SS)
+            prev = pt
+            if behind < 1:
+                head_pt = pt
+        if head_pt:
+            hx, hy = head_pt
+            d.rectangle([hx - 2.5 * SS, hy - 2.5 * SS, hx + 2.5 * SS, hy + 2.5 * SS],
+                        fill=RAIN_HEAD + (int(255 * fade),))
+
+    # trend over the flight, with a cursor where we are
+    ty0, ty1 = py0 + 26, py1 - 16
+    lo, hi = 90, 270
+    step = max(1, n_loop // 100)
+    trend = [(px0 + (px1 - px0) * k / n_loop, ty1 - (ty1 - ty0) * (bpm[k] - lo) / (hi - lo))
+             for k in range(0, n_loop, step)]
+    d.line([(x * SS, y * SS) for x, y in trend], fill=RAY + (200,), width=SS + 1, joint="curve")
+    cx = px0 + (px1 - px0) * i / n_loop
+    cy = ty1 - (ty1 - ty0) * (bpm[i] - lo) / (hi - lo)
+    d.line([(cx * SS, ty0 * SS), (cx * SS, ty1 * SS)], fill=TERM_LINE + (120,), width=SS)
+    d.ellipse([(cx - 2) * SS, (cy - 2) * SS, (cx + 2) * SS, (cy + 2) * SS], fill=RAIN_HEAD + (255,))
+
+    # the heart lights on each beat and fades until the next
+    glow_k = math.exp(-4 * (beat[i] % 1))
+    hcol = STAR + (int(60 + 195 * glow_k),)
+    cell = 2 * SS
+    hx0, hy0 = (px1 - 14) * SS, (py1 - 12) * SS
+    for r, row in enumerate(HEART):
+        for c, ch in enumerate(row):
+            if ch == "X":
+                d.rectangle([hx0 + c * cell, hy0 + r * cell, hx0 + (c + 1) * cell - 1,
+                             hy0 + (r + 1) * cell - 1], fill=hcol)
+    out = glow(Image.alpha_composite(img, down(big)), ((3, 0.9), (12, 0.55)))
+
+    t = ImageDraw.Draw(out)
+    small, num = cjk_font(11), cjk_font(20)
+    tiny = cjk_font(9)
+    t.text((wave[0], y0 + 4), "ЭКГ", font=tiny, fill=TERM_LINE + (200,))  # ECG
+    t.text((wave[0], y1 - 30), "ДЫХ", font=tiny, fill=TERM_LINE + (200,))  # breathing
+    t.text((px0, py0 + 1), "ЧСС", font=small, fill=TERM_LINE + (230,))  # heart rate
+    s = str(bpm[i])
+    t.text((px1 - t.textlength(s, font=num), py0 - 5), s, font=num, fill=TERM_TEXT + (255,))
+    # launch, acceleration, orbit
+    u = i / n_loop
+    phase = "СТАРТ" if u < 0.17 else ("ОРБИТА" if u >= 0.74 else "РАЗГОН")
+    t.text((px0, py1 - 12), phase, font=small, fill=TERM_TEXT + (220,))
+    return out
+
+
 # box drawn over the picture, and the loop it repeats over
 OVERLAYS = {"terminal": terminal_overlay, "rainterm": terminal_overlay,
-            "rainpulse": pulse_overlay, "rainlog": log_overlay}
+            "rainlog": log_overlay, "rainlaika": laika_monitor}
 
 
 INTRO_STYLE = "crt-bands"   # crt-bands | crt-tiles | crt-warmup | fade | short
@@ -929,6 +1138,9 @@ def theme_sunburst_variant(style):
     period = 360 / 16
     cycle = 60      # frames per turn of the rays, star pulse and progress bar
     n_loop = 120    # frames in the loop: two cycles, so the rain varies more
+    if style == "rainlaika":
+        n_loop = 360  # 14.4s, so the launch can be followed on the monitor
+    pieces = SOVIET_PIECES if style == "rainlaika" else RAIN_PIECES
     plan = CRT_PLANS.get(INTRO_STYLE)
     n_intro = len(plan) if plan else {"fade": 32, "short": 10}[INTRO_STYLE]
     gold = neon_star() if style == "neon" else star_layer(scale=0.6, color=STAR)
@@ -951,7 +1163,7 @@ def theme_sunburst_variant(style):
         e = 1 - (1 - t) ** 3 if intro else 1.0
         frame = rays(period * j / cycle, 0.2 + 0.8 * e)
         if style.startswith("rain"):
-            rain = glyph_rain(j, n_loop)
+            rain = glyph_rain(j % 120, 120, pieces=pieces)  # the rain repeats every 120 frames
             frame = Image.alpha_composite(frame, scale_alpha(rain, 0.75 * e))
         b = 0 if intro else bursts.get(i, 0)
         if intro:
@@ -985,7 +1197,7 @@ def theme_sunburst_variant(style):
         j = i - n_intro  # counts like the loop, so the intro runs into it
         frame = rays(period * j / cycle, 1.0)
         if style.startswith("rain"):
-            frame = Image.alpha_composite(frame, scale_alpha(glyph_rain(j, n_loop), 0.75))
+            frame = Image.alpha_composite(frame, scale_alpha(glyph_rain(j % 120, 120, pieces=pieces), 0.75))
         pulse = 0.5 + 0.5 * math.sin(2 * math.pi * j / cycle)
         frame = Image.alpha_composite(frame, glow(gold, ((8, 0.6 + 0.4 * pulse), (24, 0.35 + 0.35 * pulse))))
         if style in OVERLAYS:
@@ -996,7 +1208,8 @@ def theme_sunburst_variant(style):
     loop = [build(i, 1.0, False) for i in range(n_loop)]
     titles = {"datamosh": "VHS datamosh", "neon": "neon outline",
               "rain": "glyph rain", "terminal": "terminal readout", "rainterm": "glyph rain and terminal readout",
-              "rainpulse": "glyph rain and heartbeat", "rainlog": "glyph rain and scrolling log"}
+              "rainlog": "glyph rain and scrolling log",
+              "rainlaika": "glyph rain and Laika telemetry"}
     suffix = "" if PALETTE_NAME == "red" else f"-{PALETTE_NAME}"
     if INTRO_STYLE != "crt-bands":
         suffix += f"-{INTRO_STYLE}"
@@ -1024,6 +1237,6 @@ if __name__ == "__main__":
         theme_sunburst()
     if "sunglitch" in which:
         theme_sunburst_glitch()
-    for style in ("datamosh", "neon", "rain", "terminal", "rainterm", "rainpulse", "rainlog"):
+    for style in ("datamosh", "neon", "rain", "terminal", "rainterm", "rainlog", "rainlaika"):
         if style in which:
             theme_sunburst_variant(style)
