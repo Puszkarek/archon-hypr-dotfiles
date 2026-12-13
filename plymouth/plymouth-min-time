@@ -1,0 +1,25 @@
+#!/bin/sh
+# Keep the plymouth animation on screen for at least MIN seconds since
+# plymouthd started: the full intro plus about 3 seconds of the loop.
+#
+# Runs in two places, and only ever waits, it never fails:
+# - boot: before plymouth-quit.service, so sddm starts after the wait
+# - shutdown: from plymouth-shutdown-min-time.service, before power off
+MIN=5
+
+# the shutdown plymouthd doesn't write a pid file, so look it up by name
+pid=
+for comm in /proc/[0-9]*/comm; do
+    if [ "$(cat "$comm" 2>/dev/null)" = plymouthd ]; then
+        pid=${comm#/proc/}
+        pid=${pid%/comm}
+        break
+    fi
+done
+[ -n "$pid" ] || exit 0
+
+start=$(awk '{print $22}' /proc/"$pid"/stat 2>/dev/null) || exit 0
+[ -n "$start" ] || exit 0
+awk -v s="$start" -v hz="$(getconf CLK_TCK)" -v min="$MIN" \
+    '{ r = min - ($1 - s / hz); if (r > min) r = min; if (r > 0) system("sleep " r) }' /proc/uptime
+exit 0

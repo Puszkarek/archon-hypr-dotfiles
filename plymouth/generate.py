@@ -19,7 +19,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "out")
 SIZE = 560          # final frame size (px)
 SS = 2              # supersampling factor
-BG = (0x23, 0x23, 0x2D)
+BG = (0x00, 0x00, 0x00)  # black, so the black screens before and after the splash match it
 RED = (0xFF, 0x6B, 0x6B)
 DEEP_RED = (0x89, 0x30, 0x34)
 GREEN = (0x24, 0xBD, 0x5C)
@@ -192,10 +192,22 @@ Window.SetBackgroundBottomColor({r:.4f}, {g:.4f}, {b:.4f});
 INTRO = {len(intro)};
 LOOP = {len(loop)};
 
-for (i = 0; i < INTRO; i++)
-  intro[i] = Image("intro-" + i + ".png");
-for (i = 0; i < LOOP; i++)
-  loop[i] = Image("loop-" + i + ".png");
+# only the first frame loads up front, the rest load the first time they
+# show, so the background is on screen right away instead of after all frames
+intro[0] = Image("intro-0.png");
+
+fun frame (kind, i)
+{{
+  if (kind == "intro")
+  {{
+    if (!global.intro[i])
+      global.intro[i] = Image("intro-" + i + ".png");
+    return global.intro[i];
+  }}
+  if (!global.loop[i])
+    global.loop[i] = Image("loop-" + i + ".png");
+  return global.loop[i];
+}}
 
 sprite = Sprite(intro[0]);
 sprite.SetX(Window.GetX() + Window.GetWidth() / 2 - intro[0].GetWidth() / 2);
@@ -208,11 +220,11 @@ fun refresh_callback ()
 {{
   f = Math.Int(tick / 2);
   if (f < INTRO)
-    sprite.SetImage(intro[f]);
+    sprite.SetImage(frame("intro", f));
   else
   {{
     n = f - INTRO;
-    sprite.SetImage(loop[n - Math.Int(n / LOOP) * LOOP]);
+    sprite.SetImage(frame("loop", n - Math.Int(n / LOOP) * LOOP));
   }}
   tick++;
 }}
@@ -568,33 +580,90 @@ def neon_star(scale=0.6):
     return Image.alpha_composite(fill, glow(out, ((6, 1.0), (20, 0.7))))
 
 
-RAIN_CHARS = "启动系统人民革命红星龙电网数据核心芯片零壹终端协议"
+# The rain's text, split where the words break. Every pass of a column drops
+# the next piece, so a column reads a phrase a piece at a time. The pieces are
+# all 3 to 6 characters long and none appears twice.
+RAIN_PHRASES = (
+    # The Communist Manifesto
+    # a spectre is haunting Europe, the spectre of communism
+    "一个幽灵 共产主义 的幽灵 在欧洲游荡",
+    # the history of all society until now is the history of class struggles
+    "至今一切 社会的历史 都是阶级斗争 的历史",
+    # what the bourgeoisie produces above all are its own gravediggers
+    "资产阶级首先 生产的 是它自身 的掘墓人",
+    # the fall of the bourgeoisie and the victory of the proletariat are equally inevitable
+    "资产阶级的 灭亡和 无产阶级的 胜利是同样 不可避免的",
+    # the proletarians have nothing to lose but their chains, they have a world to win
+    "无产者 在这个革命中 失去的 只是锁链 他们获得的 将是整个世界",
+    # workers of the world, unite
+    "全世界无产者 联合起来",
+    # Mao
+    # a single spark can start a prairie fire
+    "星星之火 可以燎原",
+    # serve the people
+    "为人民服务",
+    # political power grows out of the barrel of a gun
+    "枪杆子里面 出政权",
+    # all reactionaries are paper tigers
+    "一切反动派 都是纸老虎",
+    # let a hundred flowers bloom, let a hundred schools of thought contend
+    "百花齐放 百家争鸣",
+    # the people, and the people alone, are the force that makes world history
+    "人民只有人民 才是创造 世界历史 的动力",
+    # sacrifice brings bold resolve, we dare to make sun and moon shine in a new sky
+    "为有牺牲 多壮志 敢教日月 换新天",
+    # the world is yours, as well as ours, but in the end it is yours. You young
+    # people, full of vigour, are like the sun at eight or nine in the morning
+    "世界是你们的 也是我们的 但是归根结底 是你们的 你们青年人 朝气蓬勃 好像早晨 八九点钟 的太阳",
+    # a revolution is not a dinner party
+    "革命不是 请客吃饭",
+    # The East Is Red (song): the east is red, the sun rises, China has brought forth Mao Zedong
+    "东方红 太阳升 中国出了个 毛泽东",
+)
+RAIN_PIECES = [piece for phrase in RAIN_PHRASES for piece in phrase.split()]
+assert len(set(RAIN_PIECES)) == len(RAIN_PIECES), "a rain piece appears twice"
 
 
 def glyph_rain(i, n_loop, rng_seed=77):
+    """Each pass of a column drops the next piece of text, falling with it.
+
+    Each column falls 1 to 2 times per 60 frames, a whole number of times
+    per loop, and the piece is picked by the pass number, so the last frame
+    still runs into the first. The passes add up to the number of pieces, so
+    every piece falls exactly once per loop and none shows twice at a time.
+    """
     font = cjk_font(18)
     rng = random.Random(rng_seed)
     img = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     step = 22
     cols = SIZE // step
-    for col in range(cols):
-        speed = rng.choice((1, 2))       # whole cycles per loop -> seamless
-        phase = rng.random()
-        trail = rng.randint(6, 14)
-        chars = [rng.choice(RAIN_CHARS) for _ in range(40)]
-        head = ((phase + speed * i / n_loop) % 1.0) * (SIZE + trail * step) - step
+    lo, hi = n_loop // 60, 2 * n_loop // 60
+    assert cols * lo <= len(RAIN_PIECES) <= cols * hi, "pieces don't fit the passes"
+    speeds = [lo] * cols
+    for _ in range(len(RAIN_PIECES) - cols * lo):
+        speeds[rng.choice([c for c in range(cols) if speeds[c] < hi])] += 1
+    columns = [(col, speeds[col], rng.random()) for col in range(cols)]
+    # a column's passes take the next pieces in order, so it reads on
+    passes = [(col, p) for col, speed, _ in columns for p in range(speed)]
+    piece_of = {key: RAIN_PIECES[n] for n, key in enumerate(passes)}
+    for col, speed, phase in columns:
+        t = phase + speed * i / n_loop
+        piece = piece_of[(col, math.floor(t) % speed)]
+        trail = len(piece)
+        head = (t % 1.0) * (SIZE + trail * step) - step
         for k in range(trail):
             y = head - k * step
             if y < -step or y > SIZE:
                 continue
-            slot = int((y // step)) % len(chars)
             if k == 0:
                 fill = RAIN_HEAD + (255,)
             else:
-                a = int(220 * (1 - k / trail))
+                # fades up the trail, but the start of the piece stays readable
+                a = int(220 * (1 - 0.6 * k / trail))
                 fill = RAIN_NEAR + (a,) if k < 3 else RAIN_TAIL + (a,)
-            d.text((col * step + 2, y), chars[slot], font=font, fill=fill)
+            # the head is the last character, so it reads top to bottom
+            d.text((col * step + 2, y), piece[trail - 1 - k], font=font, fill=fill)
     a = ImageChops.multiply(img.getchannel("A"), circle_fade(0.5))
     img.putalpha(a)
     return glow(img, ((3, 0.6),))
@@ -634,10 +703,10 @@ OFF = ("off", 0, 0, 0)
 # The picture is always at full colour; the plan only decides which parts show.
 CRT_PLANS = {
     # random horizontal bands flicker in while the picture rolls
+    # starts on the beam right away: the screen is already black before the splash
     "crt-bands": (
-        [OFF] * 3
-        + [("beam", 0, 0, 0), ("strip", 0, 0, 0)]
-        + [OFF] * 3
+        [("beam", 0, 0, 0), ("strip", 0, 0, 0)]
+        + [OFF]
         + [("bands", 0.25, r, 0.6) for r in (140, 110, 80, 50)]
         + [OFF] * 2
         + [("bands", 0.15, -60, 0.8), ("bands", 0.15, -30, 0.8)]
@@ -764,11 +833,13 @@ def crt_frame(full, i, rng, plan):
 
 def theme_sunburst_variant(style):
     period = 360 / 16
-    n_loop = 60
+    cycle = 60      # frames per turn of the rays, star pulse and progress bar
+    n_loop = 120    # frames in the loop: two cycles, so the rain varies more
     plan = CRT_PLANS.get(INTRO_STYLE)
     n_intro = len(plan) if plan else {"fade": 32, "short": 10}[INTRO_STYLE]
     gold = neon_star() if style == "neon" else star_layer(scale=0.6, color=STAR)
-    bursts = {18: 0.3, 19: 0.6, 20: 0.25, 44: 0.5, 45: 0.2}
+    bursts = {k + c: v for c in range(0, n_loop, cycle)
+              for k, v in {18: 0.3, 19: 0.6, 20: 0.25, 44: 0.5, 45: 0.2}.items()}
 
     def rays(angle, reach):
         return neon_rays(angle, reach) if style == "neon" else sunburst(angle, reach)
@@ -777,11 +848,11 @@ def theme_sunburst_variant(style):
         rng = random.Random((7000 if intro else 15000) + i + sum(map(ord, style)))
         if intro and plan:
             return build_crt(i, t, rng)
+        j = i - n_intro if intro else i  # counts like the loop, so the intro runs into it
         e = 1 - (1 - t) ** 3 if intro else 1.0
-        angle = -period * (n_intro - i) / n_loop if intro else period * i / n_loop
-        frame = rays(angle, 0.2 + 0.8 * e)
+        frame = rays(period * j / cycle, 0.2 + 0.8 * e)
         if style in ("rain", "rainterm"):
-            rain = glyph_rain(i if not intro else i - n_intro, n_loop)
+            rain = glyph_rain(j, n_loop)
             frame = Image.alpha_composite(frame, scale_alpha(rain, 0.75 * e))
         b = 0 if intro else bursts.get(i, 0)
         if intro:
@@ -791,12 +862,12 @@ def theme_sunburst_variant(style):
         else:
             star = glitch(gold, rng, b)
         if style != "neon":
-            pulse = 0.5 + 0.5 * math.sin(2 * math.pi * i / n_loop)
+            pulse = 0.5 + 0.5 * math.sin(2 * math.pi * j / cycle)
             k = t if intro else 1.0
             star = glow(star, ((8, (0.6 + 0.4 * pulse) * k), (24, (0.35 + 0.35 * pulse) * k)))
         frame = Image.alpha_composite(frame, star)
         if style in ("terminal", "rainterm"):
-            frame = Image.alpha_composite(frame, terminal_overlay(i, n_loop, t if intro else None))
+            frame = Image.alpha_composite(frame, terminal_overlay(j, cycle, t if intro else None))
         if style == "datamosh":
             g = 0.5 * (1 - t) if intro else b
             if g:
@@ -808,19 +879,19 @@ def theme_sunburst_variant(style):
             frame = glitch_frame(frame, rng, 0.35 * (1 - t))
         elif b:
             frame = glitch_frame(frame, rng, b * 0.6)
-        return scanlines(frame, offset=i, strength=0.3)
+        return scanlines(frame, offset=j, strength=0.3)
 
     def build_crt(i, t, rng):
         """Picture is always at full colour; the CRT decides which parts show."""
-        angle = -period * (n_intro - i) / n_loop
-        frame = rays(angle, 1.0)
+        j = i - n_intro  # counts like the loop, so the intro runs into it
+        frame = rays(period * j / cycle, 1.0)
         if style in ("rain", "rainterm"):
-            frame = Image.alpha_composite(frame, scale_alpha(glyph_rain(i - n_intro, n_loop), 0.75))
-        pulse = 0.5 + 0.5 * math.sin(2 * math.pi * i / n_loop)
+            frame = Image.alpha_composite(frame, scale_alpha(glyph_rain(j, n_loop), 0.75))
+        pulse = 0.5 + 0.5 * math.sin(2 * math.pi * j / cycle)
         frame = Image.alpha_composite(frame, glow(gold, ((8, 0.6 + 0.4 * pulse), (24, 0.35 + 0.35 * pulse))))
         if style in ("terminal", "rainterm"):
-            frame = Image.alpha_composite(frame, terminal_overlay(i, n_loop, t))
-        return scanlines(crt_frame(frame, i, rng, plan), offset=i, strength=0.3)
+            frame = Image.alpha_composite(frame, terminal_overlay(j, cycle, t))
+        return scanlines(crt_frame(frame, i, rng, plan), offset=j, strength=0.3)
 
     intro = [build(i, (i + 1) / n_intro, True) for i in range(n_intro)]
     loop = [build(i, 1.0, False) for i in range(n_loop)]

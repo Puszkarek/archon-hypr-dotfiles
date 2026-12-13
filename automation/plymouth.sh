@@ -32,6 +32,32 @@ if ! grep -qE '^HOOKS=.*\bplymouth\b' /etc/mkinitcpio.conf; then
 fi
 grep '^HOOKS=' /etc/mkinitcpio.conf
 
+echo "=== Loading the NVIDIA driver early ==="
+# when the screen is on the NVIDIA card, plymouth has nothing to draw on at
+# boot until the driver loads, so it goes in the initramfs (Arch wiki early KMS)
+if modinfo nvidia_drm &>/dev/null; then
+    [ -f /etc/mkinitcpio.conf.bak ] || sudo cp /etc/mkinitcpio.conf /etc/mkinitcpio.conf.bak
+    for module in nvidia nvidia_modeset nvidia_uvm nvidia_drm; do
+        grep -qE "^MODULES=.*\b$module\b" /etc/mkinitcpio.conf \
+            || sudo sed -i -E "/^MODULES=/ s/\)/ $module)/; /^MODULES=/ s/\( /(/" /etc/mkinitcpio.conf
+    done
+    # the kms hook pulls in nouveau, which fights with nvidia
+    sudo sed -i -E '/^HOOKS=/ s/ kms\b//' /etc/mkinitcpio.conf
+    grep -E '^(MODULES|HOOKS)=' /etc/mkinitcpio.conf
+else
+    echo "No NVIDIA driver, skipping"
+fi
+
+echo "=== Waiting for the Intel GPU and keeping the animation up for its minimum time ==="
+sudo install -Dm755 "$REPO_ROOT"/plymouth/plymouth-min-time /usr/local/bin/plymouth-min-time
+sudo install -Dm755 "$REPO_ROOT"/plymouth/wait-for-intel-gpu /usr/local/bin/wait-for-intel-gpu
+sudo install -Dm644 "$REPO_ROOT"/plymouth/systemd/plymouth-quit-min-time.conf \
+    /etc/systemd/system/plymouth-quit.service.d/min-time.conf
+sudo install -Dm644 "$REPO_ROOT"/plymouth/systemd/plymouth-shutdown-min-time.service \
+    /etc/systemd/system/plymouth-shutdown-min-time.service
+sudo systemctl daemon-reload
+sudo systemctl enable plymouth-shutdown-min-time.service
+
 echo "=== Removing the Arch splash ==="
 for preset in /etc/mkinitcpio.d/*.preset; do
     if grep -q -- '--splash' "$preset"; then

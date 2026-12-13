@@ -1,0 +1,18 @@
+# Keep the shutdown splash on screen for its minimum time before the machine
+# turns off. Power off waits for this unit, and the wait is logged in the
+# journal. Same approach as kubaos and cosmic-zainium use for their splash.
+[Unit]
+Description=Keep the Plymouth shutdown splash up for its minimum time
+DefaultDependencies=no
+After=plymouth-poweroff.service plymouth-reboot.service plymouth-halt.service plymouth-kexec.service
+Before=systemd-poweroff.service systemd-reboot.service systemd-halt.service systemd-kexec.service
+
+[Service]
+Type=oneshot
+# skip when no plymouth is running
+ExecCondition=/usr/bin/plymouth --ping
+ExecStart=-/usr/local/bin/plymouth-min-time
+TimeoutStartSec=7s
+
+[Install]
+WantedBy=poweroff.target reboot.target halt.target kexec.target

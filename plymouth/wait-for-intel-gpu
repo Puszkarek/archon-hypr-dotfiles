@@ -1,0 +1,24 @@
+#!/bin/sh
+# Wait, 10 seconds at most, for the Intel GPU driver to finish loading.
+#
+# On a laptop whose screen is on the NVIDIA card, i915 spends ~4 seconds giving
+# up on the panel at every boot. If sddm's X starts in the middle of that, X
+# crashes and sddm retries, leaving seconds of black. This runs before plymouth
+# quits, so the splash stays on screen while it waits. i915 stays out of the
+# boot image on purpose: there it would hold back the splash by those 4 seconds.
+intel=
+for dev in /sys/bus/pci/devices/*; do
+    [ "$(cat "$dev/vendor" 2>/dev/null)" = 0x8086 ] || continue
+    case "$(cat "$dev/class" 2>/dev/null)" in
+        0x03*) intel=$dev ;;
+    esac
+done
+[ -n "$intel" ] || exit 0
+
+tries=0
+while [ "$tries" -lt 200 ]; do
+    ls "$intel"/drm/card* >/dev/null 2>&1 && exit 0
+    sleep 0.05
+    tries=$((tries + 1))
+done
+exit 0
