@@ -72,6 +72,23 @@ The files it changes are backed up with a `.bak` suffix.
 
 To change the animation, edit `plymouth/generate.py` and run it again, see the notes at the top of the file.
 
+### Animated Wallpaper
+
+The loop of the green theme is also the Hyprland wallpaper, on the `--secondary-background` color of the design system instead of black. It plays with `mpvpaper` at login, and there are three versions:
+
+- `SUPER + F1`: glyph rain, no box (the one at login)
+- `SUPER + F2`: glyph rain and a heartbeat line
+- `SUPER + F3`: glyph rain and a scrolling log
+
+After changing the animation or the monitor, build the video again:
+
+```bash
+./plymouth/wallpaper.sh            # size of the current monitor
+./plymouth/wallpaper.sh 1920x1080  # or a given size
+```
+
+It saves `1.mp4` to `3.mp4` in `.config/hypr/backgrounds/`, copy them to `~/.config/hypr/backgrounds/` or run `./automation/setup.sh` again.
+
 ## Utility Folders
 
 Create the workspace directory structure:

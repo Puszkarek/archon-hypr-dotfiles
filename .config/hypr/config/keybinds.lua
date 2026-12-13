@@ -78,7 +78,7 @@ return function(programs)
     hl.bind("F12", hl.dsp.exec_cmd("ydotool click --repeat 2 --next-delay 100 0xC0"))
 
     -- Background switching
-    for i = 1, 4 do
+    for i = 1, 3 do
         hl.bind(mainMod .. " + F" .. i, hl.dsp.exec_cmd("~/.config/hypr/switch-bg.sh " .. i))
     end
 end

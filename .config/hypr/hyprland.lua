@@ -49,7 +49,7 @@ hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
     hl.exec_cmd(programs.browser)
-    hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("~/.config/hypr/switch-bg.sh 1") -- matrix animation, see plymouth/wallpaper.sh
     hl.exec_cmd("hypridle")
 end)
 

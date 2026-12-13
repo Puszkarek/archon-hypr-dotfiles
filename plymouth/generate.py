@@ -3,8 +3,11 @@
 
 Usage: python3 generate.py <out_dir> [theme ...] [matrix]
 
-Themes: glitch, qi, sun, sunglitch, datamosh, neon, rain, terminal, rainterm.
+Themes: glitch, qi, sun, sunglitch, datamosh, neon, rain, terminal, rainterm,
+rainpulse (rain + heartbeat line), rainlog (rain + scrolling log).
 Add "matrix" to render the sunburst variants in the green palette.
+Add "wallpaper" to render them on the design system's secondary background
+instead of black, for the animated Hyprland wallpaper (see wallpaper.sh).
 Add "crt-tiles", "crt-warmup", "fade" or "short" to change the sunburst intro
 (default: crt-bands, a faulty CRT powering on in flickering bands).
 """
@@ -20,6 +23,7 @@ OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "out")
 SIZE = 560          # final frame size (px)
 SS = 2              # supersampling factor
 BG = (0x00, 0x00, 0x00)  # black, so the black screens before and after the splash match it
+WALLPAPER_BG = (0x1C, 0x1C, 0x24)  # --secondary-background in documentation/design.css
 RED = (0xFF, 0x6B, 0x6B)
 DEEP_RED = (0x89, 0x30, 0x34)
 GREEN = (0x24, 0xBD, 0x5C)
@@ -164,7 +168,8 @@ def compact(im, bg):
                                         dither=Image.Dither.FLOYDSTEINBERG)
 
 
-def save_theme(name, title, desc, intro, loop, bg=BG):
+def save_theme(name, title, desc, intro, loop, bg=None):
+    bg = bg or BG
     d = OUT / name
     d.mkdir(parents=True, exist_ok=True)
     for f in d.glob("*.png"):
@@ -669,13 +674,20 @@ def glyph_rain(i, n_loop, rng_seed=77):
     return glow(img, ((3, 0.6),))
 
 
+TERM_X0, TERM_Y0 = 120, 470  # top left of the text in the terminal box
+TERM_BOX = (TERM_X0 - 12, TERM_Y0 - 10, SIZE - TERM_X0 + 12, TERM_Y0 + 62)
+
+
+def term_box(d):
+    d.rectangle(TERM_BOX, fill=BG + (215,), outline=TERM_LINE + (120,), width=1)
+
+
 def terminal_overlay(i, n_loop, intro_t=None):
     font = cjk_font(17)
     img = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    x0, y0 = 120, 470
-    d.rectangle([x0 - 12, y0 - 10, SIZE - x0 + 12, y0 + 62], fill=BG + (215,),
-                outline=TERM_LINE + (120,), width=1)
+    x0, y0 = TERM_X0, TERM_Y0
+    term_box(d)
     label = "SYS::BOOT // 启动中"
     if intro_t is not None:
         label = label[:int(len(label) * min(1, intro_t * 1.4))]
@@ -693,6 +705,88 @@ def terminal_overlay(i, n_loop, intro_t=None):
             col = TERM_ACTIVE + (255,)
         d.rectangle([bx + 1, y0 + 32, bx + bw - 2, y0 + 48], fill=col)
     return glow(img, ((4, 0.5),))
+
+
+def ecg(u):
+    """One heartbeat, u in 0..1: small P bump, QRS spike, T bump. Returns -1..1."""
+    def bump(c, w, h):
+        return h * math.exp(-((u - c) / w) ** 2)
+    return (bump(0.30, 0.025, 0.12) + bump(0.42, 0.008, -0.18) + bump(0.45, 0.010, 1.0)
+            + bump(0.48, 0.008, -0.35) + bump(0.66, 0.040, 0.22))
+
+
+def pulse_overlay(i, n_loop, intro_t=None):
+    """Heartbeat monitor: the head sweeps left to right twice per loop and
+    leaves a trace that fades behind it, two beats across the box."""
+    img = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    term_box(d)
+    x_a, x_b = TERM_X0 - 4, SIZE - TERM_X0 + 4
+    width = x_b - x_a
+    mid, amp = TERM_Y0 + 30, 30
+    head = (i * 2 / n_loop) % 1 * width
+    reach = width * (1 if intro_t is None else min(1, intro_t * 1.2))
+    trail = width * 0.85
+
+    def point(x):
+        return x_a + x, mid - amp * ecg((x / (width / 2)) % 1)
+
+    for x in range(int(width)):
+        behind = (head - x) % width
+        if behind > trail or x > reach:
+            continue
+        a = int(230 * (1 - behind / trail) ** 1.5)
+        col = TERM_ACTIVE if behind < 6 else TERM_LINE
+        d.line([point(x), point(x + 1)], fill=col + (a,), width=2)
+    hx, hy = point(head)
+    if head <= reach:
+        d.ellipse([hx - 3, hy - 3, hx + 3, hy + 3], fill=TERM_ACTIVE + (255,))
+    return glow(img, ((4, 0.6),))
+
+
+# hex address, then what was done: connect, sync, verify, load, decode,
+# signal, uplink, node
+LOG_WORDS = ("连接", "同步", "校验", "加载", "解码", "信号", "上行", "节点")
+
+
+def log_overlay(i, n_loop, intro_t=None):
+    """Log lines jump up like a terminal, one new line every n_loop / 8
+    frames, so the eight lines come round again at the end of the loop."""
+    font = cjk_font(16)
+    img = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    term_box(ImageDraw.Draw(img))
+    text = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    d = ImageDraw.Draw(text)
+    n = len(LOG_WORDS)
+    step = n_loop / n
+    base, frac = int(i // step), (i % step) / step
+    line_h = 22  # three lines fill the box
+    rng = random.Random(31)
+    addrs = [rng.randrange(0x1000, 0xFFFF) for _ in range(n)]
+    times = [rng.randrange(2, 90) for _ in range(n)]
+    for k in range(3):
+        y = TERM_Y0 - 4 + k * line_h
+        idx = (base + k) % n
+        newest = k == 2
+        x = TERM_X0
+        for part, col in ((f"0x{addrs[idx]:04X}", TERM_LINE), (LOG_WORDS[idx], TERM_TEXT),
+                          ("OK" if not newest or frac > 0.5 else "..", TERM_ACTIVE)):
+            d.text((x, y), part, font=font, fill=col + (235,))
+            x += d.textlength(part, font=font) + 18
+        if newest and (i // 6) % 2 == 0:
+            d.text((x, y), "█", font=font, fill=TERM_TEXT + (235,))
+        if not newest or frac > 0.5:
+            ms = f"{times[idx]}ms"
+            d.text((SIZE - TERM_X0 - d.textlength(ms, font=font), y), ms, font=font,
+                   fill=TERM_LINE + (170,))
+    if intro_t is not None:
+        text = scale_alpha(text, min(1, intro_t * 1.4))
+    return glow(Image.alpha_composite(img, text), ((4, 0.5),))
+
+
+# box drawn over the picture, and the loop it repeats over
+OVERLAYS = {"terminal": terminal_overlay, "rainterm": terminal_overlay,
+            "rainpulse": pulse_overlay, "rainlog": log_overlay}
 
 
 INTRO_STYLE = "crt-bands"   # crt-bands | crt-tiles | crt-warmup | fade | short
@@ -844,6 +938,11 @@ def theme_sunburst_variant(style):
     def rays(angle, reach):
         return neon_rays(angle, reach) if style == "neon" else sunburst(angle, reach)
 
+    def overlay(j, intro_t):
+        # the progress bar goes round once per cycle, the newer boxes once per loop
+        n = cycle if OVERLAYS[style] is terminal_overlay else n_loop
+        return OVERLAYS[style](j % n_loop, n, intro_t)
+
     def build(i, t, intro):
         rng = random.Random((7000 if intro else 15000) + i + sum(map(ord, style)))
         if intro and plan:
@@ -851,7 +950,7 @@ def theme_sunburst_variant(style):
         j = i - n_intro if intro else i  # counts like the loop, so the intro runs into it
         e = 1 - (1 - t) ** 3 if intro else 1.0
         frame = rays(period * j / cycle, 0.2 + 0.8 * e)
-        if style in ("rain", "rainterm"):
+        if style.startswith("rain"):
             rain = glyph_rain(j, n_loop)
             frame = Image.alpha_composite(frame, scale_alpha(rain, 0.75 * e))
         b = 0 if intro else bursts.get(i, 0)
@@ -866,8 +965,8 @@ def theme_sunburst_variant(style):
             k = t if intro else 1.0
             star = glow(star, ((8, (0.6 + 0.4 * pulse) * k), (24, (0.35 + 0.35 * pulse) * k)))
         frame = Image.alpha_composite(frame, star)
-        if style in ("terminal", "rainterm"):
-            frame = Image.alpha_composite(frame, terminal_overlay(j, cycle, t if intro else None))
+        if style in OVERLAYS:
+            frame = Image.alpha_composite(frame, overlay(j, t if intro else None))
         if style == "datamosh":
             g = 0.5 * (1 - t) if intro else b
             if g:
@@ -885,21 +984,24 @@ def theme_sunburst_variant(style):
         """Picture is always at full colour; the CRT decides which parts show."""
         j = i - n_intro  # counts like the loop, so the intro runs into it
         frame = rays(period * j / cycle, 1.0)
-        if style in ("rain", "rainterm"):
+        if style.startswith("rain"):
             frame = Image.alpha_composite(frame, scale_alpha(glyph_rain(j, n_loop), 0.75))
         pulse = 0.5 + 0.5 * math.sin(2 * math.pi * j / cycle)
         frame = Image.alpha_composite(frame, glow(gold, ((8, 0.6 + 0.4 * pulse), (24, 0.35 + 0.35 * pulse))))
-        if style in ("terminal", "rainterm"):
-            frame = Image.alpha_composite(frame, terminal_overlay(j, cycle, t))
+        if style in OVERLAYS:
+            frame = Image.alpha_composite(frame, overlay(j, t))
         return scanlines(crt_frame(frame, i, rng, plan), offset=j, strength=0.3)
 
     intro = [build(i, (i + 1) / n_intro, True) for i in range(n_intro)]
     loop = [build(i, 1.0, False) for i in range(n_loop)]
     titles = {"datamosh": "VHS datamosh", "neon": "neon outline",
-              "rain": "glyph rain", "terminal": "terminal readout", "rainterm": "glyph rain and terminal readout"}
+              "rain": "glyph rain", "terminal": "terminal readout", "rainterm": "glyph rain and terminal readout",
+              "rainpulse": "glyph rain and heartbeat", "rainlog": "glyph rain and scrolling log"}
     suffix = "" if PALETTE_NAME == "red" else f"-{PALETTE_NAME}"
     if INTRO_STYLE != "crt-bands":
         suffix += f"-{INTRO_STYLE}"
+    if BG == WALLPAPER_BG:
+        suffix += "-wallpaper"
     save_theme(f"sunburst-{style}{suffix}", f"Sunburst {titles[style].title()}{suffix.replace('-', ' ').title()}",
                f"Red sunburst with a glitching star, {titles[style]} style", intro, loop)
 
@@ -913,6 +1015,8 @@ if __name__ == "__main__":
         theme_neon_qi()
     if "matrix" in which:
         use_palette("matrix")
+    if "wallpaper" in which:
+        BG = WALLPAPER_BG
     for intro_style in ("fade", "short", "crt-bands", "crt-tiles", "crt-warmup"):
         if intro_style in which:
             INTRO_STYLE = intro_style
@@ -920,6 +1024,6 @@ if __name__ == "__main__":
         theme_sunburst()
     if "sunglitch" in which:
         theme_sunburst_glitch()
-    for style in ("datamosh", "neon", "rain", "terminal", "rainterm"):
+    for style in ("datamosh", "neon", "rain", "terminal", "rainterm", "rainpulse", "rainlog"):
         if style in which:
             theme_sunburst_variant(style)
