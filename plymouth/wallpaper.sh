@@ -10,7 +10,7 @@
 #   3.mp4  glyph rain and scrolling log
 #
 # Each video is one loop of the 560x560 frames. switch-bg.sh has mpv keep the
-# frames in memory and repeat them, show them 1.25x bigger and fill the rest of
+# frames in memory and repeat them, show them 1.5x bigger and fill the rest of
 # the screen with the background color, so the size of the screen doesn't
 # matter here.
 
@@ -29,10 +29,11 @@ python3 "$REPO_ROOT/plymouth/generate.py" "$TMP" "${STYLES[@]}" matrix wallpaper
 for n in "${!STYLES[@]}"; do
     out="$OUT_DIR/$((n + 1)).mp4"
     echo "=== Building the video for ${STYLES[n]} ==="
-    # converted to RGB first so the 256 colour palette of the frames comes
-    # out right
+    # kept in RGB (libx264rgb) instead of the usual YUV: going to YUV and back
+    # turns the #1c1c24 background into a slightly different color, which
+    # shows as a box against the color mpv fills the rest of the screen with
     ffmpeg -y -loglevel error -framerate 25 \
         -i "$TMP/sunburst-${STYLES[n]}-matrix-wallpaper/loop-%d.png" \
-        -vf format=rgb24 -c:v libx264 -pix_fmt yuv420p -crf 18 "$out"
+        -vf format=rgb24 -c:v libx264rgb -crf 18 "$out"
     echo "Saved $out"
 done
