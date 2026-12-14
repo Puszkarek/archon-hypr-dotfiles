@@ -10,9 +10,9 @@ cd automation
 This script will:
 - Install yay (AUR helper) if not already installed
 - Install all pacman dependencies (fish, rsync, fastfetch, yazi, rofi, kitty, waybar, dunst, cava, cliphist, plymouth, etc.)
+- Install Rust toolchain (rustup from pacman, stable as default)
 - Install AUR applications (zen-browser, slack, devin, antigravity-ide, tidal-hifi, xwayland-satellite)
 - Install Oh-My-Fish framework
-- Install Rust toolchain
 - Install Zed editor (via the official install script)
 
 ## Manual Setup

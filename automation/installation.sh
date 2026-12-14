@@ -31,21 +31,21 @@ sudo pacman -S --noconfirm \
     cowsay fortune-mod fastfetch \
     plymouth
 
-# Step 3: Install all yay (AUR) dependencies - Applications
+# Step 3: Install Rust (before AUR packages, so they use rustup instead of pulling the rust package)
+echo "=== Installing Rust ==="
+sudo pacman -S --needed --noconfirm rustup
+rustup default stable
+
+# Step 4: Install all yay (AUR) dependencies - Applications
 echo "=== Installing yay dependencies ==="
 yay -S --noconfirm \
     zen-browser-bin slack-desktop devin-desktop antigravity-ide tidal-hifi-bin xwayland-satellite wayfreeze-git mpvpaper \
     android-studio android-sdk-cmdline-tools-latest android-sdk-platform-tools android-sdk-build-tools android-platform
 
-# Step 4: Install Oh-My-Fish (Fish shell framework)
+# Step 5: Install Oh-My-Fish (Fish shell framework)
 echo "=== Installing Oh-My-Fish ==="
 curl -L https://get.oh-my.fish | fish
 curl https://raw.githubusercontent.com/oh-my-fish/oh-my-fish/master/bin/install | fish
-
-# Step 5: Install Rust
-echo "=== Installing Rust ==="
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-source ~/.cargo/env
 
 # Step 6: Install npm
 echo "=== Installing npm ==="
