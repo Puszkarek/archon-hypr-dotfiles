@@ -1,3 +1,6 @@
+# Disable the default fish welcome message
+set -g fish_greeting
+
 if status is-interactive
     # Commands to run in interactive sessions can go here
 end
@@ -25,7 +28,7 @@ set --erase _asdf_shims
 
 set -x COWPATH $HOME/.config/cows $COWPATH
 
-fastfetch
+# fastfetch
 fortune | cowsay -f r2d2-c3po | awk -v width=(tput cols) '{
     lines[NR] = $0
     if (length($0) > max) max = length($0)
